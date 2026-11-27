@@ -4,7 +4,23 @@
  * Ocean Blue palette, drag & toss physics, liquid splash
  */
 
+// Force browser to ALWAYS start at top of Home page upon refresh/reload
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+window.scrollTo(0, 0);
+
+window.addEventListener('beforeunload', () => {
+  window.scrollTo(0, 0);
+});
+
+window.addEventListener('load', () => {
+  window.scrollTo(0, 0);
+  setTimeout(() => window.scrollTo(0, 0), 20);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
+  window.scrollTo(0, 0);
   // Elements
   const canvas = document.getElementById('alphabetCanvas');
   const stage = document.getElementById('visualStage');
@@ -3106,9 +3122,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       document.removeEventListener('keydown', onKeyDown);
       video.pause();
+      window.scrollTo(0, 0);
       splashScreen.classList.add('splash-fading');
       setTimeout(() => {
         splashScreen.classList.add('splash-hidden');
+        window.scrollTo(0, 0);
       }, 620);
     }
 
