@@ -1439,13 +1439,20 @@ document.addEventListener('DOMContentLoaded', () => {
     canvasFrameId = requestAnimationFrame(animate);
   }
 
-  // Canvas Intersection Observer — pause physics canvas when user scrolls down
+  // Canvas Intersection Observer — pause physics canvas when user scrolls down to save 100% CPU/GPU
   if ('IntersectionObserver' in window && viewportCanvas) {
     const canvasObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         isCanvasActive = entry.isIntersecting;
-        if (isCanvasActive && !canvasFrameId) {
-          canvasFrameId = requestAnimationFrame(animate);
+        if (isCanvasActive) {
+          if (!canvasFrameId) {
+            canvasFrameId = requestAnimationFrame(animate);
+          }
+        } else {
+          if (canvasFrameId) {
+            cancelAnimationFrame(canvasFrameId);
+            canvasFrameId = null;
+          }
         }
       });
     }, { threshold: 0.05 });
@@ -2334,7 +2341,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initialize initial positions
     updateCoverflowPositions();
-    startAutoTimer();
+
+    // Auto-advance only when visible in viewport (saves 100% background CPU)
+    if ('IntersectionObserver' in window && coverflowStage) {
+      const coverflowViewObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            startAutoTimer();
+          } else {
+            if (autoTimer) {
+              clearInterval(autoTimer);
+              autoTimer = null;
+            }
+          }
+        });
+      }, { threshold: 0.05 });
+      coverflowViewObserver.observe(coverflowStage);
+    } else {
+      startAutoTimer();
+    }
 
     window.addEventListener('resize', updateCoverflowPositions);
 

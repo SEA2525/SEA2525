@@ -22,15 +22,18 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   
-  <!-- Elite Typography: Caveat + Dancing Script + Fraunces + Fredoka + Plus Jakarta Sans 900 + BJCree -->
+  <!-- High-Performance Resource Preconnects & Asset Preloads -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600;1,9..144,700&family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bjcree@latest/index.css">
-  
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="style" href="styles.css">
   <link rel="preload" as="image" href="splash-poster.jpg">
   <link rel="preload" as="video" href="splash-intro.mp4" type="video/mp4">
   <link rel="stylesheet" href="styles.css">
+  
+  <!-- Elite Typography: Caveat + Dancing Script + Fraunces + Fredoka + Plus Jakarta Sans 900 + BJCree -->
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600;1,9..144,700&family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bjcree@latest/index.css" media="print" onload="this.media='all'">
 </head>
 <body>
 
@@ -54,7 +57,7 @@
     <div class="splash-entry-gate" id="splashEntryGate" role="button" tabindex="0" aria-label="Welcome to S.E.A — Tap to Enter with Sound">
       <div class="splash-gate-glow" aria-hidden="true"></div>
       <div class="splash-gate-card">
-        <img src="sea-logo.png?v=2" alt="S.E.A - Sathya's English Academy" class="splash-gate-logo">
+        <img src="sea-logo.png?v=2" alt="S.E.A - Sathya's English Academy" class="splash-gate-logo" decoding="async">
         <button class="splash-enter-btn" id="splashEnterBtn" type="button">
           <span>Tap to Enter</span>
           <span class="splash-enter-arrow" aria-hidden="true">→</span>
@@ -485,7 +488,7 @@
 
           <!-- Official Large S.E.A Brand Emblem -->
           <div class="hero-brand-emblem">
-            <img src="sea-logo.png?v=2" alt="S.E.A - Sathiya's English Academy" class="hero-main-logo">
+            <img src="sea-logo.png?v=2" alt="S.E.A - Sathiya's English Academy" class="hero-main-logo" decoding="async">
             <p class="hero-cursive-tagline">An Ocean Of Global English</p>
           </div>
           
@@ -596,8 +599,7 @@
               src="course-little-ripples.jpg" 
               alt="Little Ripples - Sathya's English Academy" 
               class="card-cover-photo"
-              loading="lazy"
-            >
+              loading="lazy" decoding="async">
           </div>
           <div class="card-content-body">
             <span class="card-floating-badge">Ages 8–10 / 8+</span>
@@ -622,8 +624,7 @@
               src="course-character-quest.jpg" 
               alt="Character Quest - Sathya's English Academy" 
               class="card-cover-photo"
-              loading="lazy"
-            >
+              loading="lazy" decoding="async">
           </div>
           <div class="card-content-body">
             <span class="card-floating-badge">Ages 10–12</span>
@@ -648,8 +649,7 @@
               src="course-stage-voice.jpg" 
               alt="Stage & Voice - Sathya's English Academy" 
               class="card-cover-photo"
-              loading="lazy"
-            >
+              loading="lazy" decoding="async">
           </div>
           <div class="card-content-body">
             <span class="card-floating-badge badge-featured">School Students</span>
@@ -674,8 +674,7 @@
               src="course-accent-training.jpg" 
               alt="Accent Training - Sathya's English Academy" 
               class="card-cover-photo"
-              loading="lazy"
-            >
+              loading="lazy" decoding="async">
           </div>
           <div class="card-content-body">
             <span class="card-floating-badge">Age Group: 5 &amp; Above</span>
@@ -700,8 +699,7 @@
               src="course-english-communication.jpg" 
               alt="English Communication - Sathya's English Academy" 
               class="card-cover-photo"
-              loading="lazy"
-            >
+              loading="lazy" decoding="async">
           </div>
           <div class="card-content-body">
             <span class="card-floating-badge">General / Open</span>
@@ -726,8 +724,7 @@
               src="course-business-communication.jpg" 
               alt="Business Communication - Sathya's English Academy" 
               class="card-cover-photo"
-              loading="lazy"
-            >
+              loading="lazy" decoding="async">
           </div>
           <div class="card-content-body">
             <span class="card-floating-badge">Professionals &amp; Job Seekers</span>
@@ -752,8 +749,7 @@
               src="course-global-currents.jpg" 
               alt="Global Currents - Sathya's English Academy" 
               class="card-cover-photo"
-              loading="lazy"
-            >
+              loading="lazy" decoding="async">
           </div>
           <div class="card-content-body">
             <span class="card-floating-badge badge-featured">Adults • Executive</span>
@@ -827,7 +823,7 @@
             <!-- CARD 1 -->
             <article class="coverflow-card" data-idx="0" data-img-src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80" data-img-title="Intimate Studio Immersion" data-img-desc="Personalized spoken airtime and direct phonetics coaching in Pallavaram.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=85" alt="Intimate Studio Immersion" class="coverflow-card-img" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=85" alt="Intimate Studio Immersion" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">ATELIER STUDIO</span>
                 <div class="coverflow-card-content">
@@ -840,7 +836,7 @@
             <!-- CARD 2 -->
             <article class="coverflow-card" data-idx="1" data-img-src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80" data-img-title="Acoustic Precision Drills" data-img-desc="Phonetic tongue placement, natural vowel sounds, and eliminating hesitation.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85" alt="Phonetic Precision Drills" class="coverflow-card-img" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85" alt="Phonetic Precision Drills" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">PHONETICS LAB</span>
                 <div class="coverflow-card-content">
@@ -853,7 +849,7 @@
             <!-- CARD 3 -->
             <article class="coverflow-card" data-idx="2" data-img-src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80" data-img-title="Public Speaking Poise" data-img-desc="Microphone technique, stage composure, and overcoming performance anxiety.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=85" alt="Public Speaking Poise" class="coverflow-card-img" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=85" alt="Public Speaking Poise" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">STAGE POISE</span>
                 <div class="coverflow-card-content">
@@ -866,7 +862,7 @@
             <!-- CARD 4 -->
             <article class="coverflow-card" data-idx="3" data-img-src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=80" data-img-title="Conversational Circles" data-img-desc="Fast-paced spontaneous debates without internal regional translation lag.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=85" alt="Conversational Circles" class="coverflow-card-img" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=85" alt="Conversational Circles" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">CONVERSATIONAL</span>
                 <div class="coverflow-card-content">
@@ -879,7 +875,7 @@
             <!-- CARD 5 -->
             <article class="coverflow-card" data-idx="4" data-img-src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80" data-img-title="Executive Rhetoric" data-img-desc="Mastering boardroom influence, articulate summaries, and persuasive speech.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=85" alt="Boardroom Rhetoric" class="coverflow-card-img" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=85" alt="Boardroom Rhetoric" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">EXECUTIVE</span>
                 <div class="coverflow-card-content">
@@ -892,7 +888,7 @@
             <!-- CARD 6 -->
             <article class="coverflow-card" data-idx="5" data-img-src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" data-img-title="Dialogue Masterclasses" data-img-desc="Interactive peer simulations with instantaneous vocal diagnostic feedback.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85" alt="Dialogue Masterclasses" class="coverflow-card-img" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85" alt="Dialogue Masterclasses" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">MASTERCLASS</span>
                 <div class="coverflow-card-content">
@@ -905,7 +901,7 @@
             <!-- CARD 7 -->
             <article class="coverflow-card" data-idx="6" data-img-src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=80" data-img-title="Acoustic Speech Library" data-img-desc="High-fidelity audio recordings to refine cadence and intonation rhythms.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=85" alt="Acoustic Speech Library" class="coverflow-card-img" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=85" alt="Acoustic Speech Library" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">AUDIO ARCHIVE</span>
                 <div class="coverflow-card-content">
@@ -918,7 +914,7 @@
             <!-- CARD 8 -->
             <article class="coverflow-card" data-idx="7" data-img-src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80" data-img-title="Confidence In Numbers" data-img-desc="Encouraging boutique cohorts where every student speaks in every hour.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85" alt="Confidence In Numbers" class="coverflow-card-img" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85" alt="Confidence In Numbers" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">BOUTIQUE COHORT</span>
                 <div class="coverflow-card-content">
@@ -931,7 +927,7 @@
             <!-- CARD 9 -->
             <article class="coverflow-card" data-idx="8" data-img-src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1200&q=80" data-img-title="Spontaneous Expression" data-img-desc="Framing impromptu narratives and captivating storytelling with ease.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=900&q=85" alt="Spontaneous Expression" class="coverflow-card-img" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=900&q=85" alt="Spontaneous Expression" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">STORYTELLING</span>
                 <div class="coverflow-card-content">
@@ -944,7 +940,7 @@
             <!-- CARD 10 -->
             <article class="coverflow-card" data-idx="9" data-img-src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" data-img-title="Auditory Voice Mapping" data-img-desc="1-on-1 phonetic analysis identifying native tongue influence and vowel shifts.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Auditory Voice Mapping" class="coverflow-card-img" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Auditory Voice Mapping" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">VOICE MAPPING</span>
                 <div class="coverflow-card-content">
@@ -957,7 +953,7 @@
             <!-- CARD 11 -->
             <article class="coverflow-card" data-idx="10" data-img-src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80" data-img-title="Global Benchmarking" data-img-desc="CEFR aligned fluency markers preparing candidates for global opportunities.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85" alt="Global Benchmarking" class="coverflow-card-img" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85" alt="Global Benchmarking" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">CEFR BENCHMARK</span>
                 <div class="coverflow-card-content">
@@ -970,7 +966,7 @@
             <!-- CARD 12 -->
             <article class="coverflow-card" data-idx="11" data-img-src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" data-img-title="Articulation Honors" data-img-desc="Celebrating fluent communicators who lead debates and speak without hesitation.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85" alt="Articulation Excellence" class="coverflow-card-img" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85" alt="Articulation Excellence" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">GRADUATION</span>
                 <div class="coverflow-card-content">
@@ -1038,7 +1034,7 @@
                     Kaviya used to cry before school recitation competitions. After 12 weeks at S.E.A studio cohorts, she won 2nd prize in the inter-school elocution! Her voice projection makes us so proud.
                   </p>
                   <div class="d-reviewer-row">
-                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&h=120&q=80" alt="Priya & Anand" class="d-reviewer-avatar" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&h=120&q=80" alt="Priya & Anand" class="d-reviewer-avatar" loading="lazy" decoding="async">
                     <div class="d-reviewer-info">
                       <h4 class="d-reviewer-name">Priya &amp; Anand</h4>
                       <span class="d-reviewer-role">Parents of Kaviya (4th Std) • Pallavaram</span>
@@ -1053,7 +1049,7 @@
                     Working with US &amp; UK clients daily, regional hesitation used to hold me back in sprint reviews. The 1:6 studio phonetics training completely transformed my spontaneous boardroom delivery.
                   </p>
                   <div class="d-reviewer-row">
-                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80" alt="Karthik N." class="d-reviewer-avatar" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80" alt="Karthik N." class="d-reviewer-avatar" loading="lazy" decoding="async">
                     <div class="d-reviewer-info">
                       <h4 class="d-reviewer-name">Karthik N.</h4>
                       <span class="d-reviewer-role">IT Lead • Executive Fluency Cohort</span>
@@ -1068,7 +1064,7 @@
                     The difference between school grammar classes and S.E.A is night and day. Aryan now speaks with natural English thought-flow instead of translating from Tamil in his head.
                   </p>
                   <div class="d-reviewer-row">
-                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&h=120&q=80" alt="Dr. Meenakshi S." class="d-reviewer-avatar" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&h=120&q=80" alt="Dr. Meenakshi S." class="d-reviewer-avatar" loading="lazy" decoding="async">
                     <div class="d-reviewer-info">
                       <h4 class="d-reviewer-name">Dr. Meenakshi S.</h4>
                       <span class="d-reviewer-role">Parent of Aryan • Junior Articulators</span>
@@ -1083,7 +1079,7 @@
                     Scored Band 8.0 on my first attempt! The lexical resource drills and timed speech simulations gave me the exact composure needed for the live examiner interview.
                   </p>
                   <div class="d-reviewer-row">
-                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80" alt="Siddharth M." class="d-reviewer-avatar" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80" alt="Siddharth M." class="d-reviewer-avatar" loading="lazy" decoding="async">
                     <div class="d-reviewer-info">
                       <h4 class="d-reviewer-name">Siddharth M.</h4>
                       <span class="d-reviewer-role">IELTS Academic • Band 8.0 Achieved</span>
@@ -1098,7 +1094,7 @@
                     Kaviya used to cry before school recitation competitions. After 12 weeks at S.E.A studio cohorts, she won 2nd prize in the inter-school elocution! Her voice projection makes us so proud.
                   </p>
                   <div class="d-reviewer-row">
-                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&h=120&q=80" alt="Priya & Anand" class="d-reviewer-avatar" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&h=120&q=80" alt="Priya & Anand" class="d-reviewer-avatar" loading="lazy" decoding="async">
                     <div class="d-reviewer-info">
                       <h4 class="d-reviewer-name">Priya &amp; Anand</h4>
                       <span class="d-reviewer-role">Parents of Kaviya (4th Std) • Pallavaram</span>
@@ -1112,7 +1108,7 @@
                     Working with US &amp; UK clients daily, regional hesitation used to hold me back in sprint reviews. The 1:6 studio phonetics training completely transformed my spontaneous boardroom delivery.
                   </p>
                   <div class="d-reviewer-row">
-                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80" alt="Karthik N." class="d-reviewer-avatar" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80" alt="Karthik N." class="d-reviewer-avatar" loading="lazy" decoding="async">
                     <div class="d-reviewer-info">
                       <h4 class="d-reviewer-name">Karthik N.</h4>
                       <span class="d-reviewer-role">IT Lead • Executive Fluency Cohort</span>
@@ -1126,7 +1122,7 @@
                     The difference between school grammar classes and S.E.A is night and day. Aryan now speaks with natural English thought-flow instead of translating from Tamil in his head.
                   </p>
                   <div class="d-reviewer-row">
-                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&h=120&q=80" alt="Dr. Meenakshi S." class="d-reviewer-avatar" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&h=120&q=80" alt="Dr. Meenakshi S." class="d-reviewer-avatar" loading="lazy" decoding="async">
                     <div class="d-reviewer-info">
                       <h4 class="d-reviewer-name">Dr. Meenakshi S.</h4>
                       <span class="d-reviewer-role">Parent of Aryan • Junior Articulators</span>
@@ -1140,7 +1136,7 @@
                     Scored Band 8.0 on my first attempt! The lexical resource drills and timed speech simulations gave me the exact composure needed for the live examiner interview.
                   </p>
                   <div class="d-reviewer-row">
-                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80" alt="Siddharth M." class="d-reviewer-avatar" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80" alt="Siddharth M." class="d-reviewer-avatar" loading="lazy" decoding="async">
                     <div class="d-reviewer-info">
                       <h4 class="d-reviewer-name">Siddharth M.</h4>
                       <span class="d-reviewer-role">IELTS Academic • Band 8.0 Achieved</span>
@@ -1162,7 +1158,7 @@
                     Dhruv used to mumble in front of relatives and freeze during school presentations. The weekly audio feedback and 1-on-1 coaching completely unlocked his natural speaking flow.
                   </p>
                   <div class="d-reviewer-row">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80" alt="Rajesh & Deepa" class="d-reviewer-avatar" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80" alt="Rajesh & Deepa" class="d-reviewer-avatar" loading="lazy" decoding="async">
                     <div class="d-reviewer-info">
                       <h4 class="d-reviewer-name">Rajesh &amp; Deepa</h4>
                       <span class="d-reviewer-role">Parents of Dhruv (5th Std) • Pallavaram</span>
@@ -1177,7 +1173,7 @@
                     I anchored our 1,200-student Annual Sports Day without trembling notes! Master Sathya taught me breath anchoring and eye contact pacing that made stage fear vanish.
                   </p>
                   <div class="d-reviewer-row">
-                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&h=120&q=80" alt="Aadhya V." class="d-reviewer-avatar" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&h=120&q=80" alt="Aadhya V." class="d-reviewer-avatar" loading="lazy" decoding="async">
                     <div class="d-reviewer-info">
                       <h4 class="d-reviewer-name">Aadhya V.</h4>
                       <span class="d-reviewer-role">8th Grade • School Assembly Anchor</span>
@@ -1192,7 +1188,7 @@
                     The impromptu speaking framework taught at S.E.A changed my career. I can now handle unscripted leadership town halls with absolute calm and persuasive clarity.
                   </p>
                   <div class="d-reviewer-row">
-                    <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=120&h=120&q=80" alt="Venkatesh K." class="d-reviewer-avatar" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=120&h=120&q=80" alt="Venkatesh K." class="d-reviewer-avatar" loading="lazy" decoding="async">
                     <div class="d-reviewer-info">
                       <h4 class="d-reviewer-name">Venkatesh K.</h4>
                       <span class="d-reviewer-role">Senior Project Manager • Global Currents</span>
@@ -1207,7 +1203,7 @@
                     Both our kids love the interactive storytelling sessions. They have started communicating with each other in fluent, expressive English at home without any prompting!
                   </p>
                   <div class="d-reviewer-row">
-                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&h=120&q=80" alt="Divya & Rangarajan" class="d-reviewer-avatar" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&h=120&q=80" alt="Divya & Rangarajan" class="d-reviewer-avatar" loading="lazy" decoding="async">
                     <div class="d-reviewer-info">
                       <h4 class="d-reviewer-name">Divya &amp; Rangarajan</h4>
                       <span class="d-reviewer-role">Parents of Sahana &amp; Rithvik • Little Ripples</span>
@@ -1222,7 +1218,7 @@
                     Dhruv used to mumble in front of relatives and freeze during school presentations. The weekly audio feedback and 1-on-1 coaching completely unlocked his natural speaking flow.
                   </p>
                   <div class="d-reviewer-row">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80" alt="Rajesh & Deepa" class="d-reviewer-avatar" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80" alt="Rajesh & Deepa" class="d-reviewer-avatar" loading="lazy" decoding="async">
                     <div class="d-reviewer-info">
                       <h4 class="d-reviewer-name">Rajesh &amp; Deepa</h4>
                       <span class="d-reviewer-role">Parents of Dhruv (5th Std) • Pallavaram</span>
@@ -1236,7 +1232,7 @@
                     I anchored our 1,200-student Annual Sports Day without trembling notes! Master Sathya taught me breath anchoring and eye contact pacing that made stage fear vanish.
                   </p>
                   <div class="d-reviewer-row">
-                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&h=120&q=80" alt="Aadhya V." class="d-reviewer-avatar" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&h=120&q=80" alt="Aadhya V." class="d-reviewer-avatar" loading="lazy" decoding="async">
                     <div class="d-reviewer-info">
                       <h4 class="d-reviewer-name">Aadhya V.</h4>
                       <span class="d-reviewer-role">8th Grade • School Assembly Anchor</span>
@@ -1250,7 +1246,7 @@
                     The impromptu speaking framework taught at S.E.A changed my career. I can now handle unscripted leadership town halls with absolute calm and persuasive clarity.
                   </p>
                   <div class="d-reviewer-row">
-                    <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=120&h=120&q=80" alt="Venkatesh K." class="d-reviewer-avatar" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=120&h=120&q=80" alt="Venkatesh K." class="d-reviewer-avatar" loading="lazy" decoding="async">
                     <div class="d-reviewer-info">
                       <h4 class="d-reviewer-name">Venkatesh K.</h4>
                       <span class="d-reviewer-role">Senior Project Manager • Global Currents</span>
@@ -1264,7 +1260,7 @@
                     Both our kids love the interactive storytelling sessions. They have started communicating with each other in fluent, expressive English at home without any prompting!
                   </p>
                   <div class="d-reviewer-row">
-                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&h=120&q=80" alt="Divya & Rangarajan" class="d-reviewer-avatar" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&h=120&q=80" alt="Divya & Rangarajan" class="d-reviewer-avatar" loading="lazy" decoding="async">
                     <div class="d-reviewer-info">
                       <h4 class="d-reviewer-name">Divya &amp; Rangarajan</h4>
                       <span class="d-reviewer-role">Parents of Sahana &amp; Rithvik • Little Ripples</span>
@@ -1338,8 +1334,7 @@
               src="blog-outdoor-kids.jpg" 
               alt="Children learning English beyond the classroom through nature" 
               class="learn-card-img"
-              loading="lazy"
-            >
+              loading="lazy" decoding="async">
           </div>
           <div class="learn-card-body">
             <h3 class="learn-card-title">Beyond the Classroom</h3>
@@ -1361,8 +1356,7 @@
               src="blog-garden-bed.jpg" 
               alt="The lush organic farm behind Sea Global Academy" 
               class="learn-card-img"
-              loading="lazy"
-            >
+              loading="lazy" decoding="async">
           </div>
           <div class="learn-card-body">
             <h3 class="learn-card-title">The Farm Behind Our Academy</h3>
@@ -1384,8 +1378,7 @@
               src="blog-children-gardening.jpg" 
               alt="Hands-on outdoor exploration building child communication and confidence" 
               class="learn-card-img"
-              loading="lazy"
-            >
+              loading="lazy" decoding="async">
           </div>
           <div class="learn-card-body">
             <h3 class="learn-card-title">Curiosity &amp; Confidence</h3>
@@ -1691,7 +1684,7 @@
       <!-- Top Row: Brand & Quick Links -->
       <div class="footer-top-grid">
         <div class="footer-brand-col">
-          <img src="sea-logo.png?v=2" alt="S.E.A - Sathya's English Academy" class="footer-brand-logo">
+          <img src="sea-logo.png?v=2" alt="S.E.A - Sathya's English Academy" class="footer-brand-logo" decoding="async">
           <div class="footer-tagline-pill">
             <span>An Ocean Of Global English</span>
           </div>
@@ -1752,7 +1745,7 @@
     <div class="ocean-image-panel">
       <button class="ocean-image-dismiss" id="closeImageModalBtn" aria-label="Close photo view">✕</button>
       <div class="ocean-image-viewer">
-        <img id="oceanLightboxImg" src="" alt="Studio Gallery View" class="ocean-lightbox-media">
+        <img id="oceanLightboxImg" src="" alt="Studio Gallery View" class="ocean-lightbox-media" decoding="async">
         <div class="ocean-image-caption">
           <span class="lightbox-caption-kicker">PALLAVARAM ATELIER ARCHIVE</span>
           <h4 id="modalImageTitle">Intimate Studio Immersion</h4>
@@ -1911,7 +1904,7 @@
       aria-label="Chat with S.E.A Global Academy on WhatsApp"
     >
       <div class="whatsapp-pulse-ring" aria-hidden="true"></div>
-      <img src="whatsapp-icon.png" alt="WhatsApp Chat" class="whatsapp-btn-img" width="62" height="62" />
+      <img src="whatsapp-icon.png" alt="WhatsApp Chat" class="whatsapp-btn-img" width="62" height="62" decoding="async" />
       <span class="whatsapp-tooltip">Chat on WhatsApp</span>
     </a>
   </aside>
@@ -1925,6 +1918,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

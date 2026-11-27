@@ -1944,6 +1944,8 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   position: relative;
   border-top: none;
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 750px;
 }
 
 .orb-learn-left {
@@ -2514,6 +2516,8 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   border-bottom: none;
   overflow: hidden;
   padding: 1.5rem 2rem 1.25rem;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 950px;
 }
 
 .impacts-ocean-orb {
