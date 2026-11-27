@@ -1175,20 +1175,19 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 
 .courses-desc {
   font-family: var(--font-para);
-  font-size: 1.16rem;
-  line-height: 1.7;
-  color: #475569;
-  max-width: 650px;
+  font-size: 1.32rem;
+  line-height: 1.75;
+  color: #334155;
+  max-width: 740px;
   margin: 0 auto;
 }
 
 .desc-highlight {
-  font-weight: 700;
-  color: #09131f;
-  background: rgba(0, 157, 196, 0.08);
-  padding: 0.12rem 0.5rem;
-  border-radius: 6px;
-  border-bottom: 1.5px solid rgba(0, 157, 196, 0.35);
+  font-weight: inherit;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  border: none;
 }
 
 /* Category Switcher Filter Tabs */
