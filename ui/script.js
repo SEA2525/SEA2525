@@ -3070,7 +3070,14 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================================
-     VIDEO SPLASH SCREEN ENGINE (Fast-Start Intro + Autoplay Audio Fallback)
+     BULLETPROOF VIDEO SPLASH SCREEN ENGINE
+     Features:
+     1. Pre-warm / eager video buffer loading (zero cold-start freeze)
+     2. Active Watchdog Heartbeat (monitors frame progress every 200ms)
+     3. Auto-Finish on animation completion (currentTime >= duration - 0.35s or 9.75s)
+     4. Stall / freeze auto-recovery + 2.5s graceful fail-safe into website
+     5. Universal Autoplay Audio Fallback (plays muted if browser blocks, seamless unmute)
+     6. Maximum hard-cap timeout of 10.8s (never leaves user waiting 16 seconds)
      ========================================================================== */
   initVideoSplashScreen();
 
@@ -3089,6 +3096,14 @@ document.addEventListener('DOMContentLoaded', () => {
     let entered = !entryGate;
     let waitingForUnmuteGesture = false;
     let maxSafetyTimer = null;
+    let watchdogTimer = null;
+    let lastTime = -1;
+    let freezeCount = 0;
+
+    // Eagerly pre-warm video buffer so bytes are ready in memory before user taps
+    try {
+      video.load();
+    } catch (_) {}
 
     function syncMuteButton(isMuted) {
       if (!muteBtn) return;
@@ -3108,35 +3123,91 @@ document.addEventListener('DOMContentLoaded', () => {
       if (soundPrompt) soundPrompt.hidden = true;
     }
 
-    function startSafetyTimer() {
-      if (maxSafetyTimer) clearTimeout(maxSafetyTimer);
-      maxSafetyTimer = setTimeout(closeSplash, 16000);
+    function stopWatchdog() {
+      if (watchdogTimer) {
+        clearInterval(watchdogTimer);
+        watchdogTimer = null;
+      }
+      if (maxSafetyTimer) {
+        clearTimeout(maxSafetyTimer);
+        maxSafetyTimer = null;
+      }
     }
 
     function closeSplash() {
       if (dismissed) return;
       dismissed = true;
-      if (maxSafetyTimer) {
-        clearTimeout(maxSafetyTimer);
-        maxSafetyTimer = null;
-      }
+      stopWatchdog();
+
       document.removeEventListener('keydown', onKeyDown);
-      video.pause();
+      try {
+        video.pause();
+      } catch (_) {}
+
       window.scrollTo(0, 0);
       splashScreen.classList.add('splash-fading');
       setTimeout(() => {
         splashScreen.classList.add('splash-hidden');
         window.scrollTo(0, 0);
-      }, 620);
+      }, 550);
+    }
+
+    // Active Watchdog Heartbeat: checks playback every 200ms
+    function startWatchdog() {
+      stopWatchdog();
+
+      // Absolute hard safety cap: 10.8s (video is 10.027s)
+      maxSafetyTimer = setTimeout(closeSplash, 10800);
+
+      lastTime = video.currentTime;
+      freezeCount = 0;
+
+      watchdogTimer = setInterval(() => {
+        if (dismissed) {
+          stopWatchdog();
+          return;
+        }
+
+        const cur = video.currentTime;
+        const dur = video.duration || 10.027;
+
+        // Condition 1: Video reached or is within 0.35s of end -> smoothly close immediately
+        if (cur >= dur - 0.35 || cur >= 9.75) {
+          closeSplash();
+          return;
+        }
+
+        // Condition 2: Detect playback stall / freeze
+        if (Math.abs(cur - lastTime) < 0.05) {
+          freezeCount++;
+          // If frozen for 1.2s (6 ticks) while entered, attempt auto-play nudge
+          if (freezeCount === 6) {
+            video.play().catch(() => {});
+          }
+          // If stuck on the exact same frame for 2.6s (13 ticks) -> fail-safe close so user is never stuck
+          if (freezeCount >= 13) {
+            closeSplash();
+            return;
+          }
+        } else {
+          // Playback is actively moving! Reset stall counter
+          freezeCount = 0;
+          lastTime = cur;
+        }
+      }, 200);
     }
 
     function startVideoWithSound(resetToZero) {
       if (dismissed) return;
+
+      if (resetToZero && video.readyState >= 1) {
+        try {
+          video.currentTime = 0;
+        } catch (_) {}
+      }
+
       video.muted = false;
       video.volume = 1;
-      if (resetToZero) {
-        video.currentTime = 0;
-      }
       syncMuteButton(false);
       hideSoundPrompt();
 
@@ -3144,17 +3215,26 @@ document.addEventListener('DOMContentLoaded', () => {
       if (pPlay && typeof pPlay.then === 'function') {
         pPlay.then(() => {
           hideSoundPrompt();
+          startWatchdog();
         }).catch(() => {
+          // Unmuted autoplay blocked by browser policy -> seamlessly continue with muted video
           video.muted = true;
           syncMuteButton(true);
           showSoundPrompt();
           const mutedPlay = video.play();
-          if (mutedPlay && typeof mutedPlay.catch === 'function') {
-            mutedPlay.catch(() => {
-              showSoundPrompt();
+          if (mutedPlay && typeof mutedPlay.then === 'function') {
+            mutedPlay.then(() => {
+              startWatchdog();
+            }).catch(() => {
+              // If both unmuted and muted play fail, don't leave user stuck -> close smoothly
+              closeSplash();
             });
+          } else {
+            startWatchdog();
           }
         });
+      } else {
+        startWatchdog();
       }
     }
 
@@ -3163,14 +3243,13 @@ document.addEventListener('DOMContentLoaded', () => {
       entered = true;
 
       startVideoWithSound(true);
-      startSafetyTimer();
       splashScreen.classList.remove('splash-gate-active');
 
       if (entryGate) {
         entryGate.classList.add('gate-exiting');
         setTimeout(() => {
           entryGate.hidden = true;
-        }, 380);
+        }, 360);
       }
     }
 
@@ -3201,12 +3280,13 @@ document.addEventListener('DOMContentLoaded', () => {
     splashScreen.addEventListener('click', (e) => {
       if (!entered || e.target.closest('#splashSkipBtn, #splashMuteBtn, #splashEntryGate')) return;
       if (waitingForUnmuteGesture || video.muted || video.paused) {
-        startVideoWithSound(video.currentTime > 0 && video.currentTime < 1.2);
+        startVideoWithSound(false);
       }
     });
 
     if (muteBtn) {
-      muteBtn.addEventListener('click', () => {
+      muteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         if (!entered) return;
         if (video.muted || video.paused) {
           startVideoWithSound(false);
@@ -3219,20 +3299,40 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (skipBtn) {
-      skipBtn.addEventListener('click', closeSplash);
+      skipBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeSplash();
+      });
     }
+
+    // Video playback progress & safety listeners
+    video.addEventListener('timeupdate', () => {
+      if (dismissed) return;
+      const dur = video.duration || 10.027;
+      if (video.currentTime >= dur - 0.35 || video.currentTime >= 9.75) {
+        closeSplash();
+      }
+    });
 
     video.addEventListener('ended', closeSplash);
     video.addEventListener('error', closeSplash);
+
     const sourceEl = video.querySelector('source');
     if (sourceEl) {
       sourceEl.addEventListener('error', closeSplash);
     }
 
+    video.addEventListener('stalled', () => {
+      if (!dismissed && entered) video.play().catch(() => {});
+    });
+    video.addEventListener('waiting', () => {
+      if (!dismissed && entered) video.play().catch(() => {});
+    });
+
+    // If no entry gate, start watchdog directly
     if (!entryGate) {
       splashScreen.classList.remove('splash-gate-active');
       startVideoWithSound(true);
-      startSafetyTimer();
     }
   }
 });
