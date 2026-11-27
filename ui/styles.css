@@ -1309,12 +1309,17 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   margin: 0 auto;
 }
 
+/* Haute Editorial Highlight (Exact Image 1 Style: Bold Italic Serif in Cyan) */
+.courses-editorial-accent,
 .desc-highlight {
-  font-weight: inherit;
-  color: inherit;
-  background: transparent;
-  padding: 0;
-  border: none;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 700;
+  color: #009DC4;
+  letter-spacing: -0.01em;
+  font-size: 1.05em;
+  display: inline;
+  text-shadow: 0 0 12px rgba(0, 157, 196, 0.2);
 }
 
 /* Category Switcher Filter Tabs */
