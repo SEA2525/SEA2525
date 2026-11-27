@@ -1199,12 +1199,12 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 .title-halo-line,
 .learn-halo-line {
   display: block;
-  height: 4px;
+  height: 5.5px;
   background: linear-gradient(90deg, transparent, #009DC4 15%, #22d3ee 50%, #009DC4 85%, transparent);
   background-size: 100% 100%;
-  margin: 0.95rem auto 0;
+  margin: 1rem auto 0;
   border-radius: 9999px;
-  box-shadow: 0 0 16px rgba(0, 157, 196, 0.6);
+  box-shadow: 0 0 20px rgba(0, 157, 196, 0.75), 0 0 8px rgba(34, 211, 238, 0.9);
   width: 0 !important;
   opacity: 0 !important;
   transform: scaleX(0.1);
@@ -1220,7 +1220,7 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 0.85rem;
+  margin-top: 0.95rem;
   width: 0 !important;
   opacity: 0 !important;
   transform: scaleX(0.1);
@@ -1236,14 +1236,14 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 .about-header-block.revealed .title-halo-line,
 .learn-header-center.revealed .learn-halo-line,
 .section-learn.revealed .learn-halo-line {
-  width: 280px !important;
-  max-width: 85% !important;
+  width: 420px !important;
+  max-width: 90% !important;
   opacity: 1 !important;
   transform: scaleX(1);
 }
 
 .contact-title-wrap.revealed .contact-wave-visual-wrap {
-  width: 240px !important;
+  width: 320px !important;
   opacity: 1 !important;
   transform: scaleX(1);
 }
@@ -1274,8 +1274,8 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   .about-header-block.revealed .title-halo-line,
   .learn-header-center.revealed .learn-halo-line,
   .section-learn.revealed .learn-halo-line {
-    width: 220px !important;
-    max-width: 80% !important;
+    width: 280px !important;
+    max-width: 85% !important;
   }
 }
 
@@ -3959,16 +3959,16 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 .footer-col-heading::after {
   content: '';
   display: block;
-  height: 2.5px;
-  width: 55px;
+  height: 3.5px;
+  width: 75px;
   background: linear-gradient(90deg, transparent, #009DC4 15%, #22d3ee 50%, #009DC4 85%, transparent);
   border-radius: 9999px;
-  margin: 0.45rem auto 0;
-  box-shadow: 0 0 12px rgba(0, 157, 196, 0.55);
+  margin: 0.5rem auto 0;
+  box-shadow: 0 0 14px rgba(0, 157, 196, 0.7);
 }
 
 .footer-links-col:last-child .footer-col-heading::after {
-  width: 75px;
+  width: 95px;
 }
 
 .footer-nav-list {
