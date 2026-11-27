@@ -3865,14 +3865,31 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 }
 
 .footer-col-heading {
+  position: relative;
+  display: inline-block;
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #092338;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
   text-align: center;
+}
+
+.footer-col-heading::after {
+  content: '';
+  display: block;
+  height: 2.5px;
+  width: 55px;
+  background: linear-gradient(90deg, transparent, #009DC4 15%, #22d3ee 50%, #009DC4 85%, transparent);
+  border-radius: 9999px;
+  margin: 0.45rem auto 0;
+  box-shadow: 0 0 12px rgba(0, 157, 196, 0.55);
+}
+
+.footer-links-col:last-child .footer-col-heading::after {
+  width: 75px;
 }
 
 .footer-nav-list {
