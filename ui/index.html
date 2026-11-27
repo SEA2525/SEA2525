@@ -3,17 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aura English | Boutique Language Training • Pallavaram, Chennai</title>
+  <title>Sea Global Academy | Speak English • Build Confidence • Shape Your Future</title>
   
-  <!-- Elite Typography: Caveat + Dancing Script + Fraunces + Plus Jakarta Sans 900 + BJCree -->
+  <!-- Elite Typography: Caveat + Dancing Script + Fraunces + Fredoka + Plus Jakarta Sans 900 + BJCree -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600;1,9..144,700&family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bjcree@latest/index.css">
   
+  <link rel="preload" as="image" href="splash-poster.jpg">
+  <link rel="preload" as="video" href="splash-intro.mp4" type="video/mp4">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+  <!-- ==========================================================================
+       VIDEO SPLASH SCREEN (Compressed Fast-Start Intro + Autoplay Sound Handler)
+       ========================================================================== -->
+  <div class="sea-splash-screen splash-gate-active" id="seaSplashScreen" aria-label="Welcome to Sathya's English Academy">
+    <video
+      id="splashVideoPlayer"
+      class="splash-video-player"
+      playsinline
+      webkit-playsinline
+      preload="auto"
+      poster="splash-poster.jpg"
+    >
+      <source src="splash-intro.mp4" type="video/mp4">
+    </video>
+
+    <!-- Pre-Entry Gate: Single tap unlocks Chrome audio for 100% sound from 0:00 -->
+    <div class="splash-entry-gate" id="splashEntryGate" role="button" tabindex="0" aria-label="Welcome to S.E.A — Tap to Enter with Sound">
+      <div class="splash-gate-glow" aria-hidden="true"></div>
+      <div class="splash-gate-card">
+        <img src="sea-logo.png?v=2" alt="S.E.A - Sathya's English Academy" class="splash-gate-logo">
+        <button class="splash-enter-btn" id="splashEnterBtn" type="button">
+          <span>Tap to Enter</span>
+          <span class="splash-enter-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Shown automatically only if audio playback still requires an extra tap -->
+    <button class="splash-sound-prompt" id="splashSoundPrompt" type="button" hidden aria-label="Tap to enable sound">
+      <svg class="splash-sound-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <span>Tap anywhere for sound</span>
+    </button>
+
+    <!-- Top Action Bar: Sound Toggle + Skip -->
+    <div class="splash-top-bar">
+      <div class="splash-spacer"></div>
+      <div class="splash-controls-group">
+        <button class="splash-control-btn splash-mute-btn" id="splashMuteBtn" type="button" aria-label="Mute or unmute intro sound" aria-pressed="false">
+          <svg class="splash-icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="splash-icon-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button class="splash-control-btn splash-skip-btn" id="splashSkipBtn" type="button" aria-label="Skip Splash Intro">
+          <svg class="skip-arrow-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Fullscreen Luxury Viewport (Pure White Canvas) -->
   <div class="viewport-canvas" id="viewportCanvas">
@@ -26,28 +91,36 @@
       <!-- Scroll Depth Indicator Line -->
       <div class="nav-scroll-progress" id="navScrollProgress"></div>
 
-      <!-- S.E.A Brand Identity (Left) -->
-      <a href="#" class="nav-brand-logo" aria-label="S.E.A Home">
-        <img src="sea-logo.png?v=2" alt="S.E.A - Sathya's English Academy" class="nav-brand-img">
-      </a>
-
-      <!-- 5 Navigation Sections (Center) -->
+      <!-- 5 Navigation Sections (Left) -->
       <nav class="nav-links-cluster">
         <a href="#" class="nav-link-item active" id="navLinkHome">Home</a>
         <a href="#coursesSection" class="nav-link-item" id="navLinkCourses">Courses</a>
-        <a href="#learnSection" class="nav-link-item" id="navLinkBlogs">Blogs</a>
         <a href="#impactSection" class="nav-link-item" id="navLinkImpacts">Gallery & Testimonials</a>
+        <a href="#learnSection" class="nav-link-item" id="navLinkBlogs">Blogs</a>
         <a href="#aboutSection" class="nav-link-item" id="navLinkAbout">About Us</a>
       </nav>
 
       <!-- Right Action CTA -->
       <div class="nav-actions">
-        <button class="nav-consult-pill" id="navModalTrigger">
-          <span>Schedule Visit</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
+        <button class="nav-level-test-pill btn-level-test-trigger" id="levelTestHeroBtn" type="button">
+          <span class="btn-shimmer-foil"></span>
+          <span class="btn-action-label">Take a free level test</span>
+          <span class="nav-level-test-arrow">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </button>
+        <button class="nav-consult-pill" id="navModalTrigger" type="button">
+          <span class="btn-shimmer-foil"></span>
+          <span class="btn-action-label">Book a free demo class</span>
+          <span class="nav-level-test-arrow">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
         </button>
       </div>
     </header>
@@ -165,8 +238,109 @@
           </div>
         </div>
 
+        <!-- Form Stage (Lead Capture: Name & Phone Number after answering all questions) -->
+        <div class="hud-stage-form" id="hudStageForm" style="display: none;">
+          <!-- Progress Tracker Header -->
+          <div class="quiz-status-row">
+            <div class="quiz-q-counter">
+              <span class="q-current">15</span>
+              <span class="q-sep">/</span>
+              <span class="q-total">15</span>
+            </div>
+            <div class="quiz-track-line">
+              <div class="quiz-track-fill" style="width: 100%;"></div>
+            </div>
+            <span class="quiz-phase-tag form-phase-tag">Final Step • Submit Test</span>
+          </div>
+
+          <!-- Submission Form Card -->
+          <div class="level-test-form-card" id="levelTestFormCard">
+            <div class="test-form-badge-pill">
+              <span class="test-form-badge-spark">✦</span>
+              <span>All Questions Answered</span>
+            </div>
+
+            <h3 class="test-form-headline">Complete Your Level Assessment</h3>
+            <p class="test-form-description">
+              Please provide your name and phone number to submit your test and receive your official S.E.A. English proficiency evaluation.
+            </p>
+
+            <form class="level-test-lead-form" id="levelTestLeadForm" onsubmit="return false;" novalidate>
+              <!-- Name Field -->
+              <div class="form-field-group">
+                <label for="levelTestName" class="form-field-label">
+                  <span>Name</span>
+                  <span class="field-required">*</span>
+                </label>
+                <div class="form-input-container">
+                  <svg class="input-inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                  <input 
+                    type="text" 
+                    id="levelTestName" 
+                    class="form-text-input" 
+                    placeholder="Enter your name" 
+                    required 
+                    autocomplete="name"
+                  />
+                </div>
+              </div>
+
+              <!-- Phone Number Field -->
+              <div class="form-field-group">
+                <label for="levelTestPhone" class="form-field-label">
+                  <span>Phone Number</span>
+                  <span class="field-required">*</span>
+                </label>
+                <div class="form-input-container">
+                  <svg class="input-inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <input 
+                    type="tel" 
+                    id="levelTestPhone" 
+                    class="form-text-input" 
+                    placeholder="Enter your phone number (e.g. 74182 92525)" 
+                    required 
+                    autocomplete="tel"
+                  />
+                </div>
+              </div>
+
+              <!-- Form Error Message Notice -->
+              <div class="form-error-notice" id="levelTestFormError" style="display: none;"></div>
+
+              <!-- Form Action Buttons -->
+              <div class="form-action-row">
+                <button type="button" class="btn-form-back" id="levelTestFormBackBtn">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  <span>Review Answers</span>
+                </button>
+                <button type="submit" class="btn-submit-test-primary" id="levelTestSubmitBtn">
+                  <span>Submit My Test</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
+
+              <div class="form-assurance-tag">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Confidential. Your diagnostic report is prepared instantly.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+
         <!-- Result Stage (Calculated Internally, Pure Positive Motivation) -->
         <div class="hud-stage-result" id="hudStageResult" style="display: none;">
+          <!-- Congratulations Banner with Dynamic User Name -->
+          <div class="result-congrats-banner" id="resultCongratsBanner">
+            <div class="congrats-badge-pill">
+              <span class="congrats-party-icon">🎉</span>
+              <span>Test Submitted Successfully</span>
+            </div>
+            <h2 class="congrats-headline">
+              Congratulations <span class="congrats-user-name" id="congratsUserName">Student</span>!
+            </h2>
+            <p class="congrats-subtext">Your test has been submitted successfully.</p>
+          </div>
+
           <div class="result-celebration-kicker">
             <span class="result-sparkle">✦</span>
             <span>YOUR SEA PROFICIENCY DISCOVERY</span>
@@ -183,7 +357,7 @@
             <h3 class="result-mantra-title" id="resultMantraTitle">Build smooth flow, tense ease, natural sparks with SEA.</h3>
 
             <p class="result-mantra-desc" id="resultMantraDesc">
-              Our diagnostic confirms your readiness for speech acceleration. Through guaranteed microphone airtime in our signature 1:6 studio cohorts, you'll command effortless clarity and executive boardroom poise.
+              Our diagnostic confirms your readiness for speech acceleration. Through guaranteed microphone airtime in our signature studio cohorts, you'll command effortless clarity and executive boardroom poise.
             </p>
 
             <!-- Infographic Meter with Matched Highlight -->
@@ -216,7 +390,7 @@
             <!-- Result Actions -->
             <div class="result-actions-cluster">
               <a href="#coursesSection" class="btn-result-cohort" id="resultCohortBtn">
-                <span>Explore Matching 1:6 Cohort</span>
+                <span>Explore Matching Cohort</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </a>
               <button class="btn-result-retake" id="resultRetakeBtn" type="button">
@@ -290,13 +464,19 @@
       <!-- RIGHT: Clean S.E.A Brand Identity & Luxury Manifesto -->
       <div class="editorial-stage-right manifesto-stage" id="editorialStage">
         <div class="manifesto-card">
+
+          <!-- Official Large S.E.A Brand Emblem -->
+          <div class="hero-brand-emblem">
+            <img src="sea-logo.png?v=2" alt="S.E.A - Sathiya's English Academy" class="hero-main-logo">
+            <p class="hero-cursive-tagline">your ocean of english</p>
+          </div>
           
           <!-- Hero Statement — S.E.A Luxury Manifesto -->
           <div class="hero-compact-statement">
             <!-- Decorative accent line with shimmering beam -->
             <div class="stmt-accent-rule"></div>
             <h1 class="compact-line-primary">
-              Unlock <span class="ocean-liquid-word" data-text="Fluent, Confident">Fluent, Confident</span> English Communication <span class="ampersand-glow">&amp;</span> Refined <span class="ocean-liquid-word" data-text="Global Accents">Global Accents</span> at <span class="brand-shimmer-highlight">Sathya’s English Academy (S.E.A)</span>.
+              Unlock <span class="ocean-liquid-word" data-text="Fluent, Confident">Fluent, Confident</span> English Communication <span class="ampersand-glow">&amp;</span> Refined <span class="ocean-liquid-word" data-text="Global Accents">Global Accents</span>.
             </h1>
             <p class="compact-line-tertiary">
               We help you express your ideas with <span class="command-flair-word">effortless clarity</span>, <span class="command-flair-word">poise</span>, and <span class="command-flair-word">impact</span> in any conversation.
@@ -305,22 +485,15 @@
 
           <!-- Minimalist Luxury Action Buttons (Ocean Blue) -->
           <div class="manifesto-action-cluster">
-            <button class="btn-manifesto-action btn-ocean-solid btn-level-test-trigger" id="levelTestHeroBtn">
+            <a href="#coursesSection" class="btn-manifesto-action btn-ocean-solid">
               <span class="btn-shimmer-foil"></span>
-              <span class="btn-action-label">Take a free level test</span>
+              <span class="btn-action-label">Enroll Now</span>
               <div class="btn-action-arrow">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </div>
-            </button>
-
-            <a href="#coursesSection" class="btn-manifesto-whisper btn-ocean-ghost">
-              <span>Explore Courses</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
             </a>
           </div>
 
@@ -332,6 +505,36 @@
     <!-- Ambient Ocean Light Glow Backdrop for Real Canvas Waves -->
     <div class="hero-ocean-light-waves" aria-hidden="true">
       <div class="waves-ambient-glow"></div>
+    </div>
+
+    <!-- Smooth Multi-Tone Ocean Blue Wave Section Divider -->
+    <div class="hero-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 84" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="heroWaveBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#bae6fd"></stop>
+            <stop offset="55%" stop-color="#dcf2fc"></stop>
+            <stop offset="100%" stop-color="#f0f9fc"></stop>
+          </linearGradient>
+        </defs>
+        <path
+          class="divider-wave-back"
+          d="M0,22 C240,58 480,2 720,30 C960,58 1200,8 1440,34 L1440,84 L0,84 Z"
+        ></path>
+        <path
+          class="divider-wave-mid"
+          d="M0,36 C280,8 560,64 840,34 C1080,10 1280,54 1440,36 L1440,84 L0,84 Z"
+        ></path>
+        <path
+          class="divider-wave-subfront"
+          d="M0,50 C300,74 620,24 940,50 C1160,68 1330,36 1440,48 L1440,84 L0,84 Z"
+        ></path>
+        <path
+          class="divider-wave-front"
+          fill="url(#heroWaveBlueGrad)"
+          d="M0,62 C340,34 680,78 1020,54 C1220,40 1350,62 1440,54 L1440,84 L0,84 Z"
+        ></path>
+      </svg>
     </div>
 
   </div>
@@ -348,10 +551,6 @@
       
       <!-- Clean Centered Section Header with Glowing Effects -->
       <div class="courses-header-block" id="coursesHeaderBlock">
-        <div class="courses-ocean-pill">
-          <span class="sparkle-cyan">✦</span>
-          <span>INTIMATE 1:6 STUDIO COHORTS • PALLAVARAM</span>
-        </div>
         <h2 class="courses-title" id="coursesTitle">
           Courses / Programs <span class="ocean-text-accent">Offered</span>
           <span class="title-halo-line" id="headerHaloLine"></span>
@@ -361,212 +560,199 @@
         </p>
       </div>
 
-      <!-- Row 1: 3 Featured Studio Cohort Cards -->
-      <div class="courses-grid courses-grid-three" id="coursesGridThree">
-        
-        <!-- CARD 1: Little Ripples (Ages 8–10 / 8+) -->
-        <article class="course-card" data-course="ripples" tabindex="0">
-          <div class="card-cover-wrapper">
-            <span class="card-floating-badge">Foundations • Ages 8–10</span>
-            <img 
-              src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" 
-              alt="Little Ripples" 
-              class="card-cover-photo"
-              loading="lazy"
-            >
-          </div>
-          <div class="card-content-body">
-            <div class="card-headline-row">
-              <h3 class="course-name">Little Ripples</h3>
-              <span class="course-price-tag">1:6 Ratio</span>
-            </div>
-            <p class="course-mentor-line">Warm, playful, and instantly attractive to parents.</p>
-            <div class="course-specs-box">
-              <div class="spec-cell">
-                <div class="spec-cell-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                  </svg>
-                </div>
-                <div class="spec-cell-text">
-                  <span class="spec-label">Ages</span>
-                  <span class="spec-val">8 – 10 Yrs</span>
-                </div>
-              </div>
-              <div class="spec-cell-divider"></div>
-              <div class="spec-cell">
-                <div class="spec-cell-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                  </svg>
-                </div>
-                <div class="spec-cell-text">
-                  <span class="spec-label">Duration</span>
-                  <span class="spec-val">12 Weeks • 24 hrs</span>
-                </div>
-              </div>
-            </div>
-            <button class="btn-view-course btn-outline" data-course="ripples" type="button">
-              <span>View Program</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- CARD 2: Character Quest (Ages 10–12) -->
-        <article class="course-card" data-course="character_quest" tabindex="0">
-          <div class="card-cover-wrapper">
-            <span class="card-floating-badge">Adventure • Ages 10–12</span>
-            <img 
-              src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80" 
-              alt="Character Quest" 
-              class="card-cover-photo"
-              loading="lazy"
-            >
-          </div>
-          <div class="card-content-body">
-            <div class="card-headline-row">
-              <h3 class="course-name">Character Quest</h3>
-              <span class="course-price-tag">1:6 Ratio</span>
-            </div>
-            <p class="course-mentor-line">Already sounds like an engaging, gamified adventure.</p>
-            <div class="course-specs-box">
-              <div class="spec-cell">
-                <div class="spec-cell-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                  </svg>
-                </div>
-                <div class="spec-cell-text">
-                  <span class="spec-label">Ages</span>
-                  <span class="spec-val">10 – 12 Yrs</span>
-                </div>
-              </div>
-              <div class="spec-cell-divider"></div>
-              <div class="spec-cell">
-                <div class="spec-cell-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                  </svg>
-                </div>
-                <div class="spec-cell-text">
-                  <span class="spec-label">Duration</span>
-                  <span class="spec-val">12 Weeks • 24 hrs</span>
-                </div>
-              </div>
-            </div>
-            <button class="btn-view-course btn-outline" data-course="character_quest" type="button">
-              <span>View Program</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- CARD 3: Stage & Voice (School Students) - Featured Focus -->
-        <article class="course-card card-featured" data-course="stage_voice" tabindex="0">
-          <div class="card-cover-wrapper">
-            <span class="card-floating-badge badge-featured">Signature • School Students</span>
-            <img 
-              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" 
-              alt="Stage & Voice" 
-              class="card-cover-photo"
-              loading="lazy"
-            >
-          </div>
-          <div class="card-content-body">
-            <div class="card-headline-row">
-              <h3 class="course-name">Stage &amp; Voice</h3>
-              <span class="course-price-tag tag-featured">1:6 Ratio</span>
-            </div>
-            <p class="course-mentor-line">Modern, bold, and tells teens and parents the exact skill they’ll master.</p>
-            <div class="course-specs-box">
-              <div class="spec-cell">
-                <div class="spec-cell-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                  </svg>
-                </div>
-                <div class="spec-cell-text">
-                  <span class="spec-label">Audience</span>
-                  <span class="spec-val">Teens &amp; School</span>
-                </div>
-              </div>
-              <div class="spec-cell-divider"></div>
-              <div class="spec-cell">
-                <div class="spec-cell-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                  </svg>
-                </div>
-                <div class="spec-cell-text">
-                  <span class="spec-label">Duration</span>
-                  <span class="spec-val">12 Weeks • 24 hrs</span>
-                </div>
-              </div>
-            </div>
-            <button class="btn-view-course btn-solid-dark" data-course="stage_voice" type="button">
-              <span>View Program</span>
-            </button>
-          </div>
-        </article>
-
+      <!-- Category Switcher Filter Tabs -->
+      <div class="courses-filter-bar" id="coursesFilterBar">
+        <button class="filter-tab active" data-filter="all" type="button">All Programs (7)</button>
+        <button class="filter-tab" data-filter="school" type="button">Kids &amp; School (3)</button>
+        <button class="filter-tab" data-filter="fluency" type="button">Accent &amp; Fluency (2)</button>
+        <button class="filter-tab" data-filter="executive" type="button">Professionals &amp; Adults (2)</button>
       </div>
 
-      <!-- Row 2: 1 Bottom Centered Executive Program Card -->
-      <div class="courses-bottom-row" id="coursesBottomRow">
-        <!-- CARD 4: Global Currents (Adults) -->
-        <article class="course-card course-card-solo" data-course="global_currents" tabindex="0">
+      <!-- 7 Curated Studio Cohort Cards Grid -->
+      <div class="courses-grid-seven" id="coursesGrid">
+        
+        <!-- CARD 1: Little Ripples -->
+        <article class="course-card" data-course="ripples" data-category="school" tabindex="0">
           <div class="card-cover-wrapper">
-            <span class="card-floating-badge">Executive • Adults</span>
             <img 
-              src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" 
-              alt="Global Currents" 
+              src="course-little-ripples.jpg" 
+              alt="Little Ripples - Sathya's English Academy" 
               class="card-cover-photo"
               loading="lazy"
             >
           </div>
           <div class="card-content-body">
+            <span class="card-floating-badge">Ages 8–10 / 8+</span>
             <div class="card-headline-row">
-              <h3 class="course-name">Global Currents</h3>
-              <span class="course-price-tag">1:6 Ratio</span>
+              <h3 class="course-name">Little Ripples</h3>
             </div>
-            <p class="course-mentor-line">Sleek, aspirational, and subtly highlights your accent and international communication focus.</p>
-            <div class="course-specs-box">
-              <div class="spec-cell">
-                <div class="spec-cell-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                  </svg>
-                </div>
-                <div class="spec-cell-text">
-                  <span class="spec-label">Audience</span>
-                  <span class="spec-val">Adults &amp; Professionals</span>
-                </div>
-              </div>
-              <div class="spec-cell-divider"></div>
-              <div class="spec-cell">
-                <div class="spec-cell-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                  </svg>
-                </div>
-                <div class="spec-cell-text">
-                  <span class="spec-label">Duration</span>
-                  <span class="spec-val">10 Weeks • 20 hrs</span>
-                </div>
-              </div>
-            </div>
-            <button class="btn-view-course btn-outline" data-course="global_currents" type="button">
+            <p class="course-mentor-line">Immersive, nature-based pedagogy that sparks curiosity, observation, and natural language expression.</p>
+            <button class="btn-view-course btn-solid-dark" data-course="ripples" type="button">
               <span>View Program</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
             </button>
           </div>
         </article>
+
+        <!-- CARD 2: Character Quest -->
+        <article class="course-card" data-course="character_quest" data-category="school" tabindex="0">
+          <div class="card-cover-wrapper">
+            <img 
+              src="course-character-quest.jpg" 
+              alt="Character Quest - Sathya's English Academy" 
+              class="card-cover-photo"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-content-body">
+            <span class="card-floating-badge">Ages 10–12</span>
+            <div class="card-headline-row">
+              <h3 class="course-name">Character Quest</h3>
+            </div>
+            <p class="course-mentor-line">Character-building training paired with English development to nurture values, mindset, and confident self-expression.</p>
+            <button class="btn-view-course btn-solid-dark" data-course="character_quest" type="button">
+              <span>View Program</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 3: Stage & Voice -->
+        <article class="course-card" data-course="stage_voice" data-category="school" tabindex="0">
+          <div class="card-cover-wrapper">
+            <img 
+              src="course-stage-voice.jpg" 
+              alt="Stage & Voice - Sathya's English Academy" 
+              class="card-cover-photo"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-content-body">
+            <span class="card-floating-badge badge-featured">School Students</span>
+            <div class="card-headline-row">
+              <h3 class="course-name">Stage &amp; Voice</h3>
+            </div>
+            <p class="course-mentor-line">Practical English communication, public speaking, and accent training to build stage confidence and clarity.</p>
+            <button class="btn-view-course btn-solid-dark" data-course="stage_voice" type="button">
+              <span>View Program</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 4: Accent Training -->
+        <article class="course-card" data-course="accent_training" data-category="fluency" tabindex="0">
+          <div class="card-cover-wrapper">
+            <img 
+              src="course-accent-training.jpg" 
+              alt="Accent Training - Sathya's English Academy" 
+              class="card-cover-photo"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-content-body">
+            <span class="card-floating-badge">Age Group: 5 &amp; Above</span>
+            <div class="card-headline-row">
+              <h3 class="course-name">Accent Training</h3>
+            </div>
+            <p class="course-mentor-line">Pronunciation correction, intonation, pitch, rhythm, and neutralization of mother tongue influence.</p>
+            <button class="btn-view-course btn-solid-dark" data-course="accent_training" type="button">
+              <span>View Program</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 5: English Communication -->
+        <article class="course-card" data-course="english_communication" data-category="fluency" tabindex="0">
+          <div class="card-cover-wrapper">
+            <img 
+              src="course-english-communication.jpg" 
+              alt="English Communication - Sathya's English Academy" 
+              class="card-cover-photo"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-content-body">
+            <span class="card-floating-badge">General / Open</span>
+            <div class="card-headline-row">
+              <h3 class="course-name">English Communication</h3>
+            </div>
+            <p class="course-mentor-line">Practical spoken English, grammar mastery, everyday conversational fluency, and confidence building.</p>
+            <button class="btn-view-course btn-solid-dark" data-course="english_communication" type="button">
+              <span>View Program</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 6: Business Communication -->
+        <article class="course-card" data-course="business_communication" data-category="executive" tabindex="0">
+          <div class="card-cover-wrapper">
+            <img 
+              src="course-business-communication.jpg" 
+              alt="Business Communication - Sathya's English Academy" 
+              class="card-cover-photo"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-content-body">
+            <span class="card-floating-badge">Professionals &amp; Job Seekers</span>
+            <div class="card-headline-row">
+              <h3 class="course-name">Business Communication</h3>
+            </div>
+            <p class="course-mentor-line">Corporate email etiquette, executive presentations, meeting dynamics, and professional negotiation.</p>
+            <button class="btn-view-course btn-solid-dark" data-course="business_communication" type="button">
+              <span>View Program</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 7: Global Currents (Adults Flagship Executive) -->
+        <article class="course-card card-featured course-card-flagship" data-course="global_currents" data-category="executive" tabindex="0">
+          <div class="card-cover-wrapper">
+            <img 
+              src="course-global-currents.jpg" 
+              alt="Global Currents - Sathya's English Academy" 
+              class="card-cover-photo"
+              loading="lazy"
+            >
+          </div>
+          <div class="card-content-body">
+            <span class="card-floating-badge badge-featured">Adults • Executive</span>
+            <div class="card-headline-row">
+              <h3 class="course-name">Global Currents</h3>
+            </div>
+            <p class="course-mentor-line">Tailored English Communication, business English and accent training for workplace and everyday success.</p>
+            <button class="btn-view-course btn-solid-dark" data-course="global_currents" type="button">
+              <span>View Program</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </article>
+
       </div>
 
     </div>
@@ -586,16 +772,12 @@
       
       <!-- Master Section Header: GALLERY & TESTIMONIALS -->
       <div class="impacts-header-block">
-        <div class="master-ocean-pill">
-          <span class="ocean-dot-pulse"></span>
-          <span class="master-kicker">STUDIO MOMENTS &amp; REAL VOICES</span>
-        </div>
         <h2 class="gallery-big-heading">
           Gallery &amp; <span class="ocean-text-accent">Testimonials</span>
           <span class="title-halo-line"></span>
         </h2>
         <p class="master-subheading">
-          Witness spontaneous fluency in action. Explore our boutique 1:6 studio immersion in Pallavaram, watch live student speech reels, and discover heartfelt parent transformations.
+          Witness spontaneous fluency in action. Explore our boutique studio immersion in Pallavaram, watch live student speech reels, and discover heartfelt parent transformations.
         </p>
       </div>
 
@@ -603,527 +785,465 @@
            SUBHEAD 1: STUDIO GALLERY (CONTINUOUS OCEANIC RUNWAY)
            ==================================================================== -->
       <div class="sub-section-container sub-gallery-section" id="gallerySubSection">
-        <div class="subhead-header-row">
-          <div class="subhead-title-wrap">
-            <span class="subhead-index-pill">01 • VISUAL IMMERSION</span>
-            <h3 class="subhead-title">Atelier Moments &amp; Studio Gallery</h3>
-            <p class="subhead-desc">Candid glimpses from our 1:6 discussion tables, acoustic phonetics lab, and speech podium.</p>
-          </div>
-          <div class="subhead-action-wrap">
-            <div class="gallery-gesture-hint">
-              <span class="hint-pulse-dot"></span>
-              <span>Drag or double-click to navigate</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 12-Card Continuous Slow Moving Interactive Gallery Track -->
-        <div class="gallery-reel-viewport" id="galleryViewport" tabindex="0">
-          <div class="gallery-reel-track" id="galleryTrack">
+        <!-- 3D Depth Cover Flow Stage (Matches User Reference) -->
+        <div class="coverflow-carousel-stage" id="galleryCoverflowStage" tabindex="0">
+          <div class="coverflow-track" id="galleryCoverflowTrack">
             
             <!-- CARD 1 -->
-            <article class="gallery-reel-card" data-idx="1" data-img-src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80" data-img-title="1:6 Intimate Studio Immersion" data-img-desc="Personalized spoken airtime and direct phonetics coaching in Pallavaram.">
-              <div class="gallery-reel-img-wrap">
-                <span class="gallery-reel-badge">ATELIER STUDIO</span>
-                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=700&q=80" alt="1:6 Intimate Studio Immersion" class="gallery-reel-img" loading="lazy">
-                <div class="gallery-card-shimmer"></div>
-              </div>
-              <div class="gallery-reel-content">
-                <h4>1:6 Studio Immersion</h4>
-                <p>Personalized spoken airtime and direct phonetics coaching in Pallavaram.</p>
+            <article class="coverflow-card" data-idx="0" data-img-src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80" data-img-title="Intimate Studio Immersion" data-img-desc="Personalized spoken airtime and direct phonetics coaching in Pallavaram.">
+              <div class="coverflow-card-inner">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=85" alt="Intimate Studio Immersion" class="coverflow-card-img" loading="lazy">
+                <div class="coverflow-card-gradient"></div>
+                <span class="coverflow-card-badge">ATELIER STUDIO</span>
+                <div class="coverflow-card-content">
+                  <h4>Intimate Studio Immersion</h4>
+                  <p>Personalized spoken airtime and direct phonetics coaching in Pallavaram.</p>
+                </div>
               </div>
             </article>
 
             <!-- CARD 2 -->
-            <article class="gallery-reel-card" data-idx="2" data-img-src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80" data-img-title="Acoustic Precision Drills" data-img-desc="Phonetic tongue placement, natural vowel sounds, and eliminating hesitation.">
-              <div class="gallery-reel-img-wrap">
-                <span class="gallery-reel-badge">PHONETICS LAB</span>
-                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80" alt="Phonetic Precision Drills" class="gallery-reel-img" loading="lazy">
-                <div class="gallery-card-shimmer"></div>
-              </div>
-              <div class="gallery-reel-content">
-                <h4>Acoustic Precision Drills</h4>
-                <p>Phonetic tongue placement, natural vowel sounds, and eliminating hesitation.</p>
+            <article class="coverflow-card" data-idx="1" data-img-src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80" data-img-title="Acoustic Precision Drills" data-img-desc="Phonetic tongue placement, natural vowel sounds, and eliminating hesitation.">
+              <div class="coverflow-card-inner">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85" alt="Phonetic Precision Drills" class="coverflow-card-img" loading="lazy">
+                <div class="coverflow-card-gradient"></div>
+                <span class="coverflow-card-badge">PHONETICS LAB</span>
+                <div class="coverflow-card-content">
+                  <h4>Acoustic Precision Drills</h4>
+                  <p>Phonetic tongue placement, natural vowel sounds, and eliminating hesitation.</p>
+                </div>
               </div>
             </article>
 
             <!-- CARD 3 -->
-            <article class="gallery-reel-card" data-idx="3" data-img-src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80" data-img-title="Public Speaking Poise" data-img-desc="Microphone technique, stage composure, and overcoming performance anxiety.">
-              <div class="gallery-reel-img-wrap">
-                <span class="gallery-reel-badge">STAGE POISE</span>
-                <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=700&q=80" alt="Public Speaking Poise" class="gallery-reel-img" loading="lazy">
-                <div class="gallery-card-shimmer"></div>
-              </div>
-              <div class="gallery-reel-content">
-                <h4>Public Speaking Poise</h4>
-                <p>Microphone technique, stage composure, and overcoming performance anxiety.</p>
+            <article class="coverflow-card" data-idx="2" data-img-src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80" data-img-title="Public Speaking Poise" data-img-desc="Microphone technique, stage composure, and overcoming performance anxiety.">
+              <div class="coverflow-card-inner">
+                <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=85" alt="Public Speaking Poise" class="coverflow-card-img" loading="lazy">
+                <div class="coverflow-card-gradient"></div>
+                <span class="coverflow-card-badge">STAGE POISE</span>
+                <div class="coverflow-card-content">
+                  <h4>Public Speaking Poise</h4>
+                  <p>Microphone technique, stage composure, and overcoming performance anxiety.</p>
+                </div>
               </div>
             </article>
 
             <!-- CARD 4 -->
-            <article class="gallery-reel-card" data-idx="4" data-img-src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=80" data-img-title="Conversational Circles" data-img-desc="Fast-paced spontaneous debates without internal regional translation lag.">
-              <div class="gallery-reel-img-wrap">
-                <span class="gallery-reel-badge">CONVERSATIONAL</span>
-                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=700&q=80" alt="Conversational Circles" class="gallery-reel-img" loading="lazy">
-                <div class="gallery-card-shimmer"></div>
-              </div>
-              <div class="gallery-reel-content">
-                <h4>Conversational Circles</h4>
-                <p>Fast-paced spontaneous debates without internal regional translation lag.</p>
+            <article class="coverflow-card" data-idx="3" data-img-src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=80" data-img-title="Conversational Circles" data-img-desc="Fast-paced spontaneous debates without internal regional translation lag.">
+              <div class="coverflow-card-inner">
+                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=85" alt="Conversational Circles" class="coverflow-card-img" loading="lazy">
+                <div class="coverflow-card-gradient"></div>
+                <span class="coverflow-card-badge">CONVERSATIONAL</span>
+                <div class="coverflow-card-content">
+                  <h4>Conversational Circles</h4>
+                  <p>Fast-paced spontaneous debates without internal regional translation lag.</p>
+                </div>
               </div>
             </article>
 
             <!-- CARD 5 -->
-            <article class="gallery-reel-card" data-idx="5" data-img-src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80" data-img-title="Executive Rhetoric" data-img-desc="Mastering boardroom influence, articulate summaries, and persuasive speech.">
-              <div class="gallery-reel-img-wrap">
-                <span class="gallery-reel-badge">EXECUTIVE</span>
-                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=700&q=80" alt="Boardroom Rhetoric" class="gallery-reel-img" loading="lazy">
-                <div class="gallery-card-shimmer"></div>
-              </div>
-              <div class="gallery-reel-content">
-                <h4>Executive Rhetoric</h4>
-                <p>Mastering boardroom influence, articulate summaries, and persuasive speech.</p>
+            <article class="coverflow-card" data-idx="4" data-img-src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80" data-img-title="Executive Rhetoric" data-img-desc="Mastering boardroom influence, articulate summaries, and persuasive speech.">
+              <div class="coverflow-card-inner">
+                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=85" alt="Boardroom Rhetoric" class="coverflow-card-img" loading="lazy">
+                <div class="coverflow-card-gradient"></div>
+                <span class="coverflow-card-badge">EXECUTIVE</span>
+                <div class="coverflow-card-content">
+                  <h4>Executive Rhetoric</h4>
+                  <p>Mastering boardroom influence, articulate summaries, and persuasive speech.</p>
+                </div>
               </div>
             </article>
 
             <!-- CARD 6 -->
-            <article class="gallery-reel-card" data-idx="6" data-img-src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" data-img-title="Dialogue Masterclasses" data-img-desc="Interactive peer simulations with instantaneous vocal diagnostic feedback.">
-              <div class="gallery-reel-img-wrap">
-                <span class="gallery-reel-badge">MASTERCLASS</span>
-                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80" alt="Dialogue Masterclasses" class="gallery-reel-img" loading="lazy">
-                <div class="gallery-card-shimmer"></div>
-              </div>
-              <div class="gallery-reel-content">
-                <h4>Dialogue Masterclasses</h4>
-                <p>Interactive peer simulations with instantaneous vocal diagnostic feedback.</p>
+            <article class="coverflow-card" data-idx="5" data-img-src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" data-img-title="Dialogue Masterclasses" data-img-desc="Interactive peer simulations with instantaneous vocal diagnostic feedback.">
+              <div class="coverflow-card-inner">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85" alt="Dialogue Masterclasses" class="coverflow-card-img" loading="lazy">
+                <div class="coverflow-card-gradient"></div>
+                <span class="coverflow-card-badge">MASTERCLASS</span>
+                <div class="coverflow-card-content">
+                  <h4>Dialogue Masterclasses</h4>
+                  <p>Interactive peer simulations with instantaneous vocal diagnostic feedback.</p>
+                </div>
               </div>
             </article>
 
             <!-- CARD 7 -->
-            <article class="gallery-reel-card" data-idx="7" data-img-src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=80" data-img-title="Acoustic Speech Library" data-img-desc="High-fidelity audio recordings to refine cadence and intonation rhythms.">
-              <div class="gallery-reel-img-wrap">
-                <span class="gallery-reel-badge">AUDIO ARCHIVE</span>
-                <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=700&q=80" alt="Acoustic Speech Library" class="gallery-reel-img" loading="lazy">
-                <div class="gallery-card-shimmer"></div>
-              </div>
-              <div class="gallery-reel-content">
-                <h4>Acoustic Speech Library</h4>
-                <p>High-fidelity audio recordings to refine cadence and intonation rhythms.</p>
+            <article class="coverflow-card" data-idx="6" data-img-src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=80" data-img-title="Acoustic Speech Library" data-img-desc="High-fidelity audio recordings to refine cadence and intonation rhythms.">
+              <div class="coverflow-card-inner">
+                <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=85" alt="Acoustic Speech Library" class="coverflow-card-img" loading="lazy">
+                <div class="coverflow-card-gradient"></div>
+                <span class="coverflow-card-badge">AUDIO ARCHIVE</span>
+                <div class="coverflow-card-content">
+                  <h4>Acoustic Speech Library</h4>
+                  <p>High-fidelity audio recordings to refine cadence and intonation rhythms.</p>
+                </div>
               </div>
             </article>
 
             <!-- CARD 8 -->
-            <article class="gallery-reel-card" data-idx="8" data-img-src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80" data-img-title="Confidence In Numbers" data-img-desc="Encouraging boutique cohorts where every student speaks in every hour.">
-              <div class="gallery-reel-img-wrap">
-                <span class="gallery-reel-badge">BOUTIQUE COHORT</span>
-                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80" alt="Confidence In Numbers" class="gallery-reel-img" loading="lazy">
-                <div class="gallery-card-shimmer"></div>
-              </div>
-              <div class="gallery-reel-content">
-                <h4>Confidence In Numbers</h4>
-                <p>Encouraging boutique cohorts where every student speaks in every hour.</p>
+            <article class="coverflow-card" data-idx="7" data-img-src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80" data-img-title="Confidence In Numbers" data-img-desc="Encouraging boutique cohorts where every student speaks in every hour.">
+              <div class="coverflow-card-inner">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85" alt="Confidence In Numbers" class="coverflow-card-img" loading="lazy">
+                <div class="coverflow-card-gradient"></div>
+                <span class="coverflow-card-badge">BOUTIQUE COHORT</span>
+                <div class="coverflow-card-content">
+                  <h4>Confidence In Numbers</h4>
+                  <p>Encouraging boutique cohorts where every student speaks in every hour.</p>
+                </div>
               </div>
             </article>
 
             <!-- CARD 9 -->
-            <article class="gallery-reel-card" data-idx="9" data-img-src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1200&q=80" data-img-title="Spontaneous Expression" data-img-desc="Framing impromptu narratives and captivating storytelling with ease.">
-              <div class="gallery-reel-img-wrap">
-                <span class="gallery-reel-badge">STORYTELLING</span>
-                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=700&q=80" alt="Spontaneous Expression" class="gallery-reel-img" loading="lazy">
-                <div class="gallery-card-shimmer"></div>
-              </div>
-              <div class="gallery-reel-content">
-                <h4>Spontaneous Expression</h4>
-                <p>Framing impromptu narratives and captivating storytelling with ease.</p>
+            <article class="coverflow-card" data-idx="8" data-img-src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1200&q=80" data-img-title="Spontaneous Expression" data-img-desc="Framing impromptu narratives and captivating storytelling with ease.">
+              <div class="coverflow-card-inner">
+                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=900&q=85" alt="Spontaneous Expression" class="coverflow-card-img" loading="lazy">
+                <div class="coverflow-card-gradient"></div>
+                <span class="coverflow-card-badge">STORYTELLING</span>
+                <div class="coverflow-card-content">
+                  <h4>Spontaneous Expression</h4>
+                  <p>Framing impromptu narratives and captivating storytelling with ease.</p>
+                </div>
               </div>
             </article>
 
             <!-- CARD 10 -->
-            <article class="gallery-reel-card" data-idx="10" data-img-src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" data-img-title="Auditory Voice Mapping" data-img-desc="1-on-1 phonetic analysis identifying native tongue influence and vowel shifts.">
-              <div class="gallery-reel-img-wrap">
-                <span class="gallery-reel-badge">VOICE MAPPING</span>
-                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="Auditory Voice Mapping" class="gallery-reel-img" loading="lazy">
-                <div class="gallery-card-shimmer"></div>
-              </div>
-              <div class="gallery-reel-content">
-                <h4>Auditory Voice Mapping</h4>
-                <p>1-on-1 phonetic analysis identifying native tongue influence and vowel shifts.</p>
+            <article class="coverflow-card" data-idx="9" data-img-src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" data-img-title="Auditory Voice Mapping" data-img-desc="1-on-1 phonetic analysis identifying native tongue influence and vowel shifts.">
+              <div class="coverflow-card-inner">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Auditory Voice Mapping" class="coverflow-card-img" loading="lazy">
+                <div class="coverflow-card-gradient"></div>
+                <span class="coverflow-card-badge">VOICE MAPPING</span>
+                <div class="coverflow-card-content">
+                  <h4>Auditory Voice Mapping</h4>
+                  <p>1-on-1 phonetic analysis identifying native tongue influence and vowel shifts.</p>
+                </div>
               </div>
             </article>
 
             <!-- CARD 11 -->
-            <article class="gallery-reel-card" data-idx="11" data-img-src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80" data-img-title="Global Benchmarking" data-img-desc="CEFR aligned fluency markers preparing candidates for global opportunities.">
-              <div class="gallery-reel-img-wrap">
-                <span class="gallery-reel-badge">CEFR BENCHMARK</span>
-                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=80" alt="Global Benchmarking" class="gallery-reel-img" loading="lazy">
-                <div class="gallery-card-shimmer"></div>
-              </div>
-              <div class="gallery-reel-content">
-                <h4>Global Benchmarks</h4>
-                <p>CEFR aligned fluency markers preparing candidates for global opportunities.</p>
+            <article class="coverflow-card" data-idx="10" data-img-src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80" data-img-title="Global Benchmarking" data-img-desc="CEFR aligned fluency markers preparing candidates for global opportunities.">
+              <div class="coverflow-card-inner">
+                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85" alt="Global Benchmarking" class="coverflow-card-img" loading="lazy">
+                <div class="coverflow-card-gradient"></div>
+                <span class="coverflow-card-badge">CEFR BENCHMARK</span>
+                <div class="coverflow-card-content">
+                  <h4>Global Benchmarks</h4>
+                  <p>CEFR aligned fluency markers preparing candidates for global opportunities.</p>
+                </div>
               </div>
             </article>
 
             <!-- CARD 12 -->
-            <article class="gallery-reel-card" data-idx="12" data-img-src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" data-img-title="Articulation Honors" data-img-desc="Celebrating fluent communicators who lead debates and speak without hesitation.">
-              <div class="gallery-reel-img-wrap">
-                <span class="gallery-reel-badge">GRADUATION</span>
-                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80" alt="Articulation Excellence" class="gallery-reel-img" loading="lazy">
-                <div class="gallery-card-shimmer"></div>
-              </div>
-              <div class="gallery-reel-content">
-                <h4>Articulation Honors</h4>
-                <p>Celebrating fluent communicators who lead debates and speak without hesitation.</p>
+            <article class="coverflow-card" data-idx="11" data-img-src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" data-img-title="Articulation Honors" data-img-desc="Celebrating fluent communicators who lead debates and speak without hesitation.">
+              <div class="coverflow-card-inner">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85" alt="Articulation Excellence" class="coverflow-card-img" loading="lazy">
+                <div class="coverflow-card-gradient"></div>
+                <span class="coverflow-card-badge">GRADUATION</span>
+                <div class="coverflow-card-content">
+                  <h4>Articulation Honors</h4>
+                  <p>Celebrating fluent communicators who lead debates and speak without hesitation.</p>
+                </div>
               </div>
             </article>
 
           </div>
         </div>
 
-        <!-- Controls Bar: Compact Nav Arrow Buttons -->
-        <div class="gallery-controls-bar">
-          <div class="gallery-nav-arrows">
-            <button class="gallery-arrow-btn" id="galleryPrevBtn" type="button" aria-label="Previous gallery cards">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            </button>
-            <button class="gallery-arrow-btn" id="galleryNextBtn" type="button" aria-label="Next gallery cards">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
-          </div>
+        <!-- Controls Bar: Minimal Circular Arrow Buttons (Exact Match to User Reference) -->
+        <div class="coverflow-controls-bar">
+          <button class="coverflow-arrow-btn" id="galleryPrevBtn" type="button" aria-label="Previous">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <button class="coverflow-arrow-btn" id="galleryNextBtn" type="button" aria-label="Next">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
         </div>
       </div>
 
-      <!-- Living Coral Atoll Fluid Wave Connector (Tight, Seamless & Elegant) -->
-      <div class="coral-atoll-connector">
-        <span class="coral-glow-dot"></span>
-        <span class="coral-atoll-kicker">LIVING CORAL REEF • REAL STUDENT VOICES</span>
-        <span class="coral-glow-dot"></span>
-      </div>
-
-      <!-- ====================================================================
-           SUBHEAD 2: STUDENT VOICES & TESTIMONIALS (COMPACT CINEMA & STUDIO LETTER)
+            <!-- ====================================================================
+           SUBHEAD 2: STUDENT & PARENT TESTIMONIALS (DRIBBLE DOUBLE MARQUEE SHOWCASE)
+           Matching Dribbble Reference: https://cdn.dribbble.com/userupload/8747653/file/original-67f853084de74fb5350b8afb8a52f7a9.mp4
            ==================================================================== -->
       <div class="sub-section-container sub-testimonials-section" id="testimonialsSubSection">
-        <div class="subhead-header-row">
-          <div class="subhead-title-wrap">
-            <span class="subhead-index-pill pill-coral">02 • REAL VOICES &amp; REVIEWS</span>
-            <h3 class="subhead-title">Student Speeches &amp; <span class="coral-title-accent">Parent Testimonials</span></h3>
-            <p class="subhead-desc">Watch real speech reels from our 1:6 studio cohorts and explore heartfelt parent feedback.</p>
-          </div>
-          <div class="subhead-action-wrap">
-            <div class="rating-highlight-pill coral-rating-pill">
-              <span class="pill-stars">★★★★★</span>
-              <strong>4.9 / 5.0 Rating</strong>
-              <small>• 500+ Confident Speakers</small>
-            </div>
-          </div>
-        </div>
-
-        <!-- Split Cinema Stage: Left Compact Video Player, Right Coral Studio Letter -->
-        <div class="testimonials-cinema-stage">
+        
+        <div class="dribbble-testimonials-board">
           
-          <!-- LEFT: COMPACT VIDEO CINEMA STAGE -->
-          <div class="cinema-stage-col">
-            <div class="cinema-stage-wrapper">
-              <!-- Ambient Backlight Reactive Glow -->
-              <div class="cinema-ambient-glow" id="cinemaAmbientGlow"></div>
-
-              <!-- Main Video Frame (Compact & Interactive) -->
-              <div class="cinema-player-box" id="cinemaPlayerBox" tabindex="0" role="region" aria-label="Video Player Stage">
-                <video id="cinemaActiveVideo" class="cinema-video-screen" playsinline preload="metadata" poster="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=900&q=80">
-                  <source id="cinemaVideoSource" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
-                  Your browser does not support HTML5 video.
-                </video>
-
-                <!-- Floating Center Coral Play/Pause Button -->
-                <button class="cinema-center-play-trigger" id="cinemaPlayTrigger" type="button" aria-label="Play or Pause video reel">
-                  <span class="coral-play-ripple"></span>
-                  <svg class="play-icon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-                    <polygon points="6 3 20 12 6 21 6 3"></polygon>
-                  </svg>
-                  <svg class="pause-icon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
-                    <rect x="6" y="4" width="4" height="16"></rect>
-                    <rect x="14" y="4" width="4" height="16"></rect>
-                  </svg>
-                </button>
-
-                <!-- Floating Live Soundwave EQ Bars -->
-                <div class="cinema-soundwave-indicator" aria-hidden="true">
-                  <span class="c-sw-bar"></span>
-                  <span class="c-sw-bar"></span>
-                  <span class="c-sw-bar"></span>
-                  <span class="c-sw-bar"></span>
-                  <span class="c-sw-bar"></span>
-                </div>
-
-                <!-- Floating Video Badge Overlay -->
-                <div class="cinema-floating-meta">
-                  <div class="cinema-badge-pill">
-                    <span class="video-live-dot"></span>
-                    <span id="cinemaVideoType">0:52 • SPEECH REEL</span>
-                  </div>
-                  <h4 class="cinema-floating-title" id="cinemaVideoTitle">From Hesitation to Assembly Anchor</h4>
-                </div>
-              </div>
-
-              <!-- Interactive Video Selector Tabs / Switcher Bar -->
-              <div class="cinema-selector-bar" role="tablist" aria-label="Select student video reel">
-                <button class="cinema-selector-tab active" data-vid-idx="0" type="button" role="tab" aria-selected="true">
-                  <span class="tab-num">01</span>
-                  <div class="tab-info">
-                    <strong>Aadhya V.</strong>
-                    <small>8th Grade • Assembly Anchor</small>
-                  </div>
-                </button>
-                <button class="cinema-selector-tab" data-vid-idx="1" type="button" role="tab" aria-selected="false">
-                  <span class="tab-num">02</span>
-                  <div class="tab-info">
-                    <strong>Karthik N.</strong>
-                    <small>IT Lead • Executive Fluency</small>
-                  </div>
-                </button>
-                <button class="cinema-selector-tab" data-vid-idx="2" type="button" role="tab" aria-selected="false">
-                  <span class="tab-num">03</span>
-                  <div class="tab-info">
-                    <strong>Diya &amp; Tanvi</strong>
-                    <small>Ages 9 &amp; 11 • Storytelling</small>
-                  </div>
-                </button>
-                <button class="cinema-selector-tab" data-vid-idx="3" type="button" role="tab" aria-selected="false">
-                  <span class="tab-num">04</span>
-                  <div class="tab-info">
-                    <strong>Siddharth M.</strong>
-                    <small>IELTS • Band 8.0 Achieved</small>
-                  </div>
-                </button>
-              </div>
+          <!-- Top Floating Pill Badge -->
+          <div class="dribbble-badge-wrap">
+            <div class="dribbble-pill-badge">
+              <span class="dribbble-pill-star">★</span>
+              <span class="dribbble-pill-text">Rated 4.9/5 by over 500+ Confident Speakers</span>
             </div>
           </div>
 
-          <!-- RIGHT: COMPACT CORAL STUDIO LETTER (HOLOGRAPHIC DECK) -->
-          <div class="reviews-stage-col">
-            <div class="reviews-deck-wrapper">
-              
-              <!-- Review Deck Header Controls -->
-              <div class="reviews-deck-nav">
-                <div class="deck-trust-tag">
-                  <span class="coral-leaf-icon">🪸</span>
-                  <span>VERIFIED ATELIER PARENTS</span>
-                </div>
-                <div class="deck-arrows-row">
-                  <span class="deck-counter" id="deckCounter">01 / 04</span>
-                  <button class="deck-arrow-btn" id="deckPrevBtn" type="button" aria-label="Previous review">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                  </button>
-                  <button class="deck-arrow-btn" id="deckNextBtn" type="button" aria-label="Next review">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                  </button>
-                </div>
-              </div>
+          <!-- Main Bold Headline (Exact Dribbble Style) -->
+          <h3 class="dribbble-board-title">
+            Words of praise from others<br>about our presence.
+          </h3>
+          <p class="dribbble-board-subtitle">
+            Heartfelt stories and spoken milestones from students and parents at Sea Global Academy.
+          </p>
 
-              <!-- Interactive Swappable Review Cards -->
-              <div class="reviews-deck-carousel" id="reviewsDeckCarousel">
+          <!-- Double Infinite Scrolling Marquee Stage -->
+          <div class="dribbble-marquee-stage">
+            
+            <!-- ROW 1: Scrolls Left -->
+            <div class="dribbble-marquee-row marquee-row-left" aria-label="Student and parent testimonials row 1">
+              <div class="dribbble-marquee-track">
                 
                 <!-- CARD 1 -->
-                <article class="holographic-review-card active" data-card-idx="0">
-                  <div class="review-card-top-bar">
-                    <div class="coral-quote-mark" aria-hidden="true">“</div>
-                    <div class="review-rating-capsule">
-                      <div class="stars-gold">★★★★★</div>
-                      <span class="coral-verified-dot">●</span>
-                      <span class="verified-text">Google 5.0</span>
-                    </div>
-                  </div>
-                  <blockquote class="review-quote-text">
-                    “Most spoken English classes put 30 kids in a room where shy kids never speak. S.E.A’s strict <span class="coral-text-hl">1:6 ratio</span> gave Tanmay direct microphone airtime every single class. His school teacher noticed his sudden confidence within a month.”
-                  </blockquote>
-                  <div class="review-meta-inline-row">
-                    <div class="review-pill-metric">
-                      <span class="rpm-label">Speaking Time</span>
-                      <strong class="rpm-val">20+ mins/session</strong>
-                    </div>
-                    <div class="review-pill-metric">
-                      <span class="rpm-label">Fluency Leap</span>
-                      <strong class="rpm-val">+85% in 8 Wks</strong>
-                    </div>
-                  </div>
-                  <!-- Sleek Coral Voice Memo Capsule -->
-                  <div class="coral-voice-capsule" data-duration="0:34">
-                    <button class="voice-capsule-btn" type="button" aria-label="Listen to Dr. Malini's voice review">
-                      <svg class="v-play-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
-                      <svg class="v-pause-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
-                    </button>
-                    <div class="voice-capsule-waveform">
-                      <span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span>
-                      <span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span>
-                      <span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span>
-                    </div>
-                    <span class="voice-capsule-time">0:34 Voice Note</span>
-                  </div>
-                  <!-- Author Footer -->
-                  <div class="review-author-footer">
-                    <div class="review-avatar-wrap coral-avatar-ring">
-                      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" alt="Dr. Malini S." class="review-avatar" loading="lazy">
-                    </div>
-                    <div class="review-author-meta">
-                      <strong>Dr. Malini S.</strong>
-                      <span>Parent of Tanmay (6th Std) • Tambaram</span>
+                <article class="dribbble-review-card">
+                  <div class="d-quote-mark">“</div>
+                  <p class="d-review-text">
+                    Kaviya used to cry before school recitation competitions. After 12 weeks at S.E.A studio cohorts, she won 2nd prize in the inter-school elocution! Her voice projection makes us so proud.
+                  </p>
+                  <div class="d-reviewer-row">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&h=120&q=80" alt="Priya & Anand" class="d-reviewer-avatar" loading="lazy">
+                    <div class="d-reviewer-info">
+                      <h4 class="d-reviewer-name">Priya &amp; Anand</h4>
+                      <span class="d-reviewer-role">Parents of Kaviya (4th Std) • Pallavaram</span>
                     </div>
                   </div>
                 </article>
 
                 <!-- CARD 2 -->
-                <article class="holographic-review-card" data-card-idx="1">
-                  <div class="review-card-top-bar">
-                    <div class="coral-quote-mark" aria-hidden="true">“</div>
-                    <div class="review-rating-capsule">
-                      <div class="stars-gold">★★★★★</div>
-                      <span class="coral-verified-dot">●</span>
-                      <span class="verified-text">Alumnus Review</span>
-                    </div>
-                  </div>
-                  <blockquote class="review-quote-text">
-                    “My technical knowledge was solid, but during cross-cultural calls with UK directors, I felt insecure about my pronunciation. Sathya Ma’am’s <span class="coral-text-hl">acoustic speech mapping</span> pinpointed my exact vowel shifts. Now I lead sprint demos effortlessly.”
-                  </blockquote>
-                  <div class="review-meta-inline-row">
-                    <div class="review-pill-metric">
-                      <span class="rpm-label">Translation Lag</span>
-                      <strong class="rpm-val">Zero Delay</strong>
-                    </div>
-                    <div class="review-pill-metric">
-                      <span class="rpm-label">CEFR Benchmark</span>
-                      <strong class="rpm-val">C1 Executive</strong>
-                    </div>
-                  </div>
-                  <div class="coral-voice-capsule" data-duration="0:41">
-                    <button class="voice-capsule-btn" type="button" aria-label="Listen to Venkatesh's voice review">
-                      <svg class="v-play-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
-                      <svg class="v-pause-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
-                    </button>
-                    <div class="voice-capsule-waveform">
-                      <span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span>
-                      <span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span>
-                      <span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span>
-                    </div>
-                    <span class="voice-capsule-time">0:41 Voice Note</span>
-                  </div>
-                  <div class="review-author-footer">
-                    <div class="review-avatar-wrap coral-avatar-ring">
-                      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Venkatesh R." class="review-avatar" loading="lazy">
-                    </div>
-                    <div class="review-author-meta">
-                      <strong>Venkatesh R.</strong>
-                      <span>Tech Lead • Cognizant, Chennai</span>
+                <article class="dribbble-review-card">
+                  <div class="d-quote-mark">“</div>
+                  <p class="d-review-text">
+                    Working with US &amp; UK clients daily, regional hesitation used to hold me back in sprint reviews. The 1:6 studio phonetics training completely transformed my spontaneous boardroom delivery.
+                  </p>
+                  <div class="d-reviewer-row">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80" alt="Karthik N." class="d-reviewer-avatar" loading="lazy">
+                    <div class="d-reviewer-info">
+                      <h4 class="d-reviewer-name">Karthik N.</h4>
+                      <span class="d-reviewer-role">IT Lead • Executive Fluency Cohort</span>
                     </div>
                   </div>
                 </article>
 
                 <!-- CARD 3 -->
-                <article class="holographic-review-card" data-card-idx="2">
-                  <div class="review-card-top-bar">
-                    <div class="coral-quote-mark" aria-hidden="true">“</div>
-                    <div class="review-rating-capsule">
-                      <div class="stars-gold">★★★★★</div>
-                      <span class="coral-verified-dot">●</span>
-                      <span class="verified-text">Parent Review</span>
-                    </div>
-                  </div>
-                  <blockquote class="review-quote-text">
-                    “Kaviya used to cry before school recitation competitions. After 12 weeks of Junior Articulators at S.E.A, <span class="coral-text-hl">she won 2nd prize</span> in the inter-school elocution! Her voice projection and articulation make us so proud.”
-                  </blockquote>
-                  <div class="review-meta-inline-row">
-                    <div class="review-pill-metric">
-                      <span class="rpm-label">Competition</span>
-                      <strong class="rpm-val">2nd Prize Won</strong>
-                    </div>
-                    <div class="review-pill-metric">
-                      <span class="rpm-label">Stage Poise</span>
-                      <strong class="rpm-val">Fear Eliminated</strong>
-                    </div>
-                  </div>
-                  <div class="coral-voice-capsule" data-duration="0:29">
-                    <button class="voice-capsule-btn" type="button" aria-label="Listen to Priya's voice review">
-                      <svg class="v-play-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
-                      <svg class="v-pause-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
-                    </button>
-                    <div class="voice-capsule-waveform">
-                      <span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span>
-                      <span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span>
-                      <span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span>
-                    </div>
-                    <span class="voice-capsule-time">0:29 Voice Note</span>
-                  </div>
-                  <div class="review-author-footer">
-                    <div class="review-avatar-wrap coral-avatar-ring">
-                      <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80" alt="Priya & Anand" class="review-avatar" loading="lazy">
-                    </div>
-                    <div class="review-author-meta">
-                      <strong>Priya &amp; Anand</strong>
-                      <span>Parents of Kaviya (4th Std) • Pallavaram</span>
+                <article class="dribbble-review-card">
+                  <div class="d-quote-mark">“</div>
+                  <p class="d-review-text">
+                    The difference between school grammar classes and S.E.A is night and day. Aryan now speaks with natural English thought-flow instead of translating from Tamil in his head.
+                  </p>
+                  <div class="d-reviewer-row">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&h=120&q=80" alt="Dr. Meenakshi S." class="d-reviewer-avatar" loading="lazy">
+                    <div class="d-reviewer-info">
+                      <h4 class="d-reviewer-name">Dr. Meenakshi S.</h4>
+                      <span class="d-reviewer-role">Parent of Aryan • Junior Articulators</span>
                     </div>
                   </div>
                 </article>
 
                 <!-- CARD 4 -->
-                <article class="holographic-review-card" data-card-idx="3">
-                  <div class="review-card-top-bar">
-                    <div class="coral-quote-mark" aria-hidden="true">“</div>
-                    <div class="review-rating-capsule">
-                      <div class="stars-gold">★★★★★</div>
-                      <span class="coral-verified-dot">●</span>
-                      <span class="verified-text">Placement Success</span>
+                <article class="dribbble-review-card">
+                  <div class="d-quote-mark">“</div>
+                  <p class="d-review-text">
+                    Scored Band 8.0 on my first attempt! The lexical resource drills and timed speech simulations gave me the exact composure needed for the live examiner interview.
+                  </p>
+                  <div class="d-reviewer-row">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80" alt="Siddharth M." class="d-reviewer-avatar" loading="lazy">
+                    <div class="d-reviewer-info">
+                      <h4 class="d-reviewer-name">Siddharth M.</h4>
+                      <span class="d-reviewer-role">IELTS Academic • Band 8.0 Achieved</span>
                     </div>
                   </div>
-                  <blockquote class="review-quote-text">
-                    “The spontaneous debate circles at S.E.A simulated real HR group discussions. <span class="coral-text-hl">I cleared all 3 campus interview rounds</span> on my first attempt with zero stammer. The investment in my spoken voice paid off immediately.”
-                  </blockquote>
-                  <div class="review-meta-inline-row">
-                    <div class="review-pill-metric">
-                      <span class="rpm-label">Campus Placement</span>
-                      <strong class="rpm-val">Tier-1 MNC Selected</strong>
-                    </div>
-                    <div class="review-pill-metric">
-                      <span class="rpm-label">Interview GD</span>
-                      <strong class="rpm-val">1st Attempt Cleared</strong>
+                </article>
+
+                <!-- Duplicate Set 1-4 For Infinite Seamless Loop -->
+                <article class="dribbble-review-card" aria-hidden="true">
+                  <div class="d-quote-mark">“</div>
+                  <p class="d-review-text">
+                    Kaviya used to cry before school recitation competitions. After 12 weeks at S.E.A studio cohorts, she won 2nd prize in the inter-school elocution! Her voice projection makes us so proud.
+                  </p>
+                  <div class="d-reviewer-row">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&h=120&q=80" alt="Priya & Anand" class="d-reviewer-avatar" loading="lazy">
+                    <div class="d-reviewer-info">
+                      <h4 class="d-reviewer-name">Priya &amp; Anand</h4>
+                      <span class="d-reviewer-role">Parents of Kaviya (4th Std) • Pallavaram</span>
                     </div>
                   </div>
-                  <div class="coral-voice-capsule" data-duration="0:38">
-                    <button class="voice-capsule-btn" type="button" aria-label="Listen to Anirudh's voice review">
-                      <svg class="v-play-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
-                      <svg class="v-pause-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
-                    </button>
-                    <div class="voice-capsule-waveform">
-                      <span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span>
-                      <span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span>
-                      <span class="cw-bar"></span><span class="cw-bar"></span><span class="cw-bar"></span>
+                </article>
+
+                <article class="dribbble-review-card" aria-hidden="true">
+                  <div class="d-quote-mark">“</div>
+                  <p class="d-review-text">
+                    Working with US &amp; UK clients daily, regional hesitation used to hold me back in sprint reviews. The 1:6 studio phonetics training completely transformed my spontaneous boardroom delivery.
+                  </p>
+                  <div class="d-reviewer-row">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80" alt="Karthik N." class="d-reviewer-avatar" loading="lazy">
+                    <div class="d-reviewer-info">
+                      <h4 class="d-reviewer-name">Karthik N.</h4>
+                      <span class="d-reviewer-role">IT Lead • Executive Fluency Cohort</span>
                     </div>
-                    <span class="voice-capsule-time">0:38 Voice Note</span>
                   </div>
-                  <div class="review-author-footer">
-                    <div class="review-avatar-wrap coral-avatar-ring">
-                      <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=150&q=80" alt="Anirudh B." class="review-avatar" loading="lazy">
+                </article>
+
+                <article class="dribbble-review-card" aria-hidden="true">
+                  <div class="d-quote-mark">“</div>
+                  <p class="d-review-text">
+                    The difference between school grammar classes and S.E.A is night and day. Aryan now speaks with natural English thought-flow instead of translating from Tamil in his head.
+                  </p>
+                  <div class="d-reviewer-row">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&h=120&q=80" alt="Dr. Meenakshi S." class="d-reviewer-avatar" loading="lazy">
+                    <div class="d-reviewer-info">
+                      <h4 class="d-reviewer-name">Dr. Meenakshi S.</h4>
+                      <span class="d-reviewer-role">Parent of Aryan • Junior Articulators</span>
                     </div>
-                    <div class="review-author-meta">
-                      <strong>Anirudh B.</strong>
-                      <span>Engineering Graduate • Anna University</span>
+                  </div>
+                </article>
+
+                <article class="dribbble-review-card" aria-hidden="true">
+                  <div class="d-quote-mark">“</div>
+                  <p class="d-review-text">
+                    Scored Band 8.0 on my first attempt! The lexical resource drills and timed speech simulations gave me the exact composure needed for the live examiner interview.
+                  </p>
+                  <div class="d-reviewer-row">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80" alt="Siddharth M." class="d-reviewer-avatar" loading="lazy">
+                    <div class="d-reviewer-info">
+                      <h4 class="d-reviewer-name">Siddharth M.</h4>
+                      <span class="d-reviewer-role">IELTS Academic • Band 8.0 Achieved</span>
                     </div>
                   </div>
                 </article>
 
               </div>
-
-              <!-- Bottom CTA Action -->
-              <div class="review-deck-action">
-                <button class="btn-deck-schedule" id="deckScheduleBtn" type="button">
-                  <span>Book Diagnostic for Your Child</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                </button>
-              </div>
-
             </div>
+
+            <!-- ROW 2: Scrolls Right -->
+            <div class="dribbble-marquee-row marquee-row-right" aria-label="Student and parent testimonials row 2">
+              <div class="dribbble-marquee-track">
+                
+                <!-- CARD 5 -->
+                <article class="dribbble-review-card">
+                  <div class="d-quote-mark">“</div>
+                  <p class="d-review-text">
+                    Dhruv used to mumble in front of relatives and freeze during school presentations. The weekly audio feedback and 1-on-1 coaching completely unlocked his natural speaking flow.
+                  </p>
+                  <div class="d-reviewer-row">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80" alt="Rajesh & Deepa" class="d-reviewer-avatar" loading="lazy">
+                    <div class="d-reviewer-info">
+                      <h4 class="d-reviewer-name">Rajesh &amp; Deepa</h4>
+                      <span class="d-reviewer-role">Parents of Dhruv (5th Std) • Pallavaram</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- CARD 6 -->
+                <article class="dribbble-review-card">
+                  <div class="d-quote-mark">“</div>
+                  <p class="d-review-text">
+                    I anchored our 1,200-student Annual Sports Day without trembling notes! Master Sathya taught me breath anchoring and eye contact pacing that made stage fear vanish.
+                  </p>
+                  <div class="d-reviewer-row">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&h=120&q=80" alt="Aadhya V." class="d-reviewer-avatar" loading="lazy">
+                    <div class="d-reviewer-info">
+                      <h4 class="d-reviewer-name">Aadhya V.</h4>
+                      <span class="d-reviewer-role">8th Grade • School Assembly Anchor</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- CARD 7 -->
+                <article class="dribbble-review-card">
+                  <div class="d-quote-mark">“</div>
+                  <p class="d-review-text">
+                    The impromptu speaking framework taught at S.E.A changed my career. I can now handle unscripted leadership town halls with absolute calm and persuasive clarity.
+                  </p>
+                  <div class="d-reviewer-row">
+                    <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=120&h=120&q=80" alt="Venkatesh K." class="d-reviewer-avatar" loading="lazy">
+                    <div class="d-reviewer-info">
+                      <h4 class="d-reviewer-name">Venkatesh K.</h4>
+                      <span class="d-reviewer-role">Senior Project Manager • Global Currents</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- CARD 8 -->
+                <article class="dribbble-review-card">
+                  <div class="d-quote-mark">“</div>
+                  <p class="d-review-text">
+                    Both our kids love the interactive storytelling sessions. They have started communicating with each other in fluent, expressive English at home without any prompting!
+                  </p>
+                  <div class="d-reviewer-row">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&h=120&q=80" alt="Divya & Rangarajan" class="d-reviewer-avatar" loading="lazy">
+                    <div class="d-reviewer-info">
+                      <h4 class="d-reviewer-name">Divya &amp; Rangarajan</h4>
+                      <span class="d-reviewer-role">Parents of Sahana &amp; Rithvik • Little Ripples</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Duplicate Set 5-8 For Infinite Seamless Loop -->
+                <article class="dribbble-review-card" aria-hidden="true">
+                  <div class="d-quote-mark">“</div>
+                  <p class="d-review-text">
+                    Dhruv used to mumble in front of relatives and freeze during school presentations. The weekly audio feedback and 1-on-1 coaching completely unlocked his natural speaking flow.
+                  </p>
+                  <div class="d-reviewer-row">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=80" alt="Rajesh & Deepa" class="d-reviewer-avatar" loading="lazy">
+                    <div class="d-reviewer-info">
+                      <h4 class="d-reviewer-name">Rajesh &amp; Deepa</h4>
+                      <span class="d-reviewer-role">Parents of Dhruv (5th Std) • Pallavaram</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="dribbble-review-card" aria-hidden="true">
+                  <div class="d-quote-mark">“</div>
+                  <p class="d-review-text">
+                    I anchored our 1,200-student Annual Sports Day without trembling notes! Master Sathya taught me breath anchoring and eye contact pacing that made stage fear vanish.
+                  </p>
+                  <div class="d-reviewer-row">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&h=120&q=80" alt="Aadhya V." class="d-reviewer-avatar" loading="lazy">
+                    <div class="d-reviewer-info">
+                      <h4 class="d-reviewer-name">Aadhya V.</h4>
+                      <span class="d-reviewer-role">8th Grade • School Assembly Anchor</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="dribbble-review-card" aria-hidden="true">
+                  <div class="d-quote-mark">“</div>
+                  <p class="d-review-text">
+                    The impromptu speaking framework taught at S.E.A changed my career. I can now handle unscripted leadership town halls with absolute calm and persuasive clarity.
+                  </p>
+                  <div class="d-reviewer-row">
+                    <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=120&h=120&q=80" alt="Venkatesh K." class="d-reviewer-avatar" loading="lazy">
+                    <div class="d-reviewer-info">
+                      <h4 class="d-reviewer-name">Venkatesh K.</h4>
+                      <span class="d-reviewer-role">Senior Project Manager • Global Currents</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="dribbble-review-card" aria-hidden="true">
+                  <div class="d-quote-mark">“</div>
+                  <p class="d-review-text">
+                    Both our kids love the interactive storytelling sessions. They have started communicating with each other in fluent, expressive English at home without any prompting!
+                  </p>
+                  <div class="d-reviewer-row">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&h=120&q=80" alt="Divya & Rangarajan" class="d-reviewer-avatar" loading="lazy">
+                    <div class="d-reviewer-info">
+                      <h4 class="d-reviewer-name">Divya &amp; Rangarajan</h4>
+                      <span class="d-reviewer-role">Parents of Sahana &amp; Rithvik • Little Ripples</span>
+                    </div>
+                  </div>
+                </article>
+
+              </div>
+            </div>
+
           </div>
 
         </div>
+
       </div>
 
     </div>
@@ -1142,10 +1262,6 @@
       <!-- Editorial Header Row (Matching Reference Image) -->
       <div class="learn-header-row" id="learnHeaderRow">
         <div class="learn-header-left">
-          <div class="learn-ocean-pill">
-            <span class="ocean-dot-pulse"></span>
-            <span class="learn-kicker">Get inspired.</span>
-          </div>
         </div>
         
         <div class="learn-header-center">
@@ -1156,91 +1272,82 @@
         </div>
         
         <div class="learn-header-right">
-          <div class="learn-nav-controls">
-            <button class="learn-nav-btn btn-prev" id="learnPrevBtn" type="button" aria-label="Previous articles">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            </button>
-            <button class="learn-nav-btn btn-next" id="learnNextBtn" type="button" aria-label="Next articles">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
-          </div>
         </div>
       </div>
 
       <!-- 3 Editorial Columns (Exact Reference Image Layout) -->
       <div class="learn-cards-track" id="learnCardsTrack">
         
-        <!-- CARD 1: Courses -->
-        <article class="learn-card" data-article="courses" tabindex="0">
+        <!-- CARD 1: Real-Life Experiences -->
+        <article class="learn-card" data-article="realLife" tabindex="0">
           <div class="learn-img-wrapper">
-            <span class="learn-floating-badge">Atelier Cohorts • CEFR</span>
+            <span class="learn-floating-badge">Beyond The Classroom</span>
             <img 
-              src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?auto=format&fit=crop&w=800&q=80" 
-              alt="Courses at Aura English" 
+              src="blog-outdoor-kids.jpg" 
+              alt="Children learning English beyond the classroom through nature" 
               class="learn-card-img"
               loading="lazy"
             >
           </div>
           <div class="learn-card-body">
-            <h3 class="learn-card-title">Courses</h3>
+            <h3 class="learn-card-title">Beyond the Classroom</h3>
             <p class="learn-card-desc">
-              Enhance your speaking precision, acoustic phonetics, and structured fluency with Aura Atelier's diagnostic programs. Our intimate 1:6 studio mentoring aligns with the CEFR framework, offering evidence-based practices to eliminate regional hesitation.
+              What if learning English didn't always mean textbooks and desks? Discover how children at Sea Global Academy explore nature, ask questions, and build natural spoken communication through real-life experiences.
             </p>
-            <a href="#learnSection" class="learn-card-link" data-article="courses">
-              <span>LEARN</span>
+            <a href="#learnSection" class="learn-card-link" data-article="realLife">
+              <span>READ ESSAY</span>
               <span class="link-arrow">→</span>
             </a>
           </div>
         </article>
 
-        <!-- CARD 2: Blog -->
+        <!-- CARD 2: The Academy Farm (Featured Article) -->
         <article class="learn-card" data-article="blog" tabindex="0">
           <div class="learn-img-wrapper">
-            <span class="learn-floating-badge badge-editorial">Acoustic Drills • Journal</span>
+            <span class="learn-floating-badge badge-editorial">The Academy Farm • Nature</span>
             <img 
-              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" 
-              alt="Blog at Aura English" 
+              src="blog-garden-bed.jpg" 
+              alt="The lush organic farm behind Sea Global Academy" 
               class="learn-card-img"
               loading="lazy"
             >
           </div>
           <div class="learn-card-body">
-            <h3 class="learn-card-title">Blog</h3>
+            <h3 class="learn-card-title">The Farm Behind Our Academy</h3>
             <p class="learn-card-desc">
-              Explore our atelier journal for expert insights on cognitive translation, phonetic placement, and impromptu rhetoric. Discover essays by senior language coaches offering the latest acoustic drills and practical strategies for spontaneous fluency.
+              Explore the farm located right behind our academy. From plants and vegetable beds to animals and changing weather, everyday surroundings become a living, hands-on space to discover and practice English.
             </p>
             <a href="#learnSection" class="learn-card-link" data-article="blog">
-              <span>READ</span>
+              <span>READ ARTICLE</span>
               <span class="link-arrow">→</span>
             </a>
           </div>
         </article>
 
-        <!-- CARD 3: Webinars -->
-        <article class="learn-card" data-article="webinars" tabindex="0">
+        <!-- CARD 3: Curiosity & Expression -->
+        <article class="learn-card" data-article="curiosity" tabindex="0">
           <div class="learn-img-wrapper">
-            <span class="learn-floating-badge badge-masterclass">Audio Studio • Masterclass</span>
+            <span class="learn-floating-badge badge-masterclass">Explore • Experience • Express</span>
             <img 
-              src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80" 
-              alt="Webinars at Aura English" 
+              src="blog-children-gardening.jpg" 
+              alt="Hands-on outdoor exploration building child communication and confidence" 
               class="learn-card-img"
               loading="lazy"
             >
           </div>
           <div class="learn-card-body">
-            <h3 class="learn-card-title">Webinars</h3>
+            <h3 class="learn-card-title">Curiosity &amp; Confidence</h3>
             <p class="learn-card-desc">
-              Deepen your communication poise with our recorded audio workshops. Senior debate coaches discuss boardroom rhetoric, interview composure, and vowel modulation. Explore studio archives with new masterclasses added monthly.
+              Through observation, vocabulary, storytelling, and practical outdoor tasks, children connect words to real life. Because learning a language isn't just knowing the right words — it’s knowing how to use them with confidence.
             </p>
-            <a href="#learnSection" class="learn-card-link" data-article="webinars">
-              <span>WATCH</span>
+            <a href="#learnSection" class="learn-card-link" data-article="curiosity">
+              <span>EXPLORE</span>
               <span class="link-arrow">→</span>
             </a>
           </div>
         </article>
 
       </div>
-
     </div>
   </section>
 
@@ -1296,7 +1403,7 @@
               <span class="title-halo-line"></span>
             </h2>
             <p class="about-main-lead">
-              Sathya’s English Academy is Chennai’s dedicated atelier for spoken fluency and executive speech confidence. Through our signature 1:6 cohort format, every learner commands guaranteed microphone airtime in every session. From schoolchildren overcoming stage fear to tech leaders leading global demos, we craft articulate speakers. Step inside our Pallavaram studio and discover how the world listens when you speak.
+              Sathya’s English Academy is Chennai’s dedicated atelier for spoken fluency and executive speech confidence. Through our signature intimate cohort format, every learner commands guaranteed microphone airtime in every session. From schoolchildren overcoming stage fear to tech leaders leading global demos, we craft articulate speakers. Step inside our Pallavaram studio and discover how the world listens when you speak.
             </p>
           </div>
         </article>
@@ -1366,7 +1473,7 @@
         <div class="contact-left-col">
           <h3 class="contact-bold-kicker">DON'T BE SHY</h3>
           <p class="contact-sub-statement">
-            Feel free to get in touch with me. I am always open to discussing new batches, public speaking aspirations, or custom 1:6 studio cohorts to be part of your speech journey.
+            Feel free to get in touch with me. I am always open to discussing new batches, public speaking aspirations, or custom studio cohorts to be part of your speech journey.
           </p>
 
           <div class="contact-channels-stack">
@@ -1392,7 +1499,7 @@
               </div>
               <div class="channel-text">
                 <span class="channel-label">Call / WhatsApp me</span>
-                <a href="tel:+919840000000" class="channel-value">+91 98400 00000</a>
+                <a href="tel:+917418292525" class="channel-value">+91 74182 92525</a>
               </div>
             </div>
 
@@ -1502,9 +1609,12 @@
         <div class="footer-links-col">
           <h4 class="footer-col-heading">Programs</h4>
           <ul class="footer-nav-list">
-            <li><a href="#coursesSection">Little Ripples (Ages 8–10)</a></li>
+            <li><a href="#coursesSection">Little Ripples (Ages 8–10 / 8+)</a></li>
             <li><a href="#coursesSection">Character Quest (Ages 10–12)</a></li>
-            <li><a href="#coursesSection">Stage &amp; Voice (Teens)</a></li>
+            <li><a href="#coursesSection">Stage &amp; Voice (School Students)</a></li>
+            <li><a href="#coursesSection">Accent Training (Age 5 &amp; Above)</a></li>
+            <li><a href="#coursesSection">English Communication (General / Open)</a></li>
+            <li><a href="#coursesSection">Business Communication (Professionals)</a></li>
             <li><a href="#coursesSection">Global Currents (Adults)</a></li>
           </ul>
         </div>
@@ -1526,7 +1636,7 @@
             Sathya’s English Academy (S.E.A)<br>
             2nd Main Road, Pallavaram<br>
             Chennai, Tamil Nadu 600043<br>
-            <strong>Direct: +91 98400 00000</strong>
+            <strong>Direct: +91 74182 92525</strong>
           </address>
         </div>
       </div>
@@ -1551,7 +1661,7 @@
         <img id="oceanLightboxImg" src="" alt="Studio Gallery View" class="ocean-lightbox-media">
         <div class="ocean-image-caption">
           <span class="lightbox-caption-kicker">PALLAVARAM ATELIER ARCHIVE</span>
-          <h4 id="modalImageTitle">1:6 Intimate Studio Immersion</h4>
+          <h4 id="modalImageTitle">Intimate Studio Immersion</h4>
           <p id="modalImageDesc">Personalized spoken airtime and direct phonetics coaching in Pallavaram.</p>
         </div>
       </div>
@@ -1595,7 +1705,7 @@
           <div class="dossier-specs-list">
             <div class="dossier-spec-box">
               <span class="spec-label">COHORT DENSITY</span>
-              <strong class="spec-value">Strictly 1:6 Ratio</strong>
+              <strong class="spec-value">Intimate Cohorts</strong>
               <small class="spec-sub">Personalized spoken airtime</small>
             </div>
             <div class="dossier-spec-box">
@@ -1673,7 +1783,7 @@
         <div class="form-pair">
           <div class="form-field">
             <label for="parentPhone">Parent WhatsApp / Phone</label>
-            <input type="tel" id="parentPhone" placeholder="+91 98400 00000" required>
+            <input type="tel" id="parentPhone" placeholder="+91 74182 92525" required>
           </div>
           <div class="form-field">
             <label for="focusTarget">Focus Need</label>
@@ -1696,6 +1806,21 @@
       </form>
     </div>
   </dialog>
+
+  <!-- Floating WhatsApp Contact Button -->
+  <aside class="floating-whatsapp-wrap" aria-label="WhatsApp Contact">
+    <a
+      href="https://wa.me/917418292525?text=Hi%21%20%F0%9F%91%8B%20I%E2%80%99m%20interested%20in%20learning%20more%20about%20Sea%20Global%20Academy%E2%80%99s%20English%20courses.%20Could%20you%20please%20share%20the%20course%20details%2C%20fees%2C%20timings%2C%20and%20enrollment%20process%3F"
+      class="floating-whatsapp-btn"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with S.E.A Global Academy on WhatsApp"
+    >
+      <div class="whatsapp-pulse-ring" aria-hidden="true"></div>
+      <img src="whatsapp-icon.png" alt="WhatsApp Chat" class="whatsapp-btn-img" width="62" height="62" />
+      <span class="whatsapp-tooltip">Chat on WhatsApp</span>
+    </a>
+  </aside>
 
   <!-- Clean Alert Toast -->
   <div class="status-toast" id="statusToast" role="alert">

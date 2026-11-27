@@ -8,28 +8,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // Elements
   const canvas = document.getElementById('alphabetCanvas');
   const stage = document.getElementById('visualStage');
-  const magneticBtn = document.querySelector('.btn-magnetic-luxury');
 
   const modal = document.getElementById('diagnosticDialog');
   const navTrigger = document.getElementById('navModalTrigger');
-  const heroTrigger = document.getElementById('heroModalTrigger');
   const closeBtn = document.getElementById('closeDialogBtn');
   const form = document.getElementById('diagnosticForm');
   const toast = document.getElementById('statusToast');
-
-  // --- 1. Magnetic Button Pull ---
-  if (magneticBtn && window.innerWidth > 992) {
-    magneticBtn.addEventListener('mousemove', (e) => {
-      const rect = magneticBtn.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      magneticBtn.style.transform = `translate(${x * 0.16}px, ${y * 0.16}px)`;
-    });
-
-    magneticBtn.addEventListener('mouseleave', () => {
-      magneticBtn.style.transform = 'translate(0px, 0px)';
-    });
-  }
 
   // --- 2. Modal Handlers ---
   function openModal() {
@@ -49,7 +33,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (navTrigger) navTrigger.addEventListener('click', openModal);
-  if (heroTrigger) heroTrigger.addEventListener('click', openModal);
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
 
   modal.addEventListener('click', (e) => {
@@ -73,255 +56,279 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 4000);
   });
 
-  // --- 2.1 Dynamic Carousel Content Controller ---
-  const carouselContent = [
-    {
-      badge: '01',
-      title: 'Spoken Fluency',
-      text: 'Boutique, personalized English language training in Pallavaram, Chennai. We transform hesitant speakers into articulate communicators, instilling effortless cadence, spontaneous conversational flow, and stage poise in a warm, supportive environment.'
-    },
-    {
-      badge: '02',
-      title: 'Applied Grammar',
-      text: 'Master intuitive, real-world English grammar without rote memorization. Students naturally internalize structured syntax, sophisticated vocabulary, and seamless sentence construction through active spoken dialogue.'
-    },
-    {
-      badge: '03',
-      title: 'Natural Pronunciation',
-      text: 'Neutralize mother-tongue influence and cultivate crisp, clear English diction. Guided by senior phonetics trainers, children master precise articulation, vowel length, and natural syllable stress with complete phonetic clarity.'
-    }
-  ];
-
-  const carouselPara = document.getElementById('carouselPara');
-  const carouselTabs = document.querySelectorAll('#carouselTabs .ticker-item');
-  const carouselDots = document.querySelectorAll('.carousel-dot');
-  let currentSlide = 0;
-  let carouselTimer = null;
-
-  function setSlide(index) {
-    if (index === currentSlide) return;
-    currentSlide = index;
-
-    // Update active tab styling
-    carouselTabs.forEach((tab, i) => {
-      if (i === currentSlide) {
-        tab.classList.add('active-glow');
-      } else {
-        tab.classList.remove('active-glow');
-      }
-    });
-
-    // Update dot indicator
-    carouselDots.forEach((dot, i) => {
-      if (i === currentSlide) {
-        dot.classList.add('active');
-      } else {
-        dot.classList.remove('active');
-      }
-    });
-
-    // Smooth fade transition of text
-    if (carouselPara) {
-      carouselPara.classList.add('fading');
-      setTimeout(() => {
-        carouselPara.textContent = carouselContent[currentSlide].text;
-        carouselPara.classList.remove('fading');
-      }, 350);
-    }
-  }
-
-  function startCarouselTimer() {
-    stopCarouselTimer();
-    carouselTimer = setInterval(() => {
-      const next = (currentSlide + 1) % carouselContent.length;
-      setSlide(next);
-    }, 5500);
-  }
-
-  function stopCarouselTimer() {
-    if (carouselTimer) clearInterval(carouselTimer);
-  }
-
-  carouselTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const idx = parseInt(tab.getAttribute('data-index'), 10);
-      setSlide(idx);
-      if (carouselPara) {
-    startCarouselTimer();
-  }
-    });
-  });
-
-  carouselDots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      const idx = parseInt(dot.getAttribute('data-index'), 10);
-      setSlide(idx);
-      if (carouselPara) {
-    startCarouselTimer();
-  }
-    });
-  });
-
-  if (carouselPara) {
-    startCarouselTimer();
-  }
-
   // --- 2.2 Boutique Courses Syllabus Dossier Modal Controller ---
   const coursesData = {
     ripples: {
       age: 'AGES 8 – 10 / 8+',
       title: 'Little Ripples',
-      tagline: 'Warm, playful, and instantly attractive foundational fluency',
+      tagline: 'Immersive, nature-based pedagogy that sparks curiosity, observation, and natural language expression.',
       duration: '12 Weeks • 24 Studio Hours',
       focusKey: 'junior',
       phases: [
         {
           num: 'PHASE 01',
           weeks: 'Weeks 1 – 3',
-          title: 'Joyful Vocal Exploration & Sound Play',
-          desc: 'Overcoming initial shyness through interactive rhythm games, vocal tongue-twisters, and lively peer storytelling.'
+          title: 'Sensory Observation & Sound Play',
+          desc: 'Curiosity-led nature prompts, vocal rhythm games, and overcoming early hesitation in English.'
         },
         {
           num: 'PHASE 02',
           weeks: 'Weeks 4 – 6',
-          title: 'Everyday Dialogue & Expressive Words',
-          desc: 'Building vibrant everyday vocabulary and natural sentence building through playful classroom simulations.'
+          title: 'Nature Narratives & Spoken Vocabulary',
+          desc: 'Describing living ecosystems, textures, and building intuitive sentence structures effortlessly.'
         },
         {
           num: 'PHASE 03',
           weeks: 'Weeks 7 – 9',
-          title: 'Interactive Show & Tell Sessions',
-          desc: 'Holding the microphone, describing favorite books, characters, and hobbies with smiling confidence.'
+          title: 'Show & Tell Discovery Recitals',
+          desc: 'Holding the microphone, presenting discoveries, and articulating observations with smiling confidence.'
         },
         {
           num: 'PHASE 04',
           weeks: 'Weeks 10 – 12',
-          title: 'Little Orators Studio Showcase',
-          desc: 'Celebrating growth with an intimate stage recital in front of parents and cohort friends.'
+          title: 'Little Orators Nature Showcase',
+          desc: 'A joyful stage presentation sharing original nature stories before parents and friends.'
         }
       ],
       outcomes: [
-        'Zero Fear of Speaking in Groups',
-        'Warm, Expressive Pronunciation',
-        'Intuitive Sentence Flow',
-        'Day-One Confidence & Smiles'
+        'Fearless vocal spontaneity in social circles',
+        'Rich observational English vocabulary',
+        'Intuitive sentence generation without native translation',
+        'Day-one spoken confidence and curiosity'
       ]
     },
     character_quest: {
       age: 'AGES 10 – 12',
       title: 'Character Quest',
-      tagline: 'An engaging, gamified fluency adventure',
+      tagline: 'Character-building training paired with English development to nurture values, mindset, and confident self-expression.',
       duration: '12 Weeks • 24 Studio Hours',
       focusKey: 'scholar',
       phases: [
         {
           num: 'PHASE 01',
           weeks: 'Weeks 1 – 3',
-          title: 'Roleplay Worlds & Narrative Sparks',
-          desc: 'Stepping into exciting characters, detectives, and explorers to practice dynamic dialogue and quick thinking.'
+          title: 'Moral Mindset & Narrative Sparks',
+          desc: 'Roleplaying ethical dilemmas, courage challenges, and expressing core values in clear English.'
         },
         {
           num: 'PHASE 02',
           weeks: 'Weeks 4 – 6',
-          title: 'Verbal Quests & Collaborative Debates',
-          desc: 'Solving mystery challenges and defending team ideas with structured, clear English sentences.'
+          title: 'Collaborative Quests & Structured Debates',
+          desc: 'Group problem-solving, structured team discussions, and defending ideas constructively.'
         },
         {
           num: 'PHASE 03',
           weeks: 'Weeks 7 – 9',
-          title: 'Emotional Range & Vocal Modulation',
-          desc: 'Mastering pauses, expressive pitch, and body language to captivate any audience.'
+          title: 'Expressive Tone & Vocal Modulation',
+          desc: 'Mastering pauses, expressive pitch, and body language to captivate listeners with integrity.'
         },
         {
           num: 'PHASE 04',
           weeks: 'Weeks 10 – 12',
-          title: 'The Grand Quest Presentation',
-          desc: 'A live cohort presentation showcasing imaginative storytelling and poised public speaking.'
+          title: 'The Quest Leader Symposium',
+          desc: 'Delivering a live character keynote presenting personal values and visionary ideas.'
         }
       ],
       outcomes: [
-        'Quick-Thinking Impromptu Fluency',
-        'Rich Descriptive Vocabulary',
-        'Expressive Tone & Modulation',
-        'Leadership & Team Discourse Poise'
+        'Strong moral conviction and assertive vocabulary',
+        'Quick-thinking conversational adaptability',
+        'Team leadership and constructive debate poise',
+        'Confident self-expression with empathy'
       ]
     },
     stage_voice: {
-      age: 'SCHOOL STUDENTS / TEENS',
+      age: 'SCHOOL STUDENTS',
       title: 'Stage & Voice',
-      tagline: 'Modern, bold, and tells teens and parents the exact skill they will master',
+      tagline: 'Practical English communication, public speaking, and accent training to build stage confidence and clarity.',
       duration: '12 Weeks • 24 Studio Hours',
       focusKey: 'scholar',
       phases: [
         {
           num: 'PHASE 01',
           weeks: 'Weeks 1 – 3',
-          title: 'Vocal Projection & Diction Calibration',
-          desc: 'Breathing mechanics, eliminating nervous tremors, and projecting voice clearly across any auditorium.'
+          title: 'Diaphragmatic Breath & Vocal Projection',
+          desc: 'Overcoming stage anxiety, eliminating nervous tremors, and projecting voice clearly across auditoriums.'
         },
         {
           num: 'PHASE 02',
           weeks: 'Weeks 4 – 6',
           title: 'Speech Structure & Rhetorical Hooks',
-          desc: 'Crafting persuasive speeches, TED-style introductions, and memorable conclusions that stick.'
+          desc: 'Crafting persuasive speeches, TED-style hooks, storytelling arcs, and memorable conclusions.'
         },
         {
           num: 'PHASE 03',
           weeks: 'Weeks 7 – 9',
-          title: 'Extempore Drills & Stage Movement',
-          desc: 'Mastering impromptu topics on the spot with commanding posture, eye contact, and stage poise.'
+          title: 'Microphone Dynamics & Stage Presence',
+          desc: 'Podium etiquette, lapel mic control, pacing the stage, and commanding audience attention.'
         },
         {
           num: 'PHASE 04',
           weeks: 'Weeks 10 – 12',
-          title: 'Keynote Showcase & Audio Portfolio',
-          desc: 'Delivering a signature keynote with studio microphone critique and verified speaker audit.'
+          title: 'Grand Stage Keynote Showcase',
+          desc: 'Delivering an auditorium keynote recorded in studio quality with verified speech audit.'
         }
       ],
       outcomes: [
-        'Fearless Auditorium Stage Presence',
-        'Crisp Diction & Resonant Vocal Delivery',
-        'Impromptu Speaking Without Hesitation',
-        'Standout Inter-School Competition Poise'
+        'Zero stage fright behind podiums or mics',
+        'Resonant vocal delivery and crisp diction',
+        'Impromptu speaking without hesitation',
+        'Standout inter-school competition distinction'
       ]
     },
-    global_currents: {
-      age: 'ADULTS & PROFESSIONALS',
-      title: 'Global Currents',
-      tagline: 'Sleek, aspirational international accent and executive communication',
+    accent_training: {
+      age: 'AGE GROUP: 5 & ABOVE',
+      title: 'Accent Training',
+      tagline: 'Pronunciation correction, intonation, pitch, rhythm, and neutralization of mother tongue influence.',
+      duration: '10 Weeks • 20 Studio Hours',
+      focusKey: 'accent',
+      phases: [
+        {
+          num: 'PHASE 01',
+          weeks: 'Weeks 1 – 2',
+          title: 'Phonetic Ear Calibration & Vowel Shapes',
+          desc: 'International Phonetic Alphabet (IPA) sound mapping, pure vowels, diphthongs, and mouth postures.'
+        },
+        {
+          num: 'PHASE 02',
+          weeks: 'Weeks 3 – 5',
+          title: 'Consonant Articulation & MTI Neutralization',
+          desc: 'Correcting regional tongue placements (th, r, v/w, p/b) and eliminating Mother Tongue Influence.'
+        },
+        {
+          num: 'PHASE 03',
+          weeks: 'Weeks 6 – 8',
+          title: 'Stress, Rhythm & Musical Cadence',
+          desc: 'Sentence stress, unstressed reductions, connected speech, elision, and natural English cadence.'
+        },
+        {
+          num: 'PHASE 04',
+          weeks: 'Weeks 9 – 10',
+          title: 'Acoustic Sound Signature Audit',
+          desc: 'Studio acoustic voice recording and comprehensive accent precision benchmark report.'
+        }
+      ],
+      outcomes: [
+        'Complete neutralization of Mother Tongue Influence (MTI)',
+        'Crystal-clear consonant and vowel precision',
+        'Natural conversational rhythm and intonation',
+        'Effortless international clarity understood globally'
+      ]
+    },
+    english_communication: {
+      age: 'AGE GROUP: GENERAL / OPEN',
+      title: 'English Communication',
+      tagline: 'Practical spoken English, grammar mastery, everyday conversational fluency, and confidence building.',
+      duration: '12 Weeks • 24 Studio Hours',
+      focusKey: 'fluency',
+      phases: [
+        {
+          num: 'PHASE 01',
+          weeks: 'Weeks 1 – 3',
+          title: 'Spontaneous Thought Formation',
+          desc: 'Overcoming mental hesitation, thinking directly in English, and instinctive sentence formation.'
+        },
+        {
+          num: 'PHASE 02',
+          weeks: 'Weeks 4 – 6',
+          title: 'Intuitive Grammar & Conversational Flow',
+          desc: 'Mastering tenses, prepositions, and active sentence structures through lively social roleplay.'
+        },
+        {
+          num: 'PHASE 03',
+          weeks: 'Weeks 7 – 9',
+          title: 'Real-World Dialogue & Social Scenarios',
+          desc: 'Active cafe discussions, networking icebreakers, expressive storytelling, and telephone fluency.'
+        },
+        {
+          num: 'PHASE 04',
+          weeks: 'Weeks 10 – 12',
+          title: 'Conversational Mastery Showcase',
+          desc: 'Participating in unscripted roundtables and fluent group interactions with natural poise.'
+        }
+      ],
+      outcomes: [
+        'Natural spoken fluency without pausing to translate',
+        'Flawless foundational grammar applied automatically',
+        'Comfortable small talk, discussions, and social ease',
+        'Complete elimination of conversational self-consciousness'
+      ]
+    },
+    business_communication: {
+      age: 'PROFESSIONALS & JOB SEEKERS',
+      title: 'Business Communication',
+      tagline: 'Corporate email etiquette, executive presentations, meeting dynamics, and professional negotiation.',
       duration: '10 Weeks • 20 Studio Hours',
       focusKey: 'executive',
       phases: [
         {
           num: 'PHASE 01',
           weeks: 'Weeks 1 – 2',
-          title: 'Global Acoustic Cadence & Rhythm',
-          desc: 'Neutralizing local acoustic barriers, mastering international English rhythm, linking, and natural stress patterns.'
+          title: 'Executive Writing & Corporate Email Etiquette',
+          desc: 'Brevity, tone calibration, diplomatic escalations, proposal writing, and executive summaries.'
         },
         {
           num: 'PHASE 02',
           weeks: 'Weeks 3 – 5',
-          title: 'Executive Phrasing & Diplomatic Tact',
-          desc: 'High-level business idiom, boardroom negotiation nuances, assertive brevity, and diplomatic tact.'
+          title: 'Meeting Dynamics & Steering Conversations',
+          desc: 'Interjecting constructively, leading stand-ups, agenda moderation, and active stakeholder influence.'
         },
         {
           num: 'PHASE 03',
           weeks: 'Weeks 6 – 8',
-          title: 'Global Presentations & Demo Poise',
-          desc: 'Leading cross-border client calls, product walk-throughs, and handling spontaneous Q&A effortlessly.'
+          title: 'High-Stakes Presentations & Data Storytelling',
+          desc: 'Slide presentation impact, fielding hostile Q&A, and maintaining composure under pressure.'
         },
         {
           num: 'PHASE 04',
           weeks: 'Weeks 9 – 10',
-          title: 'Executive Sound Signature Audit',
-          desc: 'Final acoustic diagnostic portfolio recording and bespoke global communication roadmap.'
+          title: 'Interview Mastery & Negotiation Tactics',
+          desc: 'Salary negotiation simulations, executive interviewing, and closing commercial discussions.'
         }
       ],
       outcomes: [
-        'Polished International Sound Signature',
-        'Effortless Cross-Border Business Fluency',
-        'Executive Boardroom Authority',
-        'Diplomatic Persuasion Under Pressure'
+        'Crisp, professional corporate emails and documents',
+        'Commanding presence in executive boardrooms and calls',
+        'High-converting interview and negotiation techniques',
+        'Effortless collaboration with C-level stakeholders'
+      ]
+    },
+    global_currents: {
+      age: 'ADULTS',
+      title: 'Global Currents',
+      tagline: 'Tailored English Communication, business English and accent training for workplace and everyday success.',
+      duration: '12 Weeks • 24 Studio Hours',
+      focusKey: 'executive',
+      phases: [
+        {
+          num: 'PHASE 01',
+          weeks: 'Weeks 1 – 3',
+          title: 'Global Acoustic Cadence & Tone',
+          desc: 'Refining international sound signature, natural sentence linking, and eliminating speech barriers.'
+        },
+        {
+          num: 'PHASE 02',
+          weeks: 'Weeks 4 – 6',
+          title: 'Tailored Workplace English & Nuance',
+          desc: 'Assertive phrasing, diplomatic tact, cross-cultural workplace idioms, and executive brevity.'
+        },
+        {
+          num: 'PHASE 03',
+          weeks: 'Weeks 7 – 9',
+          title: 'Global Client Calls & Public Speaking',
+          desc: 'Leading cross-border pitches, product walk-throughs, townhalls, and handling spontaneous Q&A.'
+        },
+        {
+          num: 'PHASE 04',
+          weeks: 'Weeks 10 – 12',
+          title: 'Executive Sound Signature Certification',
+          desc: 'Final capstone acoustic diagnostic portfolio recording and bespoke global leadership roadmap.'
+        }
+      ],
+      outcomes: [
+        'Polished international sound signature and accent',
+        'Tailored workplace English for everyday global success',
+        'Executive authority and cross-border leadership poise',
+        'Unshakable readiness for international career growth'
       ]
     }
   };
@@ -447,7 +454,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Category Switcher Tabs Controller (Inspired by Reference 1)
+  // Category Switcher Tabs Controller for All 7 Courses
   const filterTabs = document.querySelectorAll('.filter-tab');
   const courseCards = document.querySelectorAll('.course-card');
 
@@ -459,8 +466,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const filter = tab.getAttribute('data-filter');
 
       courseCards.forEach((card) => {
+        const category = card.getAttribute('data-category');
         const course = card.getAttribute('data-course');
-        if (filter === 'all' || course === filter) {
+        const isMatch = (filter === 'all' || category === filter || course === filter);
+
+        if (isMatch) {
           card.style.display = 'flex';
           requestAnimationFrame(() => {
             card.style.opacity = '1';
@@ -470,7 +480,8 @@ document.addEventListener('DOMContentLoaded', () => {
           card.style.opacity = '0';
           card.style.transform = 'translateY(12px)';
           setTimeout(() => {
-            if (tab.getAttribute('data-filter') !== 'all' && card.getAttribute('data-course') !== tab.getAttribute('data-filter')) {
+            const currentFilter = document.querySelector('.filter-tab.active')?.getAttribute('data-filter');
+            if (currentFilter !== 'all' && card.getAttribute('data-category') !== currentFilter && card.getAttribute('data-course') !== currentFilter) {
               card.style.display = 'none';
             }
           }, 250);
@@ -496,17 +507,220 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
 
-  // 4 Colors matching reference design — Vibrant Purple, Royal Blue, Cyan, Lavender
-  const oceanPalette = [
-    { front: '#8B5CF6', depth: '#6D28D9', highlight: '#DDD6FE' },
-    { front: '#3B82F6', depth: '#1D4ED8', highlight: '#BFDBFE' },
-    { front: '#22D3EE', depth: '#0891B2', highlight: '#CFFAFE' },
-    { front: '#A78BFA', depth: '#7C3AED', highlight: '#EDE9FE' },
-  ];
+  // Glossy 3D Vinyl Toy-Block Palettes matching reference A-Z showcase
+  const TOY_PALETTES = {
+    purple: { front: '#9333EA', depth: '#4C1D95', highlight: '#F3E8FF', top: '#C084FC', mid: '#9333EA', bottom: '#7E22CE', sideLight: '#7E22CE', sideDark: '#4C1D95', rim: '#F3E8FF' },
+    royal:  { front: '#2563EB', depth: '#1E3A8A', highlight: '#DBEAFE', top: '#60A5FA', mid: '#2563EB', bottom: '#1D4ED8', sideLight: '#1D4ED8', sideDark: '#1E3A8A', rim: '#DBEAFE' },
+    teal:   { front: '#14B8A6', depth: '#115E59', highlight: '#CCFBF1', top: '#5EEAD4', mid: '#14B8A6', bottom: '#0D9488', sideLight: '#0D9488', sideDark: '#115E59', rim: '#CCFBF1' },
+    gold:   { front: '#FACC15', depth: '#92400E', highlight: '#FEF9C3', top: '#FEF08A', mid: '#FACC15', bottom: '#F59E0B', sideLight: '#D97706', sideDark: '#92400E', rim: '#FEF9C3' },
+    pink:   { front: '#EC4899', depth: '#831843', highlight: '#FCE7F3', top: '#F9A8D4', mid: '#EC4899', bottom: '#DB2777', sideLight: '#BE185D', sideDark: '#831843', rim: '#FCE7F3' },
+    sky:    { front: '#0EA5E9', depth: '#0C4A6E', highlight: '#E0F2FE', top: '#7DD3FC', mid: '#0EA5E9', bottom: '#0284C7', sideLight: '#0369A1', sideDark: '#0C4A6E', rim: '#E0F2FE' },
+    orange: { front: '#F97316', depth: '#7C2D12', highlight: '#FFEDD5', top: '#FDBA74', mid: '#F97316', bottom: '#EA580C', sideLight: '#C2410C', sideDark: '#7C2D12', rim: '#FFEDD5' },
+  };
+
+  // Color assignment per letter (A-Z) matching reference image
+  const LETTER_STYLE_MAP = {
+    A: 'purple', B: 'royal',  C: 'teal',   D: 'gold',   E: 'pink',
+    F: 'sky',    G: 'gold',   H: 'purple', I: 'sky',    J: 'teal',   K: 'royal',
+    L: 'pink',   M: 'royal',  N: 'orange', O: 'teal',   P: 'purple', Q: 'gold',
+    R: 'teal',   S: 'purple', T: 'royal',  U: 'pink',   V: 'teal',   W: 'royal',
+    X: 'gold',   Y: 'sky',    Z: 'purple',
+  };
+
+  function getLetterStyle(char) {
+    const key = LETTER_STYLE_MAP[char] || 'teal';
+    return TOY_PALETTES[key];
+  }
+
+  function lerpHex(hexA, hexB, t) {
+    const a = parseInt(hexA.slice(1), 16);
+    const b = parseInt(hexB.slice(1), 16);
+    const r = Math.round(((a >> 16) & 255) + (((b >> 16) & 255) - ((a >> 16) & 255)) * t);
+    const g = Math.round(((a >> 8) & 255) + (((b >> 8) & 255) - ((a >> 8) & 255)) * t);
+    const bl = Math.round((a & 255) + ((b & 255) - (a & 255)) * t);
+    return `rgb(${r},${g},${bl})`;
+  }
+
+  const SPRITE_BASE_FONT = 108;
+  const SPRITE_BASE_BOX = 196;
+  const toyLetterSpriteCache = new Map();
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      toyLetterSpriteCache.clear();
+    });
+  }
+
+  function createSilhouetteCrescent(size, fontSpec, char, puffStroke, dx, dy, color, blurPx) {
+    const c = document.createElement('canvas');
+    c.width = size;
+    c.height = size;
+    const g = c.getContext('2d');
+    const cx = size * 0.47;
+    const cy = size * 0.46;
+
+    g.font = fontSpec;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.lineJoin = 'round';
+    g.lineCap = 'round';
+
+    g.fillStyle = color;
+    g.strokeStyle = color;
+    g.lineWidth = puffStroke;
+    if (blurPx > 0) g.filter = `blur(${blurPx}px)`;
+    g.strokeText(char, cx, cy);
+    g.fillText(char, cx, cy);
+    g.filter = 'none';
+
+    g.globalCompositeOperation = 'destination-out';
+    g.lineWidth = puffStroke * 0.96;
+    g.strokeText(char, cx + dx, cy + dy);
+    g.fillText(char, cx + dx, cy + dy);
+    return c;
+  }
+
+  function getToyLetterSprite(char, dpr) {
+    const cacheKey = `${char}@${dpr.toFixed(2)}`;
+    if (toyLetterSpriteCache.has(cacheKey)) {
+      return toyLetterSpriteCache.get(cacheKey);
+    }
+
+    const style = getLetterStyle(char);
+    const size = Math.round(SPRITE_BASE_BOX * dpr);
+    const fontSize = Math.round(SPRITE_BASE_FONT * dpr);
+    const puffStroke = fontSize * 0.145;
+    const cx = size * 0.47;
+    const cy = size * 0.46;
+    const fontSpec = `700 ${fontSize}px 'Fredoka', 'Arial Rounded MT Bold', 'Nunito', 'Plus Jakarta Sans', sans-serif`;
+
+    const sprite = document.createElement('canvas');
+    sprite.width = size;
+    sprite.height = size;
+    const sctx = sprite.getContext('2d');
+
+    sctx.font = fontSpec;
+    sctx.textAlign = 'center';
+    sctx.textBaseline = 'middle';
+    sctx.lineJoin = 'round';
+    sctx.lineCap = 'round';
+
+    // 1. Soft studio drop shadow behind deepest 3D extrusion slice
+    const slices = 20;
+    const maxOffX = 7.5 * dpr;
+    const maxOffY = 17.5 * dpr;
+    sctx.save();
+    sctx.shadowColor = 'rgba(0, 32, 60, 0.24)';
+    sctx.shadowBlur = 13 * dpr;
+    sctx.shadowOffsetX = 3 * dpr;
+    sctx.shadowOffsetY = 6 * dpr;
+    sctx.lineWidth = puffStroke;
+    sctx.strokeStyle = style.sideDark;
+    sctx.fillStyle = style.sideDark;
+    sctx.strokeText(char, cx + maxOffX, cy + maxOffY);
+    sctx.fillText(char, cx + maxOffX, cy + maxOffY);
+    sctx.restore();
+
+    // 2. Smoothly shaded 3D side extrusion wall
+    sctx.lineWidth = puffStroke;
+    for (let s = slices; s >= 1; s--) {
+      const t = (slices - s) / slices;
+      const col = lerpHex(style.sideDark, style.sideLight, t);
+      const ox = (s / slices) * maxOffX;
+      const oy = (s / slices) * maxOffY;
+      sctx.strokeStyle = col;
+      sctx.fillStyle = col;
+      sctx.strokeText(char, cx + ox, cy + oy);
+      sctx.fillText(char, cx + ox, cy + oy);
+    }
+
+    // 3. Inflated pillowy front face on isolated canvas
+    const faceCanvas = document.createElement('canvas');
+    faceCanvas.width = size;
+    faceCanvas.height = size;
+    const fctx = faceCanvas.getContext('2d');
+    fctx.font = fontSpec;
+    fctx.textAlign = 'center';
+    fctx.textBaseline = 'middle';
+    fctx.lineJoin = 'round';
+    fctx.lineCap = 'round';
+
+    const faceGrad = fctx.createLinearGradient(cx - fontSize * 0.45, cy - fontSize * 0.55, cx + fontSize * 0.45, cy + fontSize * 0.55);
+    faceGrad.addColorStop(0, style.top);
+    faceGrad.addColorStop(0.52, style.mid);
+    faceGrad.addColorStop(1, style.bottom);
+
+    fctx.lineWidth = puffStroke;
+    fctx.strokeStyle = faceGrad;
+    fctx.fillStyle = faceGrad;
+    fctx.strokeText(char, cx, cy);
+    fctx.fillText(char, cx, cy);
+
+    // 4. Pillowy dome highlight swell + crisp curved white glossy vinyl highlights
+    fctx.globalCompositeOperation = 'source-atop';
+
+    const swellGrad = fctx.createRadialGradient(cx - fontSize * 0.16, cy - fontSize * 0.18, 2 * dpr, cx, cy, fontSize * 0.65);
+    swellGrad.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+    swellGrad.addColorStop(0.55, 'rgba(255, 255, 255, 0.06)');
+    swellGrad.addColorStop(1, 'rgba(0, 0, 0, 0.08)');
+    fctx.fillStyle = swellGrad;
+    fctx.fillRect(0, 0, size, size);
+
+    // Soft top-left contour glow ribbon
+    const softCrescent = createSilhouetteCrescent(size, fontSpec, char, puffStroke, 5.2 * dpr, 7.2 * dpr, '#ffffff', 1.4 * dpr);
+    fctx.globalAlpha = 0.42;
+    fctx.drawImage(softCrescent, 1.5 * dpr, 1.8 * dpr);
+
+    // Crisp bright shiny specular streak along upper-left curve
+    const sharpCrescent = createSilhouetteCrescent(size, fontSpec, char, puffStroke, 2.5 * dpr, 3.8 * dpr, '#ffffff', 0.3 * dpr);
+    fctx.globalAlpha = 0.72;
+    fctx.drawImage(sharpCrescent, 2.8 * dpr, 3.4 * dpr);
+
+    // Subtle bottom-right cushion rim shadow
+    const shadeCrescent = createSilhouetteCrescent(size, fontSpec, char, puffStroke, -3.5 * dpr, -4.5 * dpr, style.sideDark, 1.2 * dpr);
+    fctx.globalAlpha = 0.24;
+    fctx.drawImage(shadeCrescent, -1 * dpr, -1 * dpr);
+
+    fctx.globalAlpha = 1;
+    fctx.globalCompositeOperation = 'source-over';
+
+    sctx.drawImage(faceCanvas, 0, 0);
+    toyLetterSpriteCache.set(cacheKey, sprite);
+    return sprite;
+  }
 
   const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  const MAX_ON_SCREEN = 6;
-  const SPAWN_INTERVAL_MS = 1450;
+  const MAX_ON_SCREEN = 9;
+  const SPAWN_INTERVAL_MS = 620;
+  const editorialStage = document.getElementById('editorialStage');
+
+  // Keep falling & floating alphabets strictly inside the left visual zone (never entering right content)
+  function getLeftAlphabetBounds(dpr, margin) {
+    const canvasRect = canvas.getBoundingClientRect();
+    const stageRect = stage ? stage.getBoundingClientRect() : null;
+    const editorialRect = editorialStage ? editorialStage.getBoundingClientRect() : null;
+
+    let minX = margin;
+    let maxX = width - margin;
+
+    if (editorialRect && stageRect) {
+      const isSideBySide = editorialRect.left > (stageRect.left + stageRect.width * 0.45);
+      if (isSideBySide) {
+        const editorialLeftInCanvas = (editorialRect.left - canvasRect.left) * dpr;
+        const stageRightInCanvas = (stageRect.right - canvasRect.left) * dpr;
+        maxX = Math.min(editorialLeftInCanvas, stageRightInCanvas + 24 * dpr) - margin - 18 * dpr;
+      }
+      minX = Math.max(margin, (stageRect.left - canvasRect.left) * dpr + margin + 8 * dpr);
+    } else if (width > 900 * dpr) {
+      maxX = width * 0.46 - margin;
+    }
+
+    if (maxX <= minX + 40 * dpr) {
+      maxX = Math.min(width - margin, minX + Math.max(120 * dpr, width * 0.35));
+    }
+
+    return { minX, maxX };
+  }
 
   // --- Real Ocean Wave Model (Multi-Harmonic Gerstner Swells) ---
   function getSeaWaveHeight(x, time, layer = 'front') {
@@ -533,8 +747,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- Draw Real Ocean Sea Waves (With Crest Whitecaps & Foam Shimmer) ---
   function drawRealisticOceanWaves(ctx, width, height, time, layer) {
     const dpr = window.devicePixelRatio || 1;
-    // Lowered base (~15% coverage) + Right side dipped lower to clear text & buttons
-    const baseY = height * 0.85;
+    // Raised water level (~22% coverage) sitting cleanly below bottom cards & CTA buttons
+    const baseY = height * 0.78;
     const step = 8 * dpr;
 
     if (layer === 'back') {
@@ -543,7 +757,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.beginPath();
       ctx.moveTo(0, height);
       for (let x = 0; x <= width + step; x += step) {
-        const rightDip = (x / width) * 45 * dpr;
+        const rightDip = (x / width) * 18 * dpr;
         const y = baseY + rightDip - 18 * dpr + getSeaWaveHeight(x, time, 'back') * dpr * 0.75;
         ctx.lineTo(x, y);
       }
@@ -562,7 +776,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.beginPath();
       ctx.moveTo(0, height);
       for (let x = 0; x <= width + step; x += step) {
-        const rightDip = (x / width) * 50 * dpr;
+        const rightDip = (x / width) * 20 * dpr;
         const y = baseY + rightDip - 8 * dpr + getSeaWaveHeight(x, time, 'mid') * dpr * 0.75;
         ctx.lineTo(x, y);
       }
@@ -580,7 +794,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.beginPath();
       ctx.moveTo(0, height);
       for (let x = 0; x <= width + step; x += step) {
-        const rightDip = (x / width) * 55 * dpr;
+        const rightDip = (x / width) * 22 * dpr;
         const y = baseY + rightDip + getSeaWaveHeight(x, time, 'front') * dpr * 0.75;
         frontPoints.push({ x, y });
         ctx.lineTo(x, y);
@@ -676,7 +890,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
       ctx.fillStyle = this.color;
-      ctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
+      ctx.shadowColor = 'rgba(56, 189, 248, 0.45)';
       ctx.shadowBlur = 8;
       ctx.fill();
       ctx.restore();
@@ -720,25 +934,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const splashes = [];
   const ripples = [];
 
-  function triggerWaterSplash(x, y, speed, letterColor) {
+  function triggerWaterSplash(x, y, speed) {
     const dpr = window.devicePixelRatio || 1;
-    const intensity = Math.min(3.2, Math.max(1, speed / (2.5 * dpr)));
-    const count = Math.floor(22 * intensity);
+    const intensity = Math.min(2.2, Math.max(1, speed / (3.2 * dpr)));
+    const count = Math.floor(20 * intensity);
 
-    const colors = [
-      '#ffffff',
-      'rgba(255, 255, 255, 0.95)',
-      'rgba(224, 247, 250, 0.9)',
+    const waterColors = [
+      'rgba(224, 247, 250, 0.92)',
+      'rgba(186, 230, 253, 0.9)',
+      'rgba(125, 211, 252, 0.88)',
+      'rgba(56, 189, 248, 0.85)',
       'rgba(34, 211, 238, 0.85)',
-      letterColor || 'rgba(0, 157, 196, 0.8)'
+      'rgba(0, 157, 196, 0.82)'
     ];
 
     for (let i = 0; i < count; i++) {
       const angle = (Math.PI / 6) + Math.random() * (2 * Math.PI / 3);
-      const vel = (Math.random() * 8 + 4) * intensity * dpr;
-      const vx = Math.cos(angle) * (Math.random() > 0.5 ? 1 : -1) * (vel * 0.7);
+      const vel = (Math.random() * 5.2 + 2.8) * intensity * dpr;
+      const vx = Math.cos(angle) * (Math.random() > 0.5 ? 1 : -1) * (vel * 0.65);
       const vy = -Math.sin(angle) * vel;
-      const col = colors[Math.floor(Math.random() * colors.length)];
+      const col = waterColors[Math.floor(Math.random() * waterColors.length)];
       splashes.push(new OceanSplashDroplet(
         x + (Math.random() - 0.5) * 35 * dpr,
         y - 4 * dpr,
@@ -758,6 +973,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     reset(initial = false) {
       const dpr = window.devicePixelRatio || 1;
+      const waterPalette = [
+        'rgba(0, 157, 196, ',
+        'rgba(14, 165, 233, ',
+        'rgba(34, 211, 238, ',
+        'rgba(56, 189, 248, '
+      ];
       this.x = Math.random() * (width || 800);
       this.y = initial ? Math.random() * (height || 600) : (height || 600) + 15 * dpr;
       this.radius = (Math.random() * 3 + 1.8) * dpr;
@@ -765,8 +986,8 @@ document.addEventListener('DOMContentLoaded', () => {
       this.driftPhase = Math.random() * Math.PI * 2;
       this.driftSpeed = Math.random() * 0.02 + 0.01;
       this.driftAmp = (Math.random() * 1.5 + 0.8) * dpr;
-      this.alpha = Math.random() * 0.35 + 0.15;
-      this.color = Math.random() > 0.4 ? 'rgba(0, 157, 196, ' : 'rgba(34, 211, 238, ';
+      this.alpha = Math.random() * 0.35 + 0.18;
+      this.color = waterPalette[Math.floor(Math.random() * waterPalette.length)];
     }
 
     update() {
@@ -811,15 +1032,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
       this.x = x;
       this.y = y;
-      this.vx = (Math.random() - 0.5) * 2.2 * this.dpr;
-      this.vy = (Math.random() * 1.2 + 0.8) * this.dpr;
+      this.vx = (Math.random() - 0.5) * 1.1 * this.dpr;
+      this.vy = (Math.random() * 1.5 + 2.4) * this.dpr;
 
-      this.gravity = 0.22 * this.dpr;
+      this.gravity = 0.62 * this.dpr;
       this.bounce = 0.55;
-      this.friction = 0.988;
+      this.friction = 0.985;
 
-      this.fontSize = (Math.random() * 18 + 66) * this.dpr;
-      this.extrusion = 14 * this.dpr;
+      this.fontSize = (Math.random() * 22 + 92) * this.dpr;
+      this.extrusion = 18 * this.dpr;
       this.radius = this.fontSize * 0.42;
 
       this.rotation = (Math.random() - 0.5) * 0.35;
@@ -831,6 +1052,7 @@ document.addEventListener('DOMContentLoaded', () => {
       this.dragOffsetX = 0;
       this.dragOffsetY = 0;
       this.idlePhase = Math.random() * Math.PI * 2;
+      this.lastTick = 0;
 
       // Lifecycle
       this.state = 'falling';
@@ -843,10 +1065,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     update(now, allLetters) {
-      this.idlePhase += 0.025;
-      this.scaleX += (1 - this.scaleX) * 0.1;
-      this.scaleY += (1 - this.scaleY) * 0.1;
-      this.entryScale += (1 - this.entryScale) * 0.04;
+      const rawDt = this.lastTick ? (now - this.lastTick) / 16.667 : 1;
+      const dt = Math.min(2.0, Math.max(0.35, rawDt));
+      this.lastTick = now;
+
+      this.idlePhase += 0.028 * dt;
+      this.scaleX += (1 - this.scaleX) * 0.12;
+      this.scaleY += (1 - this.scaleY) * 0.12;
+      this.entryScale += (1 - this.entryScale) * 0.06;
 
       if (this.isDragging) {
         this.state = 'falling';
@@ -856,18 +1082,20 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Gravity & Air physics
-      this.vy += this.gravity;
-      this.vx *= this.friction;
-      this.vy *= 0.993;
+      // Natural Gravity & Air physics
+      this.vy += this.gravity * dt;
+      this.vx *= Math.pow(this.friction, dt);
+      this.vy *= Math.pow(0.997, dt);
 
-      this.x += this.vx;
-      this.y += this.vy;
+      this.x += this.vx * dt;
+      this.y += this.vy * dt;
 
-      this.rotation += this.rotSpeed;
-      this.rotSpeed *= 0.992;
+      this.rotation += this.rotSpeed * dt;
+      this.rotSpeed *= Math.pow(0.992, dt);
 
-      // Repulsion between floating letters
+      const bounds = getLeftAlphabetBounds(this.dpr, this.radius);
+
+      // Repulsion between floating letters (kept strictly inside left zone bounds)
       if (allLetters) {
         for (let j = 0; j < allLetters.length; j++) {
           const other = allLetters[j];
@@ -879,17 +1107,17 @@ document.addEventListener('DOMContentLoaded', () => {
           if (dist < minDist && dist > 0.1) {
             const overlap = (minDist - dist) * 0.5;
             const nx = dx / dist;
-            this.x += nx * overlap * 0.25;
-            this.vx += nx * 0.35 * this.dpr;
-            other.x -= nx * overlap * 0.25;
-            other.vx -= nx * 0.35 * this.dpr;
+            this.x += nx * overlap * 0.22;
+            this.vx += nx * 0.28 * this.dpr;
+            other.x -= nx * overlap * 0.22;
+            other.vx -= nx * 0.28 * this.dpr;
           }
         }
       }
 
       // Ocean Water Surface Collision & Archimedes Buoyancy (Synchronized with realistic waves)
-      const rightDip = (this.x / width) * 55 * this.dpr;
-      const baseY = height * 0.85 + rightDip;
+      const rightDip = (this.x / width) * 22 * this.dpr;
+      const baseY = height * 0.78 + rightDip;
       const waterY = baseY + getSeaWaveHeight(this.x, now, 'front') * this.dpr * 0.75;
       const bottomY = this.y + this.radius * 0.45;
 
@@ -904,23 +1132,23 @@ document.addEventListener('DOMContentLoaded', () => {
           const impactSpeed = Math.abs(this.vy);
           if (impactSpeed > 1.2 * this.dpr) {
             triggerWaterSplash(this.x, waterY, impactSpeed, this.frontColor);
-            this.scaleX = 1 + Math.min(0.35, impactSpeed * 0.035);
-            this.scaleY = Math.max(0.7, 1 - Math.min(0.3, impactSpeed * 0.035));
+            this.scaleX = 1 + Math.min(0.35, impactSpeed * 0.025);
+            this.scaleY = Math.max(0.7, 1 - Math.min(0.3, impactSpeed * 0.022));
           }
         }
 
         // Archimedes Buoyancy Force
         const submerged = bottomY - waterY;
-        const buoyantForce = Math.min(submerged * 0.15, 2.8 * this.dpr);
+        const buoyantForce = Math.min(submerged * 0.19, 4.8 * this.dpr) * dt;
         this.vy -= buoyantForce;
 
         // Water resistance damping
-        this.vy *= 0.86;
-        this.vx *= 0.94;
-        this.rotSpeed *= 0.85;
+        this.vy *= Math.pow(0.84, dt);
+        this.vx *= Math.pow(0.93, dt);
+        this.rotSpeed *= Math.pow(0.85, dt);
 
-        // Gentle drift with ocean current
-        this.vx += 0.07 * this.dpr;
+        // Gentle in-place ocean sway (no rightward drift into editorial content)
+        this.vx += Math.sin(now * 0.002 + this.idlePhase) * 0.03 * this.dpr * dt;
 
         // Micro ripples while floating
         if (Math.random() < 0.04) {
@@ -933,23 +1161,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      // Left/Right Wall boundary
-      const halfW = this.radius;
-      if (this.x < halfW) {
-        this.x = halfW;
-        this.vx = Math.abs(this.vx) * 0.55;
-      } else if (this.x > width - halfW) {
-        this.x = width - halfW;
-        this.vx = -Math.abs(this.vx) * 0.55;
+      // Left Zone Wall Boundary (Never let alphabets cross onto the right editorial content)
+      if (this.x < bounds.minX) {
+        this.x = bounds.minX;
+        this.vx = Math.abs(this.vx) * 0.45;
+      } else if (this.x > bounds.maxX) {
+        this.x = bounds.maxX;
+        this.vx = -Math.abs(this.vx) * 0.5 - 0.15 * this.dpr;
       }
 
       // Lifecycle transitions
-      if (this.state === 'floating' && (now - this.floatStartTime) > 4200) {
+      if (this.state === 'floating' && (now - this.floatStartTime) > 2800) {
         this.state = 'fading';
       }
 
       if (this.state === 'fading') {
-        this.fadeAlpha -= (16.67 / 850);
+        this.fadeAlpha -= (16.67 * dt / 750);
         if (this.fadeAlpha <= 0) {
           this.fadeAlpha = 0;
           this.dead = true;
@@ -960,53 +1187,18 @@ document.addEventListener('DOMContentLoaded', () => {
     draw() {
       if (this.dead) return;
 
+      const sprite = getToyLetterSprite(this.char, this.dpr);
+      const scaleToFont = this.fontSize / (SPRITE_BASE_FONT * this.dpr);
+      const drawW = sprite.width * scaleToFont;
+      const drawH = sprite.height * scaleToFont;
+
       ctx.save();
       ctx.globalAlpha = Math.max(0, this.fadeAlpha);
-
-      // 3D Letter
       ctx.translate(this.x, this.y);
       ctx.rotate(this.rotation);
       const sc = this.entryScale;
       ctx.scale(this.scaleX * sc, this.scaleY * sc);
-
-      ctx.font = `900 ${this.fontSize}px 'Plus Jakarta Sans', sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      // 3D Extrusion layers
-      const slices = 10;
-      const sliceStep = this.extrusion / slices;
-
-      for (let s = slices; s >= 1; s--) {
-        const offsetX = s * sliceStep * 0.55;
-        const offsetY = s * sliceStep * 0.85;
-        ctx.fillStyle = this.depthColor;
-        ctx.fillText(this.char, offsetX, offsetY);
-      }
-
-      // Front face
-      ctx.shadowColor = 'rgba(0, 50, 80, 0.18)';
-      ctx.shadowBlur = 10 * this.dpr;
-      ctx.shadowOffsetY = 4 * this.dpr;
-      ctx.fillStyle = this.frontColor;
-      ctx.fillText(this.char, 0, 0);
-      ctx.shadowBlur = 0;
-
-      // Specular highlight — top-left white sheen
-      ctx.save();
-      ctx.globalCompositeOperation = 'source-atop';
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
-      ctx.fillText(this.char, -2 * this.dpr, -2.5 * this.dpr);
-      ctx.restore();
-
-      // Extra glossy reflection strip
-      ctx.save();
-      ctx.globalAlpha = 0.18;
-      ctx.fillStyle = '#ffffff';
-      const reflectY = -this.fontSize * 0.15;
-      ctx.fillRect(-this.radius * 0.6, reflectY, this.radius * 1.2, this.fontSize * 0.08);
-      ctx.restore();
-
+      ctx.drawImage(sprite, -drawW * 0.47, -drawH * 0.46, drawW, drawH);
       ctx.restore();
     }
   }
@@ -1027,8 +1219,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activeCount >= MAX_ON_SCREEN) return;
 
     const char = getNextChar();
-    const colorIdx = (nextCharIdx - 1) % oceanPalette.length;
-    const color = oceanPalette[colorIdx];
+    const color = getLetterStyle(char);
 
     const charData = {
       char: char,
@@ -1040,17 +1231,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const dpr = window.devicePixelRatio || 1;
     const stageRect = stage ? stage.getBoundingClientRect() : null;
     const canvasRect = canvas.getBoundingClientRect();
+    const bounds = getLeftAlphabetBounds(dpr, 56 * dpr);
 
     let x, y;
+    const span = Math.max(40 * dpr, bounds.maxX - bounds.minX);
+    x = bounds.minX + Math.random() * span;
     if (stageRect) {
-      // Direct alphabet letters to fall into the Left Sea Wave zone (12% to 42% width)
-      const minX = (stageRect.left - canvasRect.left + stageRect.width * 0.12) * dpr;
-      const maxX = (stageRect.left - canvasRect.left + stageRect.width * 0.42) * dpr;
-      x = minX + Math.random() * (maxX - minX);
-      y = (stageRect.top - canvasRect.top + 20 + Math.random() * 40) * dpr;
+      y = (stageRect.top - canvasRect.top + 10 + Math.random() * 35) * dpr;
     } else {
-      x = (width * 0.22) + (Math.random() - 0.5) * (width * 0.18);
-      y = 80 * dpr;
+      y = (60 + Math.random() * 25) * dpr;
     }
 
     lettersPool.push(new ClayAlphabet(charData, x, y));
@@ -1061,11 +1250,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const dpr = window.devicePixelRatio || 1;
     const stageRect = stage ? stage.getBoundingClientRect() : null;
     const canvasRect = canvas.getBoundingClientRect();
+    const bounds = getLeftAlphabetBounds(dpr, 56 * dpr);
+    const span = Math.max(40 * dpr, bounds.maxX - bounds.minX);
+    const laneFractions = [0.18, 0.5, 0.82];
 
     for (let i = 0; i < 3; i++) {
       const char = getNextChar();
-      const colorIdx = i % oceanPalette.length;
-      const color = oceanPalette[colorIdx];
+      const color = getLetterStyle(char);
 
       const charData = {
         char: char,
@@ -1074,15 +1265,10 @@ document.addEventListener('DOMContentLoaded', () => {
         highlight: color.highlight,
       };
 
-      let x, y;
-      if (stageRect) {
-        const laneOffsets = [0.15, 0.28, 0.40];
-        x = (stageRect.left - canvasRect.left + stageRect.width * laneOffsets[i]) * dpr;
-        y = (stageRect.top - canvasRect.top - (i * 90) + 40) * dpr;
-      } else {
-        x = (0.16 + i * 0.12) * width;
-        y = (80 - i * 80) * dpr;
-      }
+      const x = bounds.minX + span * laneFractions[i];
+      const y = stageRect
+        ? (stageRect.top - canvasRect.top - (i * 75) + 30) * dpr
+        : (70 - i * 70) * dpr;
 
       lettersPool.push(new ClayAlphabet(charData, x, y));
     }
@@ -1247,7 +1433,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   canvasFrameId = requestAnimationFrame(animate);
 
-  // --- 4. Sticky Frosted Header & Scroll Controller (Zero Jank / 120 FPS Native) ---
+// --- 4. Sticky Frosted Header & Scroll Controller (Zero Jank / 120 FPS Native) ---
   const studioNav = document.getElementById('studioNav');
   const navScrollProgress = document.getElementById('navScrollProgress');
   const navLinkHome = document.getElementById('navLinkHome');
@@ -1260,9 +1446,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const learnSection = document.getElementById('learnSection');
   const aboutSection = document.getElementById('aboutSection');
   const coursesHeaderBlock = document.getElementById('coursesHeaderBlock');
-  const coursesGrid = document.querySelector('.courses-grid');
+  const coursesGrid = document.getElementById('coursesGrid') || document.querySelector('.courses-grid-seven') || document.querySelector('.courses-grid');
   const coursesGridDuo = document.querySelector('.courses-grid-duo');
-  const coursesBottomRow = document.getElementById('coursesBottomRow');
   const learnCardsTrack = document.getElementById('learnCardsTrack');
   const orbLeft = document.getElementById('orbLeft');
   const orbRight = document.getElementById('orbRight');
@@ -1385,20 +1570,6 @@ document.addEventListener('DOMContentLoaded', () => {
       duoObserver.observe(coursesGridDuo);
     }
 
-    // Courses Bottom Row (1 Solo Card Fan-Out) Observer
-    if (coursesBottomRow) {
-      const bottomObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            coursesBottomRow.classList.add('fanned-out');
-          } else if (entry.boundingClientRect.top > 0) {
-            coursesBottomRow.classList.remove('fanned-out');
-          }
-        });
-      }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
-      bottomObserver.observe(coursesBottomRow);
-    }
-
     // Learn With Us (Section 3) Observer
     if (learnSection) {
       const learnObserver = new IntersectionObserver((entries) => {
@@ -1440,21 +1611,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (studioFooterFallback) studioFooterFallback.classList.add('wave-surged');
   }
 
-  // Interactive Replay for Ocean Wave Surge in Footer
-  const btnReplayWaveSurge = document.getElementById('btnReplayWaveSurge');
-  const footerForReplay = document.getElementById('studioFooter');
-  if (btnReplayWaveSurge && footerForReplay) {
-    btnReplayWaveSurge.addEventListener('click', (e) => {
-      e.preventDefault();
-      footerForReplay.classList.remove('wave-surged');
-      // Trigger DOM reflow so the transition restarts from scratch
-      void footerForReplay.offsetHeight;
-      setTimeout(() => {
-        footerForReplay.classList.add('wave-surged');
-      }, 50);
-    });
-  }
-
   // --- About Showcase Segmented Pill Switcher (with Scroll-Driven Morph) ---
   const btnAboutAtelier = document.getElementById('btnAboutAtelier');
   const btnAboutTrainer = document.getElementById('btnAboutTrainer');
@@ -1487,82 +1643,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // In-Place Scroll Swap: Swaps between About Us and About Trainer on the spot without scrolling away
-  const aboutSectionEl = document.getElementById('aboutSection');
-  if (aboutSectionEl) {
-    let swapCooldown = false;
-    function triggerCooldown() {
-      swapCooldown = true;
-      setTimeout(() => { swapCooldown = false; }, 450);
-    }
-
-    if (btnAboutAtelier) {
-      btnAboutAtelier.addEventListener('click', () => {
-        switchAboutTab('atelier');
-        triggerCooldown();
-      });
-    }
-    if (btnAboutTrainer) {
-      btnAboutTrainer.addEventListener('click', () => {
-        switchAboutTab('trainer');
-        triggerCooldown();
-      });
-    }
-
-    // Wheel listener: intercepts wheel at this section to swap in-place
-    aboutSectionEl.addEventListener('wheel', (e) => {
-      const rect = aboutSectionEl.getBoundingClientRect();
-      const winH = window.innerHeight;
-      // Active viewing zone (section is prominent in the screen)
-      const inView = rect.top <= winH * 0.5 && rect.bottom >= winH * 0.4;
-
-      if (!inView || swapCooldown) return;
-
-      if (e.deltaY > 15 && panelAboutAtelier && panelAboutAtelier.classList.contains('active')) {
-        // Scrolling down on About Us: stop scroll from moving away, swap to Trainer in place!
-        e.preventDefault();
-        switchAboutTab('trainer');
-        triggerCooldown();
-      } else if (e.deltaY < -15 && panelAboutTrainer && panelAboutTrainer.classList.contains('active')) {
-        // Scrolling up on About Trainer: stop scroll from moving away, swap to Atelier in place!
-        e.preventDefault();
-        switchAboutTab('atelier');
-        triggerCooldown();
-      }
-    }, { passive: false });
-
-    // Touch swipe listener for mobile:
-    let touchStartY = 0;
-    aboutSectionEl.addEventListener('touchstart', (e) => {
-      if (e.touches && e.touches.length > 0) {
-        touchStartY = e.touches[0].clientY;
-      }
-    }, { passive: true });
-
-    aboutSectionEl.addEventListener('touchmove', (e) => {
-      if (!touchStartY || swapCooldown) return;
-      const rect = aboutSectionEl.getBoundingClientRect();
-      const winH = window.innerHeight;
-      const inView = rect.top <= winH * 0.55 && rect.bottom >= winH * 0.35;
-      if (!inView) return;
-
-      const currentY = e.touches[0].clientY;
-      const diffY = touchStartY - currentY;
-
-      if (diffY > 30 && panelAboutAtelier && panelAboutAtelier.classList.contains('active')) {
-        // Swipe up: swap to Trainer
-        e.preventDefault();
-        switchAboutTab('trainer');
-        triggerCooldown();
-        touchStartY = 0;
-      } else if (diffY < -30 && panelAboutTrainer && panelAboutTrainer.classList.contains('active')) {
-        // Swipe down: swap to Atelier
-        e.preventDefault();
-        switchAboutTab('atelier');
-        triggerCooldown();
-        touchStartY = 0;
-      }
-    }, { passive: false });
+  // About Showcase Segmented Pill Switcher (Click-Driven, Natural Page Scroll)
+  if (btnAboutAtelier) {
+    btnAboutAtelier.addEventListener('click', () => {
+      switchAboutTab('atelier');
+    });
+  }
+  if (btnAboutTrainer) {
+    btnAboutTrainer.addEventListener('click', () => {
+      switchAboutTab('trainer');
+    });
   }
 
   // Handle hash changes (e.g. clicking #aboutTrainerSection link in footer)
@@ -1617,53 +1707,369 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   // SECTION 3: LEARN WITH US (EDITORIAL BLOGS & MASTERCLASSES)
   // ==========================================================================
-  const articlesData = {
-    courses: {
-      kicker: 'PEDAGOGY & METHODOLOGY',
-      title: 'Speech Cadence & MTI Neutralization',
-      meta: '6 Min Read • Senior Phonetics Lead • Pallavaram Atelier',
+    const articlesData = {
+    realLife: {
+      kicker: 'S.E.A EDITORIAL • BLOG 2',
+      title: 'Learning Beyond the Classroom: How Real-Life Experiences Make English Meaningful',
+      meta: '7 Min Read • Sea Global Academy • Pallavaram',
       content: `
-        <p>Mother Tongue Influence (MTI) is fundamentally an acoustic placement reflex rather than a lack of vocabulary. When speaking English, non-native speakers intuitively project vowel resonances from their native phonological muscle memory.</p>
-        <h4>1. The Acoustic Vowel Shift</h4>
-        <p>At Aura Atelier in Pallavaram, our diagnostic training targets diaphragmatic breath regulation and thought-chunking. Instead of translating sentences word-by-word, students practice syllable stress hierarchies and unvoiced stops (p, t, k) with natural acoustic cadence.</p>
-        <div class="reader-takeaway-box">
-          <strong>Pedagogical Milestone</strong>
-          <span>12 studio hours of phonetic placement drills reduces conversational regional hesitation by over 80%, establishing spontaneous global speech cadence.</span>
+        <p class="reader-lead-intro">What if learning English didn't always mean sitting inside a classroom, reading textbooks or memorising vocabulary?</p>
+        <p>What if children could explore their surroundings, observe nature, discover new things and learn English through the world around them?</p>
+        <p>At <strong>Sea Global Academy</strong>, we believe that meaningful learning happens not only through lessons but also through real-life experiences. By connecting language learning with everyday activities and exploration, we aim to make English more engaging, practical and enjoyable for young learners.</p>
+
+        <h4>Learning Is More Than Textbooks</h4>
+        <p>Children naturally learn by observing, exploring, asking questions and interacting with their surroundings.</p>
+        <p>Instead of limiting learning to books and worksheets, real-world experiences can help children understand how language is used in everyday situations.</p>
+        <p>When children see something interesting, describe what they observe or share their experiences with others, they get opportunities to develop their vocabulary, speaking and communication skills. This makes learning more natural and memorable.</p>
+
+        <div class="reader-article-img-wrap">
+          <img src="blog-garden-bed.jpg" alt="The Farm Behind Sea Global Academy" class="reader-article-img">
+          <span class="reader-img-caption">The farm located behind Sea Global Academy — an outdoor learning sanctuary connecting language with nature.</span>
         </div>
-        <h4>2. Thought-to-Speech Sentence Architecture</h4>
-        <p>By training in intimate 1:6 cohorts, each student receives immediate corrective audio feedback, replacing mental mother-tongue translation with instantaneous rhetorical instincts.</p>
+
+        <h4>A Unique Learning Experience: The Farm Behind Our Academy</h4>
+        <p>One of the special features of <strong>Sea Global Academy</strong> is the farm located behind the academy.</p>
+        <p>It offers an opportunity to connect learning with the natural environment. Children can experience a setting beyond the traditional classroom and discover how everyday surroundings can become part of their learning journey.</p>
+        <p>A farm provides many opportunities to explore words and ideas related to:</p>
+        <ul>
+          <li>Plants, trees and flowers</li>
+          <li>Fruits and vegetables</li>
+          <li>Animals and nature</li>
+          <li>Colours, shapes and sizes</li>
+          <li>Weather and the environment</li>
+          <li>Everyday activities and observations</li>
+        </ul>
+        <p>For example, when children observe a plant, they can learn how to describe its colour, size and appearance. When they explore their surroundings, they can discover new words and practise expressing what they see.</p>
+        <p>In this way, the environment becomes an additional learning space.</p>
+
+        <h4>Connecting English with Everyday Life</h4>
+        <p>Learning a language becomes more meaningful when children understand how to use it outside their lessons.</p>
+        <p>At <strong>Sea Global Academy</strong>, the idea of practical learning encourages children to connect English with real situations.</p>
+        <p>Rather than simply memorising a word, learners can understand its meaning through observation and experience.</p>
+        <p>For example:</p>
+        <ul>
+          <li><strong>Observing nature</strong> can introduce new vocabulary.</li>
+          <li><strong>Exploring different objects</strong> can encourage descriptive language.</li>
+          <li><strong>Asking questions</strong> can develop communication skills.</li>
+          <li><strong>Sharing observations</strong> can improve sentence formation.</li>
+          <li><strong>Talking about experiences</strong> can encourage confident expression.</li>
+        </ul>
+        <p>These simple connections help children see English as a language they can use in everyday life.</p>
+
+        <h4>Encouraging Curiosity and Creativity</h4>
+        <p>Every child is naturally curious. They enjoy discovering new things, asking questions and sharing their thoughts.</p>
+        <p>A learning environment that encourages exploration can help children become more interested and involved in the learning process.</p>
+        <p>Through real-world experiences, children can develop:</p>
+        <ul>
+          <li><strong>Observation:</strong> Learning to notice details in their surroundings.</li>
+          <li><strong>Vocabulary:</strong> Discovering new words through practical experiences.</li>
+          <li><strong>Communication:</strong> Expressing thoughts, ideas and observations.</li>
+          <li><strong>Creativity:</strong> Developing imagination through exploration and storytelling.</li>
+          <li><strong>Confidence:</strong> Becoming more comfortable sharing their ideas.</li>
+        </ul>
+        <p>These skills contribute to a child's overall learning and communication development.</p>
+
+        <h4>Why Real-Life Learning Matters for Children</h4>
+        <p>Children often remember experiences more easily when they can connect them with something they have personally seen or done.</p>
+        <p>Real-life learning can help make lessons:</p>
+        <ul>
+          <li>More engaging and interactive.</li>
+          <li>Easier to understand and remember.</li>
+          <li>Connected to everyday situations.</li>
+          <li>Encouraging for curious young minds.</li>
+          <li>Supportive of communication and confidence.</li>
+        </ul>
+        <p>It also helps children understand that learning does not stop when a classroom lesson ends. There are opportunities to discover something new all around them.</p>
+
+        <h4>A Learning Environment That Inspires Discovery</h4>
+        <p>At <strong>Sea Global Academy</strong>, we believe that every learning experience can open the door to something new.</p>
+        <p>By bringing together language learning, exploration and practical experiences, we aim to create an environment where children can enjoy discovering English in meaningful ways.</p>
+        <p>Our approach focuses on encouraging learners to observe, think, communicate and express themselves with growing confidence.</p>
+        <p>Because learning a language should not just be about knowing the right words. It should also be about knowing how to use them.</p>
+
+        <div class="reader-takeaway-box">
+          <strong>The S.E.A Learning Philosophy</strong>
+          <span style="font-size: 1.18rem; font-weight: 700; color: #007d9c; display: block; margin: 0.35rem 0 0.5rem; letter-spacing: 0.02em;">Explore. Experience. Express.</span>
+          <span>A flower in the garden, a tree in the farm or a simple conversation can become an opportunity to discover a new word, ask a question or express an idea. At Sea Global Academy, the world around us becomes part of the learning journey.</span>
+        </div>
+
+        <div class="reader-author-signoff">
+          <strong>Sea Global Academy</strong>
+          <span>Speak English. Build Confidence. Shape Your Future.</span>
+        </div>
       `
     },
     blog: {
-      kicker: 'THE ATELIER JOURNAL',
-      title: 'The Cognitive Art of Impromptu Debate',
-      meta: '8 Min Read • Debate & Rhetoric Coach • Pallavaram Atelier',
+      kicker: 'S.E.A EDITORIAL • BLOG 2',
+      title: 'Learning Beyond the Classroom: How Real-Life Experiences Make English Meaningful',
+      meta: '7 Min Read • Sea Global Academy • Pallavaram',
       content: `
-        <p>Impromptu speaking—speaking under scrutiny without prior preparation—is the ultimate benchmark of linguistic fluency. The primary barrier to fluency is cognitive self-censorship, where the speaker pauses to second-guess sentence structures.</p>
-        <h4>1. The 3-Tier Rhetorical Pillar</h4>
-        <p>We train students to deploy the Hook-Point-Impact architecture in parliamentary and extempore debates. This allows thoughts to flow directly into speech without vocal fry or hesitation fillers like "uh" and "um".</p>
-        <div class="reader-takeaway-box">
-          <strong>Cognitive Reflex</strong>
-          <span>Mastering structural rhetorical templates enables speakers to respond to unpredictable questions with calm composure and boardroom authority.</span>
+        <p class="reader-lead-intro">What if learning English didn't always mean sitting inside a classroom, reading textbooks or memorising vocabulary?</p>
+        <p>What if children could explore their surroundings, observe nature, discover new things and learn English through the world around them?</p>
+        <p>At <strong>Sea Global Academy</strong>, we believe that meaningful learning happens not only through lessons but also through real-life experiences. By connecting language learning with everyday activities and exploration, we aim to make English more engaging, practical and enjoyable for young learners.</p>
+
+        <h4>Learning Is More Than Textbooks</h4>
+        <p>Children naturally learn by observing, exploring, asking questions and interacting with their surroundings.</p>
+        <p>Instead of limiting learning to books and worksheets, real-world experiences can help children understand how language is used in everyday situations.</p>
+        <p>When children see something interesting, describe what they observe or share their experiences with others, they get opportunities to develop their vocabulary, speaking and communication skills. This makes learning more natural and memorable.</p>
+
+        <div class="reader-article-img-wrap">
+          <img src="blog-garden-bed.jpg" alt="The Farm Behind Sea Global Academy" class="reader-article-img">
+          <span class="reader-img-caption">The farm located behind Sea Global Academy — an outdoor learning sanctuary connecting language with nature.</span>
         </div>
-        <h4>2. Handling Counter-Arguments with Poise</h4>
-        <p>Structured rebuttal drills instill diplomatic nuance, ensuring arguments are defended logically with assertive vocal modulation.</p>
+
+        <h4>A Unique Learning Experience: The Farm Behind Our Academy</h4>
+        <p>One of the special features of <strong>Sea Global Academy</strong> is the farm located behind the academy.</p>
+        <p>It offers an opportunity to connect learning with the natural environment. Children can experience a setting beyond the traditional classroom and discover how everyday surroundings can become part of their learning journey.</p>
+        <p>A farm provides many opportunities to explore words and ideas related to:</p>
+        <ul>
+          <li>Plants, trees and flowers</li>
+          <li>Fruits and vegetables</li>
+          <li>Animals and nature</li>
+          <li>Colours, shapes and sizes</li>
+          <li>Weather and the environment</li>
+          <li>Everyday activities and observations</li>
+        </ul>
+        <p>For example, when children observe a plant, they can learn how to describe its colour, size and appearance. When they explore their surroundings, they can discover new words and practise expressing what they see.</p>
+        <p>In this way, the environment becomes an additional learning space.</p>
+
+        <h4>Connecting English with Everyday Life</h4>
+        <p>Learning a language becomes more meaningful when children understand how to use it outside their lessons.</p>
+        <p>At <strong>Sea Global Academy</strong>, the idea of practical learning encourages children to connect English with real situations.</p>
+        <p>Rather than simply memorising a word, learners can understand its meaning through observation and experience.</p>
+        <p>For example:</p>
+        <ul>
+          <li><strong>Observing nature</strong> can introduce new vocabulary.</li>
+          <li><strong>Exploring different objects</strong> can encourage descriptive language.</li>
+          <li><strong>Asking questions</strong> can develop communication skills.</li>
+          <li><strong>Sharing observations</strong> can improve sentence formation.</li>
+          <li><strong>Talking about experiences</strong> can encourage confident expression.</li>
+        </ul>
+        <p>These simple connections help children see English as a language they can use in everyday life.</p>
+
+        <h4>Encouraging Curiosity and Creativity</h4>
+        <p>Every child is naturally curious. They enjoy discovering new things, asking questions and sharing their thoughts.</p>
+        <p>A learning environment that encourages exploration can help children become more interested and involved in the learning process.</p>
+        <p>Through real-world experiences, children can develop:</p>
+        <ul>
+          <li><strong>Observation:</strong> Learning to notice details in their surroundings.</li>
+          <li><strong>Vocabulary:</strong> Discovering new words through practical experiences.</li>
+          <li><strong>Communication:</strong> Expressing thoughts, ideas and observations.</li>
+          <li><strong>Creativity:</strong> Developing imagination through exploration and storytelling.</li>
+          <li><strong>Confidence:</strong> Becoming more comfortable sharing their ideas.</li>
+        </ul>
+        <p>These skills contribute to a child's overall learning and communication development.</p>
+
+        <h4>Why Real-Life Learning Matters for Children</h4>
+        <p>Children often remember experiences more easily when they can connect them with something they have personally seen or done.</p>
+        <p>Real-life learning can help make lessons:</p>
+        <ul>
+          <li>More engaging and interactive.</li>
+          <li>Easier to understand and remember.</li>
+          <li>Connected to everyday situations.</li>
+          <li>Encouraging for curious young minds.</li>
+          <li>Supportive of communication and confidence.</li>
+        </ul>
+        <p>It also helps children understand that learning does not stop when a classroom lesson ends. There are opportunities to discover something new all around them.</p>
+
+        <h4>A Learning Environment That Inspires Discovery</h4>
+        <p>At <strong>Sea Global Academy</strong>, we believe that every learning experience can open the door to something new.</p>
+        <p>By bringing together language learning, exploration and practical experiences, we aim to create an environment where children can enjoy discovering English in meaningful ways.</p>
+        <p>Our approach focuses on encouraging learners to observe, think, communicate and express themselves with growing confidence.</p>
+        <p>Because learning a language should not just be about knowing the right words. It should also be about knowing how to use them.</p>
+
+        <div class="reader-takeaway-box">
+          <strong>The S.E.A Learning Philosophy</strong>
+          <span style="font-size: 1.18rem; font-weight: 700; color: #007d9c; display: block; margin: 0.35rem 0 0.5rem; letter-spacing: 0.02em;">Explore. Experience. Express.</span>
+          <span>A flower in the garden, a tree in the farm or a simple conversation can become an opportunity to discover a new word, ask a question or express an idea. At Sea Global Academy, the world around us becomes part of the learning journey.</span>
+        </div>
+
+        <div class="reader-author-signoff">
+          <strong>Sea Global Academy</strong>
+          <span>Speak English. Build Confidence. Shape Your Future.</span>
+        </div>
       `
     },
-    webinars: {
-      kicker: 'AUDIO MASTERCLASSES',
-      title: 'Acoustic Diction & Tone Calibration',
-      meta: 'Audio Masterclass • 28 Mins • Director of Diction',
+    curiosity: {
+      kicker: 'S.E.A EDITORIAL • BLOG 2',
+      title: 'Learning Beyond the Classroom: How Real-Life Experiences Make English Meaningful',
+      meta: '7 Min Read • Sea Global Academy • Pallavaram',
       content: `
-        <p>Tone calibration separates mundane communicators from commanding leaders. Vocal fry, upward inflection at sentence endings, and rushing tempo project insecurity, even when the substance is brilliant.</p>
-        <h4>1. Pitch Stabilization & Chest Resonance</h4>
-        <p>This masterclass guides you through diaphragmatic pitch grounding, training you to end declarative sentences on a downward pitch anchor that commands room respect.</p>
-        <div class="reader-takeaway-box">
-          <strong>Acoustic Insight</strong>
-          <span>Pitch stabilization and conscious strategic pauses amplify executive verbal authority more effectively than increasing speech volume.</span>
+        <p class="reader-lead-intro">What if learning English didn't always mean sitting inside a classroom, reading textbooks or memorising vocabulary?</p>
+        <p>What if children could explore their surroundings, observe nature, discover new things and learn English through the world around them?</p>
+        <p>At <strong>Sea Global Academy</strong>, we believe that meaningful learning happens not only through lessons but also through real-life experiences. By connecting language learning with everyday activities and exploration, we aim to make English more engaging, practical and enjoyable for young learners.</p>
+
+        <h4>Learning Is More Than Textbooks</h4>
+        <p>Children naturally learn by observing, exploring, asking questions and interacting with their surroundings.</p>
+        <p>Instead of limiting learning to books and worksheets, real-world experiences can help children understand how language is used in everyday situations.</p>
+        <p>When children see something interesting, describe what they observe or share their experiences with others, they get opportunities to develop their vocabulary, speaking and communication skills. This makes learning more natural and memorable.</p>
+
+        <div class="reader-article-img-wrap">
+          <img src="blog-garden-bed.jpg" alt="The Farm Behind Sea Global Academy" class="reader-article-img">
+          <span class="reader-img-caption">The farm located behind Sea Global Academy — an outdoor learning sanctuary connecting language with nature.</span>
         </div>
-        <h4>2. Cross-Cultural International Cadence</h4>
-        <p>Learn to calibrate conversational tempo for global boardrooms, investors, and high-stakes media interviews.</p>
+
+        <h4>A Unique Learning Experience: The Farm Behind Our Academy</h4>
+        <p>One of the special features of <strong>Sea Global Academy</strong> is the farm located behind the academy.</p>
+        <p>It offers an opportunity to connect learning with the natural environment. Children can experience a setting beyond the traditional classroom and discover how everyday surroundings can become part of their learning journey.</p>
+        <p>A farm provides many opportunities to explore words and ideas related to:</p>
+        <ul>
+          <li>Plants, trees and flowers</li>
+          <li>Fruits and vegetables</li>
+          <li>Animals and nature</li>
+          <li>Colours, shapes and sizes</li>
+          <li>Weather and the environment</li>
+          <li>Everyday activities and observations</li>
+        </ul>
+        <p>For example, when children observe a plant, they can learn how to describe its colour, size and appearance. When they explore their surroundings, they can discover new words and practise expressing what they see.</p>
+        <p>In this way, the environment becomes an additional learning space.</p>
+
+        <h4>Connecting English with Everyday Life</h4>
+        <p>Learning a language becomes more meaningful when children understand how to use it outside their lessons.</p>
+        <p>At <strong>Sea Global Academy</strong>, the idea of practical learning encourages children to connect English with real situations.</p>
+        <p>Rather than simply memorising a word, learners can understand its meaning through observation and experience.</p>
+        <p>For example:</p>
+        <ul>
+          <li><strong>Observing nature</strong> can introduce new vocabulary.</li>
+          <li><strong>Exploring different objects</strong> can encourage descriptive language.</li>
+          <li><strong>Asking questions</strong> can develop communication skills.</li>
+          <li><strong>Sharing observations</strong> can improve sentence formation.</li>
+          <li><strong>Talking about experiences</strong> can encourage confident expression.</li>
+        </ul>
+        <p>These simple connections help children see English as a language they can use in everyday life.</p>
+
+        <h4>Encouraging Curiosity and Creativity</h4>
+        <p>Every child is naturally curious. They enjoy discovering new things, asking questions and sharing their thoughts.</p>
+        <p>A learning environment that encourages exploration can help children become more interested and involved in the learning process.</p>
+        <p>Through real-world experiences, children can develop:</p>
+        <ul>
+          <li><strong>Observation:</strong> Learning to notice details in their surroundings.</li>
+          <li><strong>Vocabulary:</strong> Discovering new words through practical experiences.</li>
+          <li><strong>Communication:</strong> Expressing thoughts, ideas and observations.</li>
+          <li><strong>Creativity:</strong> Developing imagination through exploration and storytelling.</li>
+          <li><strong>Confidence:</strong> Becoming more comfortable sharing their ideas.</li>
+        </ul>
+        <p>These skills contribute to a child's overall learning and communication development.</p>
+
+        <h4>Why Real-Life Learning Matters for Children</h4>
+        <p>Children often remember experiences more easily when they can connect them with something they have personally seen or done.</p>
+        <p>Real-life learning can help make lessons:</p>
+        <ul>
+          <li>More engaging and interactive.</li>
+          <li>Easier to understand and remember.</li>
+          <li>Connected to everyday situations.</li>
+          <li>Encouraging for curious young minds.</li>
+          <li>Supportive of communication and confidence.</li>
+        </ul>
+        <p>It also helps children understand that learning does not stop when a classroom lesson ends. There are opportunities to discover something new all around them.</p>
+
+        <h4>A Learning Environment That Inspires Discovery</h4>
+        <p>At <strong>Sea Global Academy</strong>, we believe that every learning experience can open the door to something new.</p>
+        <p>By bringing together language learning, exploration and practical experiences, we aim to create an environment where children can enjoy discovering English in meaningful ways.</p>
+        <p>Our approach focuses on encouraging learners to observe, think, communicate and express themselves with growing confidence.</p>
+        <p>Because learning a language should not just be about knowing the right words. It should also be about knowing how to use them.</p>
+
+        <div class="reader-takeaway-box">
+          <strong>The S.E.A Learning Philosophy</strong>
+          <span style="font-size: 1.18rem; font-weight: 700; color: #007d9c; display: block; margin: 0.35rem 0 0.5rem; letter-spacing: 0.02em;">Explore. Experience. Express.</span>
+          <span>A flower in the garden, a tree in the farm or a simple conversation can become an opportunity to discover a new word, ask a question or express an idea. At Sea Global Academy, the world around us becomes part of the learning journey.</span>
+        </div>
+
+        <div class="reader-author-signoff">
+          <strong>Sea Global Academy</strong>
+          <span>Speak English. Build Confidence. Shape Your Future.</span>
+        </div>
+      `
+    },
+    courses: {
+      kicker: 'S.E.A EDITORIAL • BLOG 2',
+      title: 'Learning Beyond the Classroom: How Real-Life Experiences Make English Meaningful',
+      meta: '7 Min Read • Sea Global Academy • Pallavaram',
+      content: `
+        <p class="reader-lead-intro">What if learning English didn't always mean sitting inside a classroom, reading textbooks or memorising vocabulary?</p>
+        <p>What if children could explore their surroundings, observe nature, discover new things and learn English through the world around them?</p>
+        <p>At <strong>Sea Global Academy</strong>, we believe that meaningful learning happens not only through lessons but also through real-life experiences. By connecting language learning with everyday activities and exploration, we aim to make English more engaging, practical and enjoyable for young learners.</p>
+
+        <h4>Learning Is More Than Textbooks</h4>
+        <p>Children naturally learn by observing, exploring, asking questions and interacting with their surroundings.</p>
+        <p>Instead of limiting learning to books and worksheets, real-world experiences can help children understand how language is used in everyday situations.</p>
+        <p>When children see something interesting, describe what they observe or share their experiences with others, they get opportunities to develop their vocabulary, speaking and communication skills. This makes learning more natural and memorable.</p>
+
+        <div class="reader-article-img-wrap">
+          <img src="blog-garden-bed.jpg" alt="The Farm Behind Sea Global Academy" class="reader-article-img">
+          <span class="reader-img-caption">The farm located behind Sea Global Academy — an outdoor learning sanctuary connecting language with nature.</span>
+        </div>
+
+        <h4>A Unique Learning Experience: The Farm Behind Our Academy</h4>
+        <p>One of the special features of <strong>Sea Global Academy</strong> is the farm located behind the academy.</p>
+        <p>It offers an opportunity to connect learning with the natural environment. Children can experience a setting beyond the traditional classroom and discover how everyday surroundings can become part of their learning journey.</p>
+        <p>A farm provides many opportunities to explore words and ideas related to:</p>
+        <ul>
+          <li>Plants, trees and flowers</li>
+          <li>Fruits and vegetables</li>
+          <li>Animals and nature</li>
+          <li>Colours, shapes and sizes</li>
+          <li>Weather and the environment</li>
+          <li>Everyday activities and observations</li>
+        </ul>
+        <p>For example, when children observe a plant, they can learn how to describe its colour, size and appearance. When they explore their surroundings, they can discover new words and practise expressing what they see.</p>
+        <p>In this way, the environment becomes an additional learning space.</p>
+
+        <h4>Connecting English with Everyday Life</h4>
+        <p>Learning a language becomes more meaningful when children understand how to use it outside their lessons.</p>
+        <p>At <strong>Sea Global Academy</strong>, the idea of practical learning encourages children to connect English with real situations.</p>
+        <p>Rather than simply memorising a word, learners can understand its meaning through observation and experience.</p>
+        <p>For example:</p>
+        <ul>
+          <li><strong>Observing nature</strong> can introduce new vocabulary.</li>
+          <li><strong>Exploring different objects</strong> can encourage descriptive language.</li>
+          <li><strong>Asking questions</strong> can develop communication skills.</li>
+          <li><strong>Sharing observations</strong> can improve sentence formation.</li>
+          <li><strong>Talking about experiences</strong> can encourage confident expression.</li>
+        </ul>
+        <p>These simple connections help children see English as a language they can use in everyday life.</p>
+
+        <h4>Encouraging Curiosity and Creativity</h4>
+        <p>Every child is naturally curious. They enjoy discovering new things, asking questions and sharing their thoughts.</p>
+        <p>A learning environment that encourages exploration can help children become more interested and involved in the learning process.</p>
+        <p>Through real-world experiences, children can develop:</p>
+        <ul>
+          <li><strong>Observation:</strong> Learning to notice details in their surroundings.</li>
+          <li><strong>Vocabulary:</strong> Discovering new words through practical experiences.</li>
+          <li><strong>Communication:</strong> Expressing thoughts, ideas and observations.</li>
+          <li><strong>Creativity:</strong> Developing imagination through exploration and storytelling.</li>
+          <li><strong>Confidence:</strong> Becoming more comfortable sharing their ideas.</li>
+        </ul>
+        <p>These skills contribute to a child's overall learning and communication development.</p>
+
+        <h4>Why Real-Life Learning Matters for Children</h4>
+        <p>Children often remember experiences more easily when they can connect them with something they have personally seen or done.</p>
+        <p>Real-life learning can help make lessons:</p>
+        <ul>
+          <li>More engaging and interactive.</li>
+          <li>Easier to understand and remember.</li>
+          <li>Connected to everyday situations.</li>
+          <li>Encouraging for curious young minds.</li>
+          <li>Supportive of communication and confidence.</li>
+        </ul>
+        <p>It also helps children understand that learning does not stop when a classroom lesson ends. There are opportunities to discover something new all around them.</p>
+
+        <h4>A Learning Environment That Inspires Discovery</h4>
+        <p>At <strong>Sea Global Academy</strong>, we believe that every learning experience can open the door to something new.</p>
+        <p>By bringing together language learning, exploration and practical experiences, we aim to create an environment where children can enjoy discovering English in meaningful ways.</p>
+        <p>Our approach focuses on encouraging learners to observe, think, communicate and express themselves with growing confidence.</p>
+        <p>Because learning a language should not just be about knowing the right words. It should also be about knowing how to use them.</p>
+
+        <div class="reader-takeaway-box">
+          <strong>The S.E.A Learning Philosophy</strong>
+          <span style="font-size: 1.18rem; font-weight: 700; color: #007d9c; display: block; margin: 0.35rem 0 0.5rem; letter-spacing: 0.02em;">Explore. Experience. Express.</span>
+          <span>A flower in the garden, a tree in the farm or a simple conversation can become an opportunity to discover a new word, ask a question or express an idea. At Sea Global Academy, the world around us becomes part of the learning journey.</span>
+        </div>
+
+        <div class="reader-author-signoff">
+          <strong>Sea Global Academy</strong>
+          <span>Speak English. Build Confidence. Shape Your Future.</span>
+        </div>
       `
     }
   };
@@ -1728,174 +2134,253 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Carousel Next/Prev Controls
-  const learnPrevBtn = document.getElementById('learnPrevBtn');
-  const learnNextBtn = document.getElementById('learnNextBtn');
-  const learnTrack = document.getElementById('learnCardsTrack');
-
-  if (learnPrevBtn && learnTrack) {
-    learnPrevBtn.addEventListener('click', () => {
-      learnTrack.scrollBy({ left: -420, behavior: 'smooth' });
-    });
-  }
-
-  if (learnNextBtn && learnTrack) {
-    learnNextBtn.addEventListener('click', () => {
-      learnTrack.scrollBy({ left: 420, behavior: 'smooth' });
-    });
-  }
-
-  // --- 8. 12-Card Fast Continuous Non-Stop Interactive Gallery Carousel ---
-  const galleryViewport = document.getElementById('galleryViewport');
-  const galleryTrack = document.getElementById('galleryTrack');
+  // --- 8. 3D Cover Flow Showcase Carousel (7 Solid Cards, 1.5s Auto-move, No Hover Pause) ---
+  const coverflowStage = document.getElementById('galleryCoverflowStage');
+  const coverflowTrack = document.getElementById('galleryCoverflowTrack');
   const galleryPrevBtn = document.getElementById('galleryPrevBtn');
   const galleryNextBtn = document.getElementById('galleryNextBtn');
 
-  if (galleryViewport && galleryTrack) {
+  if (coverflowTrack) {
+    const cards = Array.from(coverflowTrack.querySelectorAll('.coverflow-card'));
+    const total = cards.length;
+    let currentIndex = 0;
+    let autoTimer = null;
     let isPaused = false;
-    let isDown = false;
     let startX = 0;
-    let initialScroll = 0;
-    let galleryAutoTimer = null;
+    let isDragging = false;
 
-    // Clone cards once to create an infinite wrap loop
-    const originalCards = Array.from(galleryTrack.children);
-    originalCards.forEach((card) => {
-      const clone = card.cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      galleryTrack.appendChild(clone);
-    });
+    function updateCoverflowPositions() {
+      const winW = window.innerWidth;
 
-    // A. 2-Second Step Carousel Engine
-    function getCardStep() {
-      const firstCard = galleryTrack.querySelector('.gallery-reel-card');
-      if (!firstCard) return 335;
-      const style = window.getComputedStyle(galleryTrack);
-      const gap = parseFloat(style.gap) || 25;
-      return firstCard.offsetWidth + gap;
-    }
+      let offset1 = 265;
+      let offset2 = 485;
+      let offset3 = 680;
+      let offset4 = 880;
+      let scaleCenter = 1.05;
+      let scale1 = 0.88;
+      let scale2 = 0.76;
+      let scale3 = 0.65;
+      let scale4 = 0.52;
 
-    function slideGalleryNext() {
-      if (!galleryViewport) return;
-      const step = getCardStep();
-      const halfWidth = galleryTrack.scrollWidth / 2;
-      if (galleryViewport.scrollLeft >= halfWidth - 5) {
-        galleryViewport.style.scrollBehavior = 'auto';
-        galleryViewport.scrollLeft = 0;
-        void galleryViewport.offsetHeight;
-        galleryViewport.style.scrollBehavior = 'smooth';
+      let rotY = 22; // 3D perspective angle tilt
+
+      if (winW <= 420) {
+        offset1 = 75;
+        offset2 = 145;
+        offset3 = 205;
+        offset4 = 265;
+        scaleCenter = 1.02;
+        scale1 = 0.84;
+        scale2 = 0.70;
+        scale3 = 0.56;
+        scale4 = 0.44;
+        rotY = 16;
+      } else if (winW <= 640) {
+        offset1 = 95;
+        offset2 = 180;
+        offset3 = 255;
+        offset4 = 330;
+        scaleCenter = 1.02;
+        scale1 = 0.85;
+        scale2 = 0.72;
+        scale3 = 0.58;
+        scale4 = 0.46;
+        rotY = 16;
+      } else if (winW <= 992) {
+        offset1 = 180;
+        offset2 = 330;
+        offset3 = 460;
+        offset4 = 580;
+        scaleCenter = 1.03;
+        scale1 = 0.85;
+        scale2 = 0.72;
+        scale3 = 0.60;
+        scale4 = 0.48;
+        rotY = 18;
+      } else if (winW <= 1200) {
+        offset1 = 225;
+        offset2 = 415;
+        offset3 = 580;
+        offset4 = 750;
+        rotY = 20;
       }
-      galleryViewport.scrollBy({ left: step, behavior: 'smooth' });
-    }
 
-    function slideGalleryPrev() {
-      if (!galleryViewport) return;
-      const step = getCardStep();
-      const halfWidth = galleryTrack.scrollWidth / 2;
-      if (galleryViewport.scrollLeft <= 5) {
-        galleryViewport.style.scrollBehavior = 'auto';
-        galleryViewport.scrollLeft = halfWidth;
-        void galleryViewport.offsetHeight;
-        galleryViewport.style.scrollBehavior = 'smooth';
-      }
-      galleryViewport.scrollBy({ left: -step, behavior: 'smooth' });
-    }
+      cards.forEach((card, i) => {
+        let diff = i - currentIndex;
+        while (diff > total / 2) diff -= total;
+        while (diff < -total / 2) diff += total;
 
-    function startGalleryAutoTimer() {
-      if (galleryAutoTimer) clearInterval(galleryAutoTimer);
-      galleryAutoTimer = setInterval(() => {
-        if (!isPaused && !isDown) {
-          slideGalleryNext();
+        card.classList.remove('is-active', 'is-adjacent', 'is-outer', 'is-edge', 'is-hidden');
+
+        if (diff === 0) {
+          // Center Active Card - 100% Crisp, Ultra-Vibrant & Bright (Zero dullness)
+          card.classList.add('is-active');
+          card.style.transform = `translate(-50%, -50%) translate3d(0, 0, 0) scale(${scaleCenter}) rotateY(0deg)`;
+          card.style.zIndex = '10';
+          card.style.opacity = '1';
+          card.style.filter = 'brightness(1.08) contrast(1.05)';
+          card.style.pointerEvents = 'auto';
+        } else if (diff === 1) {
+          // Tier 1 Right (Card #5)
+          card.classList.add('is-adjacent');
+          card.style.transform = `translate(calc(-50% + ${offset1}px), -50%) translate3d(0, 0, -35px) scale(${scale1}) rotateY(-${rotY}deg)`;
+          card.style.zIndex = '8';
+          card.style.opacity = '1';
+          card.style.filter = 'brightness(0.96)';
+          card.style.pointerEvents = 'auto';
+        } else if (diff === -1) {
+          // Tier 1 Left (Card #3)
+          card.classList.add('is-adjacent');
+          card.style.transform = `translate(calc(-50% - ${offset1}px), -50%) translate3d(0, 0, -35px) scale(${scale1}) rotateY(${rotY}deg)`;
+          card.style.zIndex = '8';
+          card.style.opacity = '1';
+          card.style.filter = 'brightness(0.96)';
+          card.style.pointerEvents = 'auto';
+        } else if (diff === 2) {
+          // Tier 2 Right (Card #6)
+          card.classList.add('is-outer');
+          card.style.transform = `translate(calc(-50% + ${offset2}px), -50%) translate3d(0, 0, -70px) scale(${scale2}) rotateY(-${rotY}deg)`;
+          card.style.zIndex = '6';
+          card.style.opacity = '1';
+          card.style.filter = 'brightness(0.92)';
+          card.style.pointerEvents = 'auto';
+        } else if (diff === -2) {
+          // Tier 2 Left (Card #2)
+          card.classList.add('is-outer');
+          card.style.transform = `translate(calc(-50% - ${offset2}px), -50%) translate3d(0, 0, -70px) scale(${scale2}) rotateY(${rotY}deg)`;
+          card.style.zIndex = '6';
+          card.style.opacity = '1';
+          card.style.filter = 'brightness(0.92)';
+          card.style.pointerEvents = 'auto';
+        } else if (diff === 3) {
+          // Tier 3 Right (Card #7) - VISIBLE
+          card.classList.add('is-edge');
+          card.style.transform = `translate(calc(-50% + ${offset3}px), -50%) translate3d(0, 0, -105px) scale(${scale3}) rotateY(-${rotY}deg)`;
+          card.style.zIndex = '4';
+          card.style.opacity = '1';
+          card.style.filter = 'brightness(0.88)';
+          card.style.pointerEvents = 'auto';
+        } else if (diff === -3) {
+          // Tier 3 Left (Card #1) - VISIBLE
+          card.classList.add('is-edge');
+          card.style.transform = `translate(calc(-50% - ${offset3}px), -50%) translate3d(0, 0, -105px) scale(${scale3}) rotateY(${rotY}deg)`;
+          card.style.zIndex = '4';
+          card.style.opacity = '1';
+          card.style.filter = 'brightness(0.88)';
+          card.style.pointerEvents = 'auto';
+        } else {
+          // Off-stage Hidden Cards
+          card.classList.add('is-hidden');
+          const xDir = diff > 0 ? offset4 : -offset4;
+          const rotDir = diff > 0 ? -rotY : rotY;
+          card.style.transform = `translate(calc(-50% + ${xDir}px), -50%) translate3d(0, 0, -140px) scale(${scale4}) rotateY(${rotDir}deg)`;
+          card.style.zIndex = '1';
+          card.style.opacity = '0';
+          card.style.filter = 'brightness(0.6)';
+          card.style.pointerEvents = 'none';
         }
-      }, 2000); // 2 Seconds Auto Slide
+      });
     }
 
-    function resetGalleryAutoTimer() {
-      if (galleryAutoTimer) clearInterval(galleryAutoTimer);
-      startGalleryAutoTimer();
+    function goToIndex(newIdx) {
+      currentIndex = (newIdx % total + total) % total;
+      updateCoverflowPositions();
+      resetAutoTimer();
     }
 
-    startGalleryAutoTimer();
+    function nextSlide() {
+      goToIndex(currentIndex + 1);
+    }
 
-    // Pause on hover
-    galleryViewport.addEventListener('mouseenter', () => { isPaused = true; });
-    galleryViewport.addEventListener('mouseleave', () => { if (!isDown) isPaused = false; });
+    function prevSlide() {
+      goToIndex(currentIndex - 1);
+    }
 
-    // B. Interactive Arrow Navigation Buttons
+    function startAutoTimer() {
+      if (autoTimer) clearInterval(autoTimer);
+      autoTimer = setInterval(() => {
+        // Continuous moving: does NOT pause on cursor hover!
+        if (!isDragging) {
+          nextSlide();
+        }
+      }, 1500); // 1.5s interval
+    }
+
+    function resetAutoTimer() {
+      if (autoTimer) clearInterval(autoTimer);
+      startAutoTimer();
+    }
+
+    // Initialize initial positions
+    updateCoverflowPositions();
+    startAutoTimer();
+
+    window.addEventListener('resize', updateCoverflowPositions);
+
+    // Continuous scrolling without hover pause
+    if (coverflowStage) {
+
+      // Keyboard navigation
+      coverflowStage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          nextSlide();
+        } else if (e.key === 'ArrowLeft') {
+          prevSlide();
+        }
+      });
+
+      // Mouse drag gestures
+      coverflowStage.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        coverflowStage.classList.add('is-dragging');
+      });
+
+      window.addEventListener('mouseup', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        coverflowStage.classList.remove('is-dragging');
+        const diffX = e.clientX - startX;
+        if (diffX > 45) {
+          prevSlide();
+        } else if (diffX < -45) {
+          nextSlide();
+        }
+      });
+
+      // Touch swipe gestures for mobile
+      coverflowStage.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          startX = e.touches[0].clientX;
+        }
+      }, { passive: true });
+
+      coverflowStage.addEventListener('touchend', (e) => {
+        if (!startX || !e.changedTouches || e.changedTouches.length === 0) return;
+        const diffX = e.changedTouches[0].clientX - startX;
+        if (diffX > 40) {
+          prevSlide();
+        } else if (diffX < -40) {
+          nextSlide();
+        }
+        startX = 0;
+      }, { passive: true });
+    }
+
+    // Button controls
     if (galleryPrevBtn) {
       galleryPrevBtn.addEventListener('click', () => {
-        slideGalleryPrev();
-        resetGalleryAutoTimer();
+        prevSlide();
       });
     }
 
     if (galleryNextBtn) {
       galleryNextBtn.addEventListener('click', () => {
-        slideGalleryNext();
-        resetGalleryAutoTimer();
+        nextSlide();
       });
     }
 
-    // C. Double Tap / Double Click Gesture (Forward or Backward)
-    galleryViewport.addEventListener('dblclick', (e) => {
-      const rect = galleryViewport.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      if (clickX > rect.width / 2) {
-        slideGalleryNext();
-      } else {
-        slideGalleryPrev();
-      }
-      resetGalleryAutoTimer();
-    });
-
-    // Mobile double-tap detection
-    let lastTapTime = 0;
-    galleryViewport.addEventListener('touchend', (e) => {
-      const currentTime = performance.now();
-      const tapInterval = currentTime - lastTapTime;
-      if (tapInterval < 320 && tapInterval > 0) {
-        const touch = e.changedTouches[0];
-        const rect = galleryViewport.getBoundingClientRect();
-        const tapX = touch.clientX - rect.left;
-        if (tapX > rect.width / 2) {
-          slideGalleryNext();
-        } else {
-          slideGalleryPrev();
-        }
-        resetGalleryAutoTimer();
-      }
-      lastTapTime = currentTime;
-    }, { passive: true });
-
-    // D. Drag-to-Scroll Support
-    galleryViewport.addEventListener('mousedown', (e) => {
-      isDown = true;
-      galleryViewport.classList.add('is-dragging');
-      galleryViewport.style.scrollBehavior = 'auto';
-      startX = e.pageX - galleryViewport.offsetLeft;
-      initialScroll = galleryViewport.scrollLeft;
-      isPaused = true;
-    });
-
-    window.addEventListener('mouseup', () => {
-      if (isDown) {
-        isDown = false;
-        galleryViewport.classList.remove('is-dragging');
-        galleryViewport.style.scrollBehavior = 'smooth';
-        isPaused = false;
-        resetGalleryAutoTimer();
-      }
-    });
-
-    galleryViewport.addEventListener('mousemove', (e) => {
-      if (!isDown) return;
-      e.preventDefault();
-      const x = e.pageX - galleryViewport.offsetLeft;
-      const walk = (x - startX) * 1.5;
-      galleryViewport.scrollLeft = initialScroll - walk;
-    });
-
-    // E. Gallery Photo Click to Open Lightbox
+    // Card click: If active, open lightbox; if side card, bring to center
     const oceanImageModal = document.getElementById('oceanImageModal');
     const oceanLightboxImg = document.getElementById('oceanLightboxImg');
     const modalImageTitle = document.getElementById('modalImageTitle');
@@ -1904,19 +2389,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function openImageModal(card) {
       if (!oceanImageModal || !card) return;
-      const img = card.querySelector('.gallery-reel-img');
+      const img = card.querySelector('.coverflow-card-img') || card.querySelector('.gallery-reel-img');
       const h4 = card.querySelector('h4');
       const p = card.querySelector('p');
 
       if (oceanLightboxImg && img) {
-        oceanLightboxImg.src = img.src;
+        oceanLightboxImg.src = card.getAttribute('data-img-src') || img.src;
         oceanLightboxImg.alt = img.alt || 'Studio Gallery View';
       }
       if (modalImageTitle && h4) {
-        modalImageTitle.textContent = h4.textContent;
+        modalImageTitle.textContent = card.getAttribute('data-img-title') || h4.textContent;
       }
       if (modalImageDesc && p) {
-        modalImageDesc.textContent = p.textContent;
+        modalImageDesc.textContent = card.getAttribute('data-img-desc') || p.textContent;
       }
 
       if (typeof oceanImageModal.showModal === 'function') {
@@ -1946,302 +2431,42 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    galleryTrack.addEventListener('click', (e) => {
-      const card = e.target.closest('.gallery-reel-card');
-      if (card) {
-        openImageModal(card);
-      }
-    });
-  }
+    cards.forEach((card, index) => {
+      card.addEventListener('click', () => {
+        let diff = index - currentIndex;
+        while (diff > total / 2) diff -= total;
+        while (diff < -total / 2) diff += total;
 
-  // ==========================================================================
-  // --- 9. The Cinema Stage & Holographic Review Deck (Testimonials) ---
-  // ==========================================================================
-
-  // A. Video Cinema Stage Engine
-  const cinemaActiveVideo = document.getElementById('cinemaActiveVideo');
-  const cinemaVideoSource = document.getElementById('cinemaVideoSource');
-  const cinemaVideoType = document.getElementById('cinemaVideoType');
-  const cinemaVideoTitle = document.getElementById('cinemaVideoTitle');
-  const cinemaAmbientGlow = document.getElementById('cinemaAmbientGlow');
-  const cinemaTabs = document.querySelectorAll('.cinema-selector-tab');
-  const cinemaPlayerBox = document.getElementById('cinemaPlayerBox');
-  const cinemaPlayTrigger = document.getElementById('cinemaPlayTrigger');
-
-  const videoReelsData = [
-    {
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-      poster: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=900&q=80',
-      type: '0:52 • SPEECH REEL',
-      title: 'From Hesitation to Assembly Anchor',
-      glow: 'radial-gradient(circle at 35% 40%, rgba(34, 211, 238, 0.38) 0%, rgba(0, 157, 196, 0.18) 45%, rgba(255, 107, 107, 0.28) 80%, transparent 100%)'
-    },
-    {
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
-      poster: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80',
-      type: '1:18 • CORPORATE REEL',
-      title: 'Eliminating Internal Translation Lag',
-      glow: 'radial-gradient(circle at 40% 45%, rgba(0, 157, 196, 0.4) 0%, rgba(255, 107, 107, 0.22) 50%, rgba(8, 45, 56, 0.15) 80%, transparent 100%)'
-    },
-    {
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-      poster: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=80',
-      type: '0:45 • STORYTELLING REEL',
-      title: 'Spontaneous Storytelling Without Pauses',
-      glow: 'radial-gradient(circle at 35% 40%, rgba(255, 107, 107, 0.35) 0%, rgba(34, 211, 238, 0.28) 50%, rgba(0, 157, 196, 0.15) 80%, transparent 100%)'
-    },
-    {
-      src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
-      poster: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80',
-      type: '1:04 • IELTS SPEAKING',
-      title: 'IELTS Speaking: Band 6.0 → Band 8.0',
-      glow: 'radial-gradient(circle at 40% 40%, rgba(0, 112, 138, 0.4) 0%, rgba(255, 107, 107, 0.25) 50%, rgba(34, 211, 238, 0.2) 80%, transparent 100%)'
-    }
-  ];
-
-  function updatePlayTriggerState(isPlaying) {
-    if (!cinemaPlayerBox) return;
-    const playIcon = cinemaPlayTrigger ? cinemaPlayTrigger.querySelector('.play-icon') : null;
-    const pauseIcon = cinemaPlayTrigger ? cinemaPlayTrigger.querySelector('.pause-icon') : null;
-    if (isPlaying) {
-      cinemaPlayerBox.classList.add('is-playing');
-      if (playIcon) playIcon.style.display = 'none';
-      if (pauseIcon) pauseIcon.style.display = 'block';
-    } else {
-      cinemaPlayerBox.classList.remove('is-playing');
-      if (playIcon) playIcon.style.display = 'block';
-      if (pauseIcon) pauseIcon.style.display = 'none';
-    }
-  }
-
-  function toggleCinemaPlay() {
-    if (!cinemaActiveVideo) return;
-    if (cinemaActiveVideo.paused || cinemaActiveVideo.ended) {
-      cinemaActiveVideo.play().then(() => {
-        updatePlayTriggerState(true);
-      }).catch(err => {
-        console.warn('Cinema video playback err:', err);
-      });
-    } else {
-      cinemaActiveVideo.pause();
-      updatePlayTriggerState(false);
-    }
-  }
-
-  if (cinemaPlayTrigger) {
-    cinemaPlayTrigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleCinemaPlay();
-    });
-  }
-
-  if (cinemaPlayerBox) {
-    cinemaPlayerBox.addEventListener('click', (e) => {
-      if (e.target !== cinemaActiveVideo) {
-        toggleCinemaPlay();
-      }
-    });
-  }
-
-  if (cinemaActiveVideo) {
-    cinemaActiveVideo.addEventListener('play', () => updatePlayTriggerState(true));
-    cinemaActiveVideo.addEventListener('pause', () => updatePlayTriggerState(false));
-    cinemaActiveVideo.addEventListener('ended', () => updatePlayTriggerState(false));
-  }
-
-  function switchCinemaVideo(index) {
-    if (!cinemaActiveVideo || !videoReelsData[index]) return;
-    const data = videoReelsData[index];
-
-    // Update active tab styling
-    cinemaTabs.forEach((tab, i) => {
-      if (i === index) {
-        tab.classList.add('active');
-        tab.setAttribute('aria-selected', 'true');
-      } else {
-        tab.classList.remove('active');
-        tab.setAttribute('aria-selected', 'false');
-      }
-    });
-
-    // Update overlay text
-    if (cinemaVideoType) cinemaVideoType.textContent = data.type;
-    if (cinemaVideoTitle) cinemaVideoTitle.textContent = data.title;
-    if (cinemaAmbientGlow) cinemaAmbientGlow.style.background = data.glow;
-
-    // Transition video source
-    cinemaActiveVideo.pause();
-    updatePlayTriggerState(false);
-    cinemaActiveVideo.poster = data.poster;
-    if (cinemaVideoSource) {
-      cinemaVideoSource.src = data.src;
-      cinemaActiveVideo.load();
-    }
-  }
-
-  cinemaTabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => switchCinemaVideo(idx));
-  });
-
-  // B. Holographic Review Deck Engine (2-Second Step)
-  const reviewCards = document.querySelectorAll('.holographic-review-card');
-  const deckPrevBtn = document.getElementById('deckPrevBtn');
-  const deckNextBtn = document.getElementById('deckNextBtn');
-  const deckCounter = document.getElementById('deckCounter');
-  let currentReviewIdx = 0;
-  let deckAutoTimer = null;
-
-  function showReviewCard(index) {
-    if (reviewCards.length === 0) return;
-    
-    // Bounds wrapping
-    if (index >= reviewCards.length) currentReviewIdx = 0;
-    else if (index < 0) currentReviewIdx = reviewCards.length - 1;
-    else currentReviewIdx = index;
-
-    reviewCards.forEach((card, i) => {
-      if (i === currentReviewIdx) {
-        card.classList.add('active');
-      } else {
-        card.classList.remove('active');
-      }
-    });
-
-    if (deckCounter) {
-      deckCounter.textContent = `0${currentReviewIdx + 1} / 0${reviewCards.length}`;
-    }
-  }
-
-  if (deckPrevBtn) {
-    deckPrevBtn.addEventListener('click', () => {
-      showReviewCard(currentReviewIdx - 1);
-      resetDeckAutoTimer();
-    });
-  }
-
-  if (deckNextBtn) {
-    deckNextBtn.addEventListener('click', () => {
-      showReviewCard(currentReviewIdx + 1);
-      resetDeckAutoTimer();
-    });
-  }
-
-  function startDeckAutoTimer() {
-    if (deckAutoTimer) clearInterval(deckAutoTimer);
-    deckAutoTimer = setInterval(() => {
-      // Don't auto-rotate review if video is actively playing
-      if (cinemaPlayerBox && cinemaPlayerBox.classList.contains('is-playing')) {
-        return;
-      }
-      showReviewCard(currentReviewIdx + 1);
-    }, 2000); // 2 Seconds Auto Advance
-  }
-
-  function resetDeckAutoTimer() {
-    if (deckAutoTimer) clearInterval(deckAutoTimer);
-    startDeckAutoTimer();
-  }
-
-  const reviewsDeckCarousel = document.getElementById('reviewsDeckCarousel');
-  if (reviewsDeckCarousel) {
-    reviewsDeckCarousel.addEventListener('mouseenter', () => {
-      if (deckAutoTimer) clearInterval(deckAutoTimer);
-    });
-    reviewsDeckCarousel.addEventListener('mouseleave', () => {
-      startDeckAutoTimer();
-    });
-  }
-
-  startDeckAutoTimer();
-
-  // C. Interactive Voice Note Snippet Simulation
-  const voiceCapsuleBtns = document.querySelectorAll('.voice-capsule-btn');
-  voiceCapsuleBtns.forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const capsule = btn.closest('.coral-voice-capsule');
-      if (!capsule) return;
-
-      const isPlaying = capsule.classList.contains('is-playing');
-      const playSvg = btn.querySelector('.v-play-svg');
-      const pauseSvg = btn.querySelector('.v-pause-svg');
-
-      // Stop all others
-      document.querySelectorAll('.coral-voice-capsule').forEach((c) => {
-        c.classList.remove('is-playing');
-        const b = c.querySelector('.voice-capsule-btn');
-        if (b) {
-          const pSvg = b.querySelector('.v-play-svg');
-          const psSvg = b.querySelector('.v-pause-svg');
-          if (pSvg) pSvg.style.display = 'block';
-          if (psSvg) psSvg.style.display = 'none';
+        if (diff === 0) {
+          openImageModal(card);
+        } else {
+          goToIndex(index);
         }
       });
+    });
+  }
 
-      if (!isPlaying) {
-        capsule.classList.add('is-playing');
-        if (playSvg) playSvg.style.display = 'none';
-        if (pauseSvg) pauseSvg.style.display = 'block';
+  // ==========================================================================
+  // --- 9. Dribbble-Style Layered Floating Testimonials Showcase ---
+  // ==========================================================================
+  const dribbbleCards = document.querySelectorAll('.dribbble-review-card');
+  dribbbleCards.forEach((card) => {
+    // Subtle interactive 3D perspective tilt on mousemove
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotX = ((y - centerY) / centerY) * -5;
+      const rotY = ((x - centerX) / centerX) * 5;
+      card.style.transform = `perspective(800px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-8px) scale(1.02)`;
+    });
 
-        setTimeout(() => {
-          capsule.classList.remove('is-playing');
-          if (playSvg) playSvg.style.display = 'block';
-          if (pauseSvg) pauseSvg.style.display = 'none';
-        }, 5500);
-      }
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
     });
   });
-
-  // D. Deck Schedule CTA Button -> Triggers Diagnostic Dialog
-  const deckScheduleBtn = document.getElementById('deckScheduleBtn');
-  if (deckScheduleBtn) {
-    deckScheduleBtn.addEventListener('click', () => {
-      const diagModal = document.getElementById('diagnosticDialog');
-      if (diagModal) {
-        if (typeof diagModal.showModal === 'function') diagModal.showModal();
-        else diagModal.setAttribute('open', '');
-      }
-    });
-  }
-
-  // E. About Us & About Trainer Slide Switch Controller (Manual Button Driven)
-  const aboutSlide1 = document.getElementById('aboutSlide1');
-  const aboutSlide2 = document.getElementById('aboutSlide2');
-  const aboutBackdrop1 = document.getElementById('aboutBackdrop1');
-  const aboutBackdrop2 = document.getElementById('aboutBackdrop2');
-  const btnSlideAboutUs = document.getElementById('btnSlideAboutUs');
-  const btnSlideAboutTrainer = document.getElementById('btnSlideAboutTrainer');
-
-  function switchToAboutSlide(slideIndex) {
-    if (slideIndex === 1) {
-      if (aboutBackdrop1) aboutBackdrop1.classList.add('active');
-      if (aboutBackdrop2) aboutBackdrop2.classList.remove('active');
-      if (aboutSlide1) aboutSlide1.classList.add('active');
-      if (aboutSlide2) aboutSlide2.classList.remove('active');
-      if (btnSlideAboutUs) btnSlideAboutUs.classList.add('active');
-      if (btnSlideAboutTrainer) btnSlideAboutTrainer.classList.remove('active');
-    } else {
-      if (aboutBackdrop1) aboutBackdrop1.classList.remove('active');
-      if (aboutBackdrop2) aboutBackdrop2.classList.add('active');
-      if (aboutSlide1) aboutSlide1.classList.remove('active');
-      if (aboutSlide2) aboutSlide2.classList.add('active');
-      if (btnSlideAboutUs) btnSlideAboutUs.classList.remove('active');
-      if (btnSlideAboutTrainer) btnSlideAboutTrainer.classList.add('active');
-    }
-  }
-
-  if (btnSlideAboutUs) {
-    btnSlideAboutUs.addEventListener('click', (e) => {
-      e.preventDefault();
-      switchToAboutSlide(1);
-    });
-  }
-  if (btnSlideAboutTrainer) {
-    btnSlideAboutTrainer.addEventListener('click', (e) => {
-      e.preventDefault();
-      switchToAboutSlide(2);
-    });
-  }
 
   // ==========================================================================
   // F. SEA 1-MINUTE ENGLISH LEVEL TEST (HUD COCKPIT CONTROLLER)
@@ -2427,7 +2652,7 @@ document.addEventListener('DOMContentLoaded', () => {
       code: "A1-A2",
       badgeText: "Basics Focus (A1–A2)",
       mantra: "Build core words, simple lines, day-one confidence with SEA.",
-      desc: "A solid baseline to eliminate hesitation. In our 1:6 studio cohort, you will command fundamental speech patterns, daily conversation structures, and authentic spoken confidence from day one.",
+      desc: "A solid baseline to eliminate hesitation. In our intimate studio cohort, you will command fundamental speech patterns, daily conversation structures, and authentic spoken confidence from day one.",
       symbol: "🌱",
       ladderId: "resStepA",
       headerPillId: "ladderPillA"
@@ -2461,6 +2686,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  // Form stage elements
+  const hudStageForm = document.getElementById('hudStageForm');
+  const levelTestLeadForm = document.getElementById('levelTestLeadForm');
+  const levelTestName = document.getElementById('levelTestName');
+  const levelTestPhone = document.getElementById('levelTestPhone');
+  const levelTestFormError = document.getElementById('levelTestFormError');
+  const levelTestFormBackBtn = document.getElementById('levelTestFormBackBtn');
+  const levelTestSubmitBtn = document.getElementById('levelTestSubmitBtn');
+  const congratsUserName = document.getElementById('congratsUserName');
+
   let currentQIdx = 0;
   let userAnswers = new Array(levelTestQuestions.length).fill(null);
   let timerInterval = null;
@@ -2483,11 +2718,11 @@ document.addEventListener('DOMContentLoaded', () => {
       updateClockVisual();
       if (timeRemaining <= 0) {
         stopTimer();
-        // 60 seconds finished on this question -> auto-advance to next question!
+        // 60 seconds finished on this question -> auto-advance
         if (currentQIdx < levelTestQuestions.length - 1) {
           renderQuestion(currentQIdx + 1);
         } else {
-          calculateAndShowResult();
+          showLeadForm();
         }
       }
     }, 1000);
@@ -2577,7 +2812,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (quizPrevBtn) quizPrevBtn.disabled = idx === 0;
     if (quizNextBtn) {
       if (idx === levelTestQuestions.length - 1) {
-        quizNextBtn.innerHTML = `<span>See Level</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
+        quizNextBtn.innerHTML = `<span>Submit Details</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
       } else {
         quizNextBtn.innerHTML = `<span>Next</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
       }
@@ -2600,14 +2835,75 @@ document.addEventListener('DOMContentLoaded', () => {
       if (qIdx < levelTestQuestions.length - 1) {
         renderQuestion(qIdx + 1);
       } else {
-        calculateAndShowResult();
+        showLeadForm();
       }
     }, 180);
   }
 
+  // Show Lead Form after completing all 15 questions
+  function showLeadForm() {
+    stopTimer();
+    if (hudStageQuiz) hudStageQuiz.style.display = 'none';
+    if (hudStageForm) hudStageForm.style.display = 'block';
+    if (hudStageResult) hudStageResult.style.display = 'none';
+
+    if (hudSetText) hudSetText.textContent = 'Final Step • Submission';
+
+    if (levelTestFormError) {
+      levelTestFormError.style.display = 'none';
+      levelTestFormError.textContent = '';
+    }
+
+    if (levelTestName) {
+      setTimeout(() => levelTestName.focus(), 150);
+    }
+  }
+
+  // Handle Form Submission with Validation
+  function handleLeadFormSubmit() {
+    const rawName = levelTestName ? levelTestName.value.trim() : '';
+    const rawPhone = levelTestPhone ? levelTestPhone.value.trim() : '';
+
+    if (!rawName || rawName.length < 2) {
+      if (levelTestFormError) {
+        levelTestFormError.textContent = 'Please enter your name (at least 2 letters).';
+        levelTestFormError.style.display = 'block';
+      }
+      if (levelTestName) levelTestName.focus();
+      return;
+    }
+
+    // Validate phone number: minimum 7 digits
+    const digitsOnly = rawPhone.replace(/\D/g, '');
+    if (digitsOnly.length < 7) {
+      if (levelTestFormError) {
+        levelTestFormError.textContent = 'Please enter a valid phone number (at least 7 to 10 digits).';
+        levelTestFormError.style.display = 'block';
+      }
+      if (levelTestPhone) levelTestPhone.focus();
+      return;
+    }
+
+    if (levelTestFormError) {
+      levelTestFormError.style.display = 'none';
+    }
+
+    // Capitalize user name
+    const formattedName = rawName.split(' ')
+      .filter(Boolean)
+      .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .join(' ');
+
+    if (congratsUserName) {
+      congratsUserName.textContent = formattedName;
+    }
+
+    calculateAndShowResult(formattedName, rawPhone);
+  }
+
   // Developer Note: INTERNAL SCORING ONLY
   // Never display points, marks, or negative language!
-  function calculateAndShowResult() {
+  function calculateAndShowResult(userName, userPhone) {
     stopTimer();
 
     let internalScore = 0;
@@ -2642,10 +2938,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Switch stage views
     if (hudStageQuiz) hudStageQuiz.style.display = 'none';
+    if (hudStageForm) hudStageForm.style.display = 'none';
     if (hudStageResult) hudStageResult.style.display = 'block';
 
     // Update set badge
-    if (hudSetText) hudSetText.textContent = `Completed • ${tier.badgeText}`;
+    const displayName = userName || 'Student';
+    if (hudSetText) hudSetText.textContent = `Completed • ${displayName}`;
   }
 
   function openLevelTestHUD() {
@@ -2658,7 +2956,15 @@ document.addEventListener('DOMContentLoaded', () => {
     currentQIdx = 0;
     userAnswers = new Array(levelTestQuestions.length).fill(null);
     if (hudStageQuiz) hudStageQuiz.style.display = 'block';
+    if (hudStageForm) hudStageForm.style.display = 'none';
     if (hudStageResult) hudStageResult.style.display = 'none';
+
+    if (levelTestName) levelTestName.value = '';
+    if (levelTestPhone) levelTestPhone.value = '';
+    if (levelTestFormError) {
+      levelTestFormError.style.display = 'none';
+      levelTestFormError.textContent = '';
+    }
 
     renderQuestion(0);
   }
@@ -2696,8 +3002,30 @@ document.addEventListener('DOMContentLoaded', () => {
       if (currentQIdx < levelTestQuestions.length - 1) {
         renderQuestion(currentQIdx + 1);
       } else {
-        calculateAndShowResult();
+        showLeadForm();
       }
+    });
+  }
+
+  if (levelTestFormBackBtn) {
+    levelTestFormBackBtn.addEventListener('click', () => {
+      if (hudStageForm) hudStageForm.style.display = 'none';
+      if (hudStageQuiz) hudStageQuiz.style.display = 'block';
+      renderQuestion(levelTestQuestions.length - 1);
+    });
+  }
+
+  if (levelTestLeadForm) {
+    levelTestLeadForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      handleLeadFormSubmit();
+    });
+  }
+
+  if (levelTestSubmitBtn) {
+    levelTestSubmitBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      handleLeadFormSubmit();
     });
   }
 
@@ -2720,4 +3048,168 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  /* ==========================================================================
+     VIDEO SPLASH SCREEN ENGINE (Fast-Start Intro + Autoplay Audio Fallback)
+     ========================================================================== */
+  initVideoSplashScreen();
+
+  function initVideoSplashScreen() {
+    const splashScreen = document.getElementById('seaSplashScreen');
+    const entryGate = document.getElementById('splashEntryGate');
+    const enterBtn = document.getElementById('splashEnterBtn');
+    const video = document.getElementById('splashVideoPlayer');
+    const soundPrompt = document.getElementById('splashSoundPrompt');
+    const muteBtn = document.getElementById('splashMuteBtn');
+    const skipBtn = document.getElementById('splashSkipBtn');
+
+    if (!splashScreen || !video) return;
+
+    let dismissed = false;
+    let entered = !entryGate;
+    let waitingForUnmuteGesture = false;
+    let maxSafetyTimer = null;
+
+    function syncMuteButton(isMuted) {
+      if (!muteBtn) return;
+      muteBtn.classList.toggle('is-muted', isMuted);
+      muteBtn.setAttribute('aria-pressed', String(isMuted));
+    }
+
+    function showSoundPrompt() {
+      waitingForUnmuteGesture = true;
+      splashScreen.classList.add('splash-needs-unmute');
+      if (soundPrompt) soundPrompt.hidden = false;
+    }
+
+    function hideSoundPrompt() {
+      waitingForUnmuteGesture = false;
+      splashScreen.classList.remove('splash-needs-unmute');
+      if (soundPrompt) soundPrompt.hidden = true;
+    }
+
+    function startSafetyTimer() {
+      if (maxSafetyTimer) clearTimeout(maxSafetyTimer);
+      maxSafetyTimer = setTimeout(closeSplash, 16000);
+    }
+
+    function closeSplash() {
+      if (dismissed) return;
+      dismissed = true;
+      if (maxSafetyTimer) {
+        clearTimeout(maxSafetyTimer);
+        maxSafetyTimer = null;
+      }
+      document.removeEventListener('keydown', onKeyDown);
+      video.pause();
+      splashScreen.classList.add('splash-fading');
+      setTimeout(() => {
+        splashScreen.classList.add('splash-hidden');
+      }, 620);
+    }
+
+    function startVideoWithSound(resetToZero) {
+      if (dismissed) return;
+      video.muted = false;
+      video.volume = 1;
+      if (resetToZero) {
+        video.currentTime = 0;
+      }
+      syncMuteButton(false);
+      hideSoundPrompt();
+
+      const pPlay = video.play();
+      if (pPlay && typeof pPlay.then === 'function') {
+        pPlay.then(() => {
+          hideSoundPrompt();
+        }).catch(() => {
+          video.muted = true;
+          syncMuteButton(true);
+          showSoundPrompt();
+          const mutedPlay = video.play();
+          if (mutedPlay && typeof mutedPlay.catch === 'function') {
+            mutedPlay.catch(() => {
+              showSoundPrompt();
+            });
+          }
+        });
+      }
+    }
+
+    function enterIntroWithSound() {
+      if (dismissed || entered) return;
+      entered = true;
+
+      startVideoWithSound(true);
+      startSafetyTimer();
+      splashScreen.classList.remove('splash-gate-active');
+
+      if (entryGate) {
+        entryGate.classList.add('gate-exiting');
+        setTimeout(() => {
+          entryGate.hidden = true;
+        }, 380);
+      }
+    }
+
+    function onKeyDown(e) {
+      if (e.key === 'Escape') {
+        closeSplash();
+      } else if (!entered && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        enterIntroWithSound();
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown);
+
+    if (entryGate) {
+      entryGate.addEventListener('click', (e) => {
+        if (e.target.closest('#splashSkipBtn')) return;
+        enterIntroWithSound();
+      });
+    }
+    if (enterBtn) {
+      enterBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        enterIntroWithSound();
+      });
+    }
+
+    splashScreen.addEventListener('click', (e) => {
+      if (!entered || e.target.closest('#splashSkipBtn, #splashMuteBtn, #splashEntryGate')) return;
+      if (waitingForUnmuteGesture || video.muted || video.paused) {
+        startVideoWithSound(video.currentTime > 0 && video.currentTime < 1.2);
+      }
+    });
+
+    if (muteBtn) {
+      muteBtn.addEventListener('click', () => {
+        if (!entered) return;
+        if (video.muted || video.paused) {
+          startVideoWithSound(false);
+        } else {
+          video.muted = true;
+          syncMuteButton(true);
+          hideSoundPrompt();
+        }
+      });
+    }
+
+    if (skipBtn) {
+      skipBtn.addEventListener('click', closeSplash);
+    }
+
+    video.addEventListener('ended', closeSplash);
+    video.addEventListener('error', closeSplash);
+    const sourceEl = video.querySelector('source');
+    if (sourceEl) {
+      sourceEl.addEventListener('error', closeSplash);
+    }
+
+    if (!entryGate) {
+      splashScreen.classList.remove('splash-gate-active');
+      startVideoWithSound(true);
+      startSafetyTimer();
+    }
+  }
 });
