@@ -459,6 +459,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Category Switcher Tabs Controller for All 7 Courses
   const filterTabs = document.querySelectorAll('.filter-tab');
   const courseCards = document.querySelectorAll('.course-card');
+  const coursesGridEl = document.getElementById('coursesGrid');
 
   filterTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -467,26 +468,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const filter = tab.getAttribute('data-filter');
 
+      if (coursesGridEl) {
+        coursesGridEl.classList.add('fanned-out');
+        if (filter !== 'all') {
+          coursesGridEl.classList.add('is-filtered');
+        } else {
+          coursesGridEl.classList.remove('is-filtered');
+        }
+      }
+
       courseCards.forEach((card) => {
         const category = card.getAttribute('data-category');
         const course = card.getAttribute('data-course');
         const isMatch = (filter === 'all' || category === filter || course === filter);
 
         if (isMatch) {
-          card.style.display = 'flex';
-          requestAnimationFrame(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          });
+          card.classList.remove('is-hidden');
+          card.style.display = '';
+          card.style.opacity = '1';
+          card.style.transform = '';
         } else {
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(12px)';
-          setTimeout(() => {
-            const currentFilter = document.querySelector('.filter-tab.active')?.getAttribute('data-filter');
-            if (currentFilter !== 'all' && card.getAttribute('data-category') !== currentFilter && card.getAttribute('data-course') !== currentFilter) {
-              card.style.display = 'none';
-            }
-          }, 250);
+          card.classList.add('is-hidden');
+          card.style.display = 'none';
         }
       });
     });
