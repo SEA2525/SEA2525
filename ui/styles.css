@@ -664,6 +664,7 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   cursor: pointer;
   box-shadow: 0 10px 30px rgba(0, 80, 120, 0.28), 0 0 15px rgba(255, 255, 255, 0.4);
   text-decoration: none;
+  outline: none;
   transition: all 0.3s var(--ease-smooth);
   overflow: hidden;
 }

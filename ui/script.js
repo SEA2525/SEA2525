@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const modal = document.getElementById('diagnosticDialog');
   const navTrigger = document.getElementById('navModalTrigger');
+  const heroEnrollBtn = document.getElementById('heroEnrollBtn');
   const closeBtn = document.getElementById('closeDialogBtn');
   const form = document.getElementById('diagnosticForm');
   const toast = document.getElementById('statusToast');
@@ -33,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (navTrigger) navTrigger.addEventListener('click', openModal);
+  if (heroEnrollBtn) heroEnrollBtn.addEventListener('click', openModal);
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
 
   modal.addEventListener('click', (e) => {
