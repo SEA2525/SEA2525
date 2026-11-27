@@ -778,12 +778,17 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   z-index: 10;
   margin-top: -1px;
   margin-bottom: -1px;
+  animation: none !important;
+  transform: none !important;
 }
 
-.sea-wave-divider svg {
+.sea-wave-divider svg,
+.sea-wave-divider path {
   display: block;
   width: 100%;
   height: 100%;
+  animation: none !important;
+  transform: none !important;
 }
 
 .sea-divider-courses-impacts {
@@ -1160,17 +1165,17 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   }
 }
 
-/* Glowing Ocean Cyan Underline Halo with dynamic flowing waves */
+/* Glowing Ocean Cyan Underline Halo */
 .title-halo-line {
   display: block;
   height: 3.5px;
   width: 50px;
   background: linear-gradient(90deg, transparent, #009DC4 20%, #22d3ee 50%, #0284c7 80%, transparent);
-  background-size: 200% 100%;
+  background-size: 100% 100%;
   margin: 0.85rem auto 0;
   border-radius: 9999px;
   box-shadow: 0 0 16px rgba(0, 157, 196, 0.6);
-  animation: haloWavePulse 3.5s ease-in-out infinite alternate;
+  animation: none !important;
   transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -2528,7 +2533,9 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
               radial-gradient(ellipse at 50% 15%, rgba(0, 157, 196, 0.08) 0%, transparent 45%);
   pointer-events: none;
   z-index: 0;
-  animation: causticsWave 10s infinite ease-in-out alternate;
+  animation: none !important;
+  transform: none !important;
+  opacity: 0.8;
 }
 
 @keyframes causticsWave {
