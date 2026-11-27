@@ -3753,12 +3753,12 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   z-index: 3;
 }
 
-/* Staggered Content Reveal from LEFT to RIGHT as the Wave Sweeps Past */
+/* Staggered Content Reveal as the Wave Sweeps Past */
 .studio-footer .footer-brand-col,
 .studio-footer .footer-links-col,
 .studio-footer .footer-bottom-bar {
   opacity: 0;
-  transform: translateX(-24px);
+  transform: translateY(16px);
   transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
@@ -3766,42 +3766,45 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 /* 1. Leftmost Brand Column reveals first */
 .studio-footer.wave-surged .footer-brand-col {
   opacity: 1;
-  transform: translateX(0);
+  transform: translateY(0);
   transition-delay: 0.22s;
 }
 
 /* 2. Programs Column reveals second */
 .studio-footer.wave-surged .footer-links-col:nth-of-type(2) {
   opacity: 1;
-  transform: translateX(0);
+  transform: translateY(0);
   transition-delay: 0.48s;
 }
 
 /* 3. Explore Column reveals third */
 .studio-footer.wave-surged .footer-links-col:nth-of-type(3) {
   opacity: 1;
-  transform: translateX(0);
+  transform: translateY(0);
   transition-delay: 0.72s;
 }
 
 /* 4. Studio Address Column reveals fourth */
 .studio-footer.wave-surged .footer-links-col:nth-of-type(4) {
   opacity: 1;
-  transform: translateX(0);
+  transform: translateY(0);
   transition-delay: 0.95s;
 }
 
 /* 5. Bottom Copyright Bar reveals fifth */
 .studio-footer.wave-surged .footer-bottom-bar {
   opacity: 1;
-  transform: translateX(0);
+  transform: translateY(0);
   transition-delay: 1.15s;
 }
 
 .footer-top-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+  grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
   gap: 2.2rem;
+  justify-content: center;
+  align-items: start;
+  text-align: center;
   padding-bottom: 1.5rem;
   border-bottom: 1px solid rgba(0, 157, 196, 0.16);
 }
@@ -3810,6 +3813,8 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   .footer-top-grid {
     grid-template-columns: 1fr 1fr;
     gap: 1.8rem;
+    justify-content: center;
+    text-align: center;
   }
 }
 
@@ -3817,13 +3822,30 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   .footer-top-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
+    justify-content: center;
+    text-align: center;
   }
+}
+
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-links-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .footer-brand-logo {
   height: 36px;
   width: auto;
-  margin-bottom: 0.6rem;
+  margin: 0 auto 0.6rem;
+  display: block;
 }
 
 .footer-brand-manifesto {
@@ -3831,8 +3853,14 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   font-size: 0.86rem;
   line-height: 1.5;
   color: #486581;
-  margin-bottom: 0.85rem;
+  margin: 0 auto 0.85rem;
   max-width: 320px;
+  text-align: center;
+}
+
+.footer-tagline-pill {
+  margin: 0 auto;
+  text-align: center;
 }
 
 .footer-tagline-pill span {
@@ -3840,6 +3868,7 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   font-size: 1.15rem;
   color: #015e61;
   font-weight: 700;
+  text-align: center;
 }
 
 .footer-col-heading {
@@ -3850,6 +3879,7 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   text-transform: uppercase;
   color: #092338;
   margin-bottom: 0.75rem;
+  text-align: center;
 }
 
 .footer-nav-list {
@@ -3858,7 +3888,13 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   margin: 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 0.45rem;
+}
+
+.footer-nav-list li {
+  text-align: center;
 }
 
 .footer-nav-list a {
@@ -3867,6 +3903,7 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   font-family: var(--font-sans);
   font-size: 0.84rem;
   font-weight: 600;
+  text-align: center;
   transition: color 0.25s ease;
 }
 
@@ -3880,6 +3917,8 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   font-size: 0.86rem;
   line-height: 1.5;
   color: #486581;
+  text-align: center;
+  margin: 0 auto;
 }
 
 .footer-address-block strong {
@@ -3887,6 +3926,7 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   margin-top: 0.4rem;
   color: #007a99;
   font-family: var(--font-sans);
+  text-align: center;
 }
 
 .footer-bottom-bar {
