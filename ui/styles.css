@@ -3835,32 +3835,34 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 }
 
 .footer-brand-logo {
-  height: 36px;
+  height: 64px;
   width: auto;
-  margin: 0 auto 0.6rem;
+  margin: 0 auto 0.65rem;
   display: block;
-}
-
-.footer-brand-manifesto {
-  font-family: var(--font-para);
-  font-size: 0.86rem;
-  line-height: 1.5;
-  color: #486581;
-  margin: 0 auto 0.85rem;
-  max-width: 320px;
-  text-align: center;
+  object-fit: contain;
 }
 
 .footer-tagline-pill {
-  margin: 0 auto;
+  margin: 0 auto 0.85rem;
   text-align: center;
 }
 
 .footer-tagline-pill span {
   font-family: 'Caveat', cursive;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   color: #015e61;
   font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.footer-brand-manifesto {
+  font-family: var(--font-para);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #486581;
+  margin: 0 auto;
+  max-width: 320px;
   text-align: center;
 }
 
