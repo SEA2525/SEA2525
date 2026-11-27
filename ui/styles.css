@@ -320,14 +320,14 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 /* Floating Boutique Satellite Cards — True Circular Orbit Formation */
 .floating-satellite-card {
   position: absolute;
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(0, 157, 196, 0.14);
-  box-shadow: 0 4px 22px rgba(0, 90, 120, 0.08);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(0, 157, 196, 0.16);
+  box-shadow: 0 4px 22px rgba(0, 90, 120, 0.08), 0 1px 4px rgba(0, 0, 0, 0.03);
   border-radius: 14px;
-  padding: 0.55rem 0.85rem;
+  padding: 0.42rem 0.88rem 0.42rem 0.45rem;
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.65rem;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   z-index: 10;
@@ -402,6 +402,32 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 @keyframes floatCard6 {
   0% { transform: translate(-50%, -50%); }
   100% { transform: translate(calc(-50% - 5px), -50%); }
+}
+
+.satellite-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: #009DC4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(0, 157, 196, 0.35);
+}
+
+.satellite-icon-box svg {
+  display: block;
+}
+
+.satellite-heading {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #092338;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 .satellite-pill {
