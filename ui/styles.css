@@ -1167,33 +1167,25 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   }
 }
 
-/* Glowing Ocean Cyan Underline Halo */
+/* Glowing Ocean Cyan Underline Halo - Extended Elegant Length */
 .title-halo-line {
   display: block;
-  height: 3.5px;
-  width: 50px;
-  background: linear-gradient(90deg, transparent, #009DC4 20%, #22d3ee 50%, #0284c7 80%, transparent);
+  height: 4px;
+  width: 260px;
+  max-width: 85%;
+  background: linear-gradient(90deg, transparent, #009DC4 15%, #22d3ee 50%, #009DC4 85%, transparent);
   background-size: 100% 100%;
-  margin: 0.85rem auto 0;
+  margin: 0.95rem auto 0;
   border-radius: 9999px;
   box-shadow: 0 0 16px rgba(0, 157, 196, 0.6);
   animation: none !important;
   transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes haloWavePulse {
-  0% {
-    background-position: 0% 50%;
-    box-shadow: 0 0 10px rgba(0, 157, 196, 0.4);
-  }
-  100% {
-    background-position: 100% 50%;
-    box-shadow: 0 0 22px rgba(34, 211, 238, 0.85);
-  }
-}
-
-.courses-header-block.revealed .title-halo-line {
-  width: 155px;
+.courses-header-block.revealed .title-halo-line,
+.gallery-big-heading .title-halo-line,
+.about-section-heading .title-halo-line {
+  width: 280px;
 }
 
 .courses-desc {
@@ -2013,22 +2005,23 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   filter: drop-shadow(0 6px 18px rgba(0, 157, 196, 0.22));
 }
 
-/* Glowing Ocean Cyan Underline Halo */
+/* Glowing Ocean Cyan Underline Halo - Extended Elegant Length */
 .learn-halo-line {
   display: block;
-  height: 3.5px;
-  width: 50px;
-  background: linear-gradient(90deg, transparent, #009DC4 20%, #22d3ee 50%, #0284c7 80%, transparent);
-  background-size: 200% 100%;
-  margin: 0.85rem auto 0;
+  height: 4px;
+  width: 260px;
+  max-width: 85%;
+  background: linear-gradient(90deg, transparent, #009DC4 15%, #22d3ee 50%, #009DC4 85%, transparent);
+  background-size: 100% 100%;
+  margin: 0.95rem auto 0;
   border-radius: 9999px;
   box-shadow: 0 0 16px rgba(0, 157, 196, 0.6);
-  animation: haloWavePulse 3.5s ease-in-out infinite alternate;
+  animation: none !important;
   transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .section-learn.revealed .learn-halo-line {
-  width: 155px;
+  width: 280px;
 }
 
 .learn-header-right {
@@ -3361,7 +3354,7 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   flex-direction: column;
   align-items: center;
   margin-top: 0.85rem;
-  width: 140px;
+  width: 240px;
 }
 
 .contact-wave-svg-line {
