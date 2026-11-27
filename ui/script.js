@@ -1554,29 +1554,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
   handleScroll();
 
-  // --- 5. GPU-Driven Scroll Entrances & Center Fan-Out via IntersectionObserver ---
+  // --- 5. GPU-Driven Scroll Entrances for All Sections (Re-triggers smoothly from Top or Bottom) ---
   if ('IntersectionObserver' in window) {
-    // Courses Header Observer
-    if (coursesHeaderBlock) {
-      const headerObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            coursesHeaderBlock.classList.add('revealed');
-          } else if (entry.boundingClientRect.top > 0) {
-            coursesHeaderBlock.classList.remove('revealed');
-          }
-        });
-      }, { threshold: 0.2 });
-      headerObserver.observe(coursesHeaderBlock);
-    }
+    // All Section Headers Observer — triggers smoothly when scrolling DOWN or UP into sections
+    const headerObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        } else {
+          entry.target.classList.remove('revealed');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
 
-    // Courses Grid (Row 1 Fan-Out) Observer — Triggers smoothly right as top edge enters viewport
+    const allHeaders = [
+      coursesHeaderBlock,
+      document.querySelector('.impacts-header-block'),
+      document.querySelector('.learn-header-center'),
+      ...document.querySelectorAll('.about-header-block'),
+      document.querySelector('.contact-title-wrap')
+    ].filter(Boolean);
+
+    allHeaders.forEach(el => headerObserver.observe(el));
+
+    // Courses Grid (Row 1 Fan-Out) Observer
     if (coursesGrid) {
       const gridObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             coursesGrid.classList.add('fanned-out');
-          } else if (entry.boundingClientRect.top > 0) {
+          } else {
             coursesGrid.classList.remove('fanned-out');
           }
         });
@@ -1590,7 +1597,7 @@ document.addEventListener('DOMContentLoaded', () => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             coursesGridDuo.classList.add('fanned-out');
-          } else if (entry.boundingClientRect.top > 0) {
+          } else {
             coursesGridDuo.classList.remove('fanned-out');
           }
         });
@@ -1605,12 +1612,12 @@ document.addEventListener('DOMContentLoaded', () => {
           if (entry.isIntersecting) {
             learnSection.classList.add('revealed');
             if (learnCardsTrack) learnCardsTrack.classList.add('fanned-out');
-          } else if (entry.boundingClientRect.top > 0) {
+          } else {
             learnSection.classList.remove('revealed');
             if (learnCardsTrack) learnCardsTrack.classList.remove('fanned-out');
           }
         });
-      }, { threshold: 0.15 });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
       learnObserver.observe(learnSection);
     }
 
@@ -1621,16 +1628,16 @@ document.addEventListener('DOMContentLoaded', () => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             studioFooter.classList.add('wave-surged');
-          } else if (entry.boundingClientRect.top > 0) {
+          } else {
             studioFooter.classList.remove('wave-surged');
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.1 });
       footerObserver.observe(studioFooter);
     }
   } else {
     // Fallback if IntersectionObserver not supported
-    if (coursesHeaderBlock) coursesHeaderBlock.classList.add('revealed');
+    document.querySelectorAll('.courses-header-block, .impacts-header-block, .learn-header-center, .about-header-block, .contact-title-wrap').forEach(el => el.classList.add('revealed'));
     if (coursesGrid) coursesGrid.classList.add('fanned-out');
     if (coursesGridDuo) coursesGridDuo.classList.add('fanned-out');
     if (learnSection) learnSection.classList.add('revealed');
@@ -1655,7 +1662,11 @@ document.addEventListener('DOMContentLoaded', () => {
         btnAboutAtelier.classList.remove('active');
         btnAboutAtelier.setAttribute('aria-selected', 'false');
       }
-      if (panelAboutTrainer) panelAboutTrainer.classList.add('active');
+      if (panelAboutTrainer) {
+        panelAboutTrainer.classList.add('active');
+        const hb = panelAboutTrainer.querySelector('.about-header-block');
+        if (hb) hb.classList.add('revealed');
+      }
       if (panelAboutAtelier) panelAboutAtelier.classList.remove('active');
     } else {
       if (btnAboutAtelier) {
@@ -1666,7 +1677,11 @@ document.addEventListener('DOMContentLoaded', () => {
         btnAboutTrainer.classList.remove('active');
         btnAboutTrainer.setAttribute('aria-selected', 'false');
       }
-      if (panelAboutAtelier) panelAboutAtelier.classList.add('active');
+      if (panelAboutAtelier) {
+        panelAboutAtelier.classList.add('active');
+        const hb = panelAboutAtelier.querySelector('.about-header-block');
+        if (hb) hb.classList.add('revealed');
+      }
       if (panelAboutTrainer) panelAboutTrainer.classList.remove('active');
     }
   }

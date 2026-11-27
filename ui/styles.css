@@ -1167,25 +1167,116 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   }
 }
 
-/* Glowing Ocean Cyan Underline Halo - Extended Elegant Length */
-.title-halo-line {
+/* ==========================================================================
+   ELEGANT SCROLL-TRIGGERED SECTION HEADER TRANSITIONS (120FPS GPU Animated)
+   Re-triggers smoothly when scrolling DOWN or UP into sections
+   ========================================================================== */
+
+/* 1. Headings (Smooth Upward Glide + Soft Focus Entrance) */
+.courses-header-block .courses-title,
+.impacts-header-block .gallery-big-heading,
+.learn-header-center .learn-title,
+.about-header-block .about-section-heading,
+.contact-title-wrap .contact-highlight-heading {
+  opacity: 0;
+  transform: translateY(24px) scale(0.985);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.4s ease;
+  will-change: opacity, transform;
+}
+
+.courses-header-block.revealed .courses-title,
+.impacts-header-block.revealed .gallery-big-heading,
+.learn-header-center.revealed .learn-title,
+.about-header-block.revealed .about-section-heading,
+.contact-title-wrap.revealed .contact-highlight-heading {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 2. Glowing Ocean Cyan Underline Halos (Expands Outward from Center) */
+.title-halo-line,
+.learn-halo-line {
   display: block;
   height: 4px;
-  width: 260px;
-  max-width: 85%;
   background: linear-gradient(90deg, transparent, #009DC4 15%, #22d3ee 50%, #009DC4 85%, transparent);
   background-size: 100% 100%;
   margin: 0.95rem auto 0;
   border-radius: 9999px;
   box-shadow: 0 0 16px rgba(0, 157, 196, 0.6);
-  animation: none !important;
-  transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 0 !important;
+  opacity: 0 !important;
+  transform: scaleX(0.1);
+  transform-origin: center center;
+  transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+              opacity 0.6s ease 0.12s,
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+  will-change: width, opacity, transform;
+}
+
+.contact-wave-visual-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.85rem;
+  width: 0 !important;
+  opacity: 0 !important;
+  transform: scaleX(0.1);
+  transform-origin: center center;
+  transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+              opacity 0.6s ease 0.12s,
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+  will-change: width, opacity, transform;
 }
 
 .courses-header-block.revealed .title-halo-line,
-.gallery-big-heading .title-halo-line,
-.about-section-heading .title-halo-line {
-  width: 280px;
+.impacts-header-block.revealed .title-halo-line,
+.about-header-block.revealed .title-halo-line,
+.learn-header-center.revealed .learn-halo-line,
+.section-learn.revealed .learn-halo-line {
+  width: 280px !important;
+  max-width: 85% !important;
+  opacity: 1 !important;
+  transform: scaleX(1);
+}
+
+.contact-title-wrap.revealed .contact-wave-visual-wrap {
+  width: 240px !important;
+  opacity: 1 !important;
+  transform: scaleX(1);
+}
+
+/* 3. Subtitles & Descriptions (Graceful Staggered Rise) */
+.courses-header-block .courses-desc,
+.impacts-header-block .master-subheading,
+.about-header-block .about-kicker-pill,
+.about-header-block .about-main-lead {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.22s,
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
+  will-change: opacity, transform;
+}
+
+.courses-header-block.revealed .courses-desc,
+.impacts-header-block.revealed .master-subheading,
+.about-header-block.revealed .about-kicker-pill,
+.about-header-block.revealed .about-main-lead {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .courses-header-block.revealed .title-halo-line,
+  .impacts-header-block.revealed .title-halo-line,
+  .about-header-block.revealed .title-halo-line,
+  .learn-header-center.revealed .learn-halo-line,
+  .section-learn.revealed .learn-halo-line {
+    width: 220px !important;
+    max-width: 80% !important;
+  }
 }
 
 .courses-desc {
@@ -2007,24 +2098,6 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   filter: drop-shadow(0 6px 18px rgba(0, 157, 196, 0.22));
 }
 
-/* Glowing Ocean Cyan Underline Halo - Extended Elegant Length */
-.learn-halo-line {
-  display: block;
-  height: 4px;
-  width: 260px;
-  max-width: 85%;
-  background: linear-gradient(90deg, transparent, #009DC4 15%, #22d3ee 50%, #009DC4 85%, transparent);
-  background-size: 100% 100%;
-  margin: 0.95rem auto 0;
-  border-radius: 9999px;
-  box-shadow: 0 0 16px rgba(0, 157, 196, 0.6);
-  animation: none !important;
-  transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.section-learn.revealed .learn-halo-line {
-  width: 280px;
-}
 
 .learn-header-right {
   display: flex;
