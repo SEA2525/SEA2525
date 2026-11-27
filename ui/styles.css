@@ -2066,6 +2066,20 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   box-shadow: 0 20px 48px rgba(0, 157, 196, 0.16), 0 4px 14px rgba(0, 0, 0, 0.04);
 }
 
+/* 3rd Blog Card (Curiosity & Confidence): Always has active outline & depth shadow */
+.learn-card:nth-child(3),
+.learn-card[data-article="curiosity"] {
+  border-color: rgba(0, 157, 196, 0.45);
+  box-shadow: 0 20px 48px rgba(0, 157, 196, 0.16), 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.learn-card:nth-child(3):hover,
+.learn-card[data-article="curiosity"]:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0, 157, 196, 0.65);
+  box-shadow: 0 26px 56px rgba(0, 157, 196, 0.22), 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
 /* Floating Category Badges on Top of Image */
 .learn-floating-badge {
   position: absolute;
