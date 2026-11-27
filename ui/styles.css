@@ -778,17 +778,12 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   z-index: 10;
   margin-top: -1px;
   margin-bottom: -1px;
-  animation: none !important;
-  transform: none !important;
 }
 
-.sea-wave-divider svg,
-.sea-wave-divider path {
+.sea-wave-divider svg {
   display: block;
   width: 100%;
   height: 100%;
-  animation: none !important;
-  transform: none !important;
 }
 
 .sea-divider-courses-impacts {
@@ -2620,9 +2615,7 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
               radial-gradient(ellipse at 50% 15%, rgba(0, 157, 196, 0.08) 0%, transparent 45%);
   pointer-events: none;
   z-index: 0;
-  animation: none !important;
-  transform: none !important;
-  opacity: 0.8;
+  animation: causticsWave 10s infinite ease-in-out alternate;
 }
 
 @keyframes causticsWave {
