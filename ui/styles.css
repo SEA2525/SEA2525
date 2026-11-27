@@ -755,12 +755,67 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   fill: rgba(125, 211, 252, 0.8);
 }
 
-.divider-wave-front {
+.hero-wave-divider .divider-wave-front {
   fill: url(#heroWaveBlueGrad);
 }
 
+/* Universal Multi-Tone Ocean Blue Wave Section Dividers */
+.sea-wave-divider {
+  position: relative;
+  width: 100%;
+  height: 68px;
+  line-height: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+  margin-top: -1px;
+  margin-bottom: -1px;
+}
+
+.sea-wave-divider svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sea-divider-courses-impacts {
+  background: #ecf9fd;
+}
+.sea-divider-courses-impacts .divider-wave-front {
+  fill: url(#waveGradCoursesToImpacts);
+}
+
+.sea-divider-impacts-learn {
+  background: #f0f9fc;
+}
+.sea-divider-impacts-learn .divider-wave-front {
+  fill: url(#waveGradImpactsToLearn);
+}
+
+.sea-divider-learn-about {
+  background: #f4fbfe;
+}
+.sea-divider-learn-about .divider-wave-front {
+  fill: url(#waveGradLearnToAbout);
+}
+
+.sea-divider-about-contact {
+  background: #ffffff;
+}
+.sea-divider-about-contact .divider-wave-front {
+  fill: url(#waveGradAboutToContact);
+}
+
+.sea-divider-contact-footer {
+  background: #e1f3f9;
+}
+.sea-divider-contact-footer .divider-wave-front {
+  fill: url(#waveGradContactToFooter);
+}
+
 @media (max-width: 768px) {
-  .hero-wave-divider {
+  .hero-wave-divider,
+  .sea-wave-divider {
     height: 48px;
   }
 }
@@ -994,7 +1049,7 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   padding: 5rem 2.5rem 1.5rem;
   background: linear-gradient(180deg, #f0f9fc 0%, #e0f4f9 45%, #ecf9fd 100%);
   border-top: none !important;
-  border-bottom: 1px solid rgba(0, 157, 196, 0.14);
+  border-bottom: none !important;
   overflow: hidden;
 }
 
@@ -1873,7 +1928,7 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   padding: 3.25rem 3.5rem 2rem;
   background: #ffffff;
   position: relative;
-  border-top: 1px solid rgba(0, 157, 196, 0.12);
+  border-top: none;
   overflow: hidden;
 }
 
@@ -2429,8 +2484,8 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 .section-impacts {
   position: relative;
   background: linear-gradient(180deg, #ffffff 0%, #f4fbfe 35%, #ffffff 70%, #f0f9fc 100%);
-  border-top: 1px solid rgba(0, 157, 196, 0.12);
-  border-bottom: 1px solid rgba(0, 157, 196, 0.12);
+  border-top: none;
+  border-bottom: none;
   overflow: hidden;
   padding: 1.5rem 2rem 1.25rem;
 }
@@ -3018,7 +3073,7 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   position: relative;
   background: #ffffff;
   padding: 5.5rem 2rem 5rem;
-  border-top: 1px solid rgba(0, 157, 196, 0.12);
+  border-top: none;
   scroll-margin-top: 75px;
   text-align: center;
 }
@@ -3179,7 +3234,7 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   position: relative;
   background: linear-gradient(180deg, #eaf6fa 0%, #f4fbfe 45%, #e1f3f9 100%);
   padding: 5rem 2rem 2.5rem;
-  border-top: 1px solid rgba(0, 157, 196, 0.16);
+  border-top: none;
   overflow: hidden;
 }
 
