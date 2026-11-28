@@ -1381,10 +1381,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Animation Loop ---
   let isCanvasActive = true;
+  let isSplashBlockingCanvas = !!document.getElementById('seaSplashScreen');
   let canvasFrameId = null;
 
   function animate(timestamp) {
-    if (!isCanvasActive) {
+    if (!isCanvasActive || isSplashBlockingCanvas) {
       canvasFrameId = null;
       return;
     }
@@ -1444,7 +1445,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const canvasObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         isCanvasActive = entry.isIntersecting;
-        if (isCanvasActive) {
+        if (isCanvasActive && !isSplashBlockingCanvas) {
           if (!canvasFrameId) {
             canvasFrameId = requestAnimationFrame(animate);
           }
@@ -1459,7 +1460,16 @@ document.addEventListener('DOMContentLoaded', () => {
     canvasObserver.observe(viewportCanvas);
   }
 
-  canvasFrameId = requestAnimationFrame(animate);
+  window.__seaResumeHeroCanvas = () => {
+    isSplashBlockingCanvas = false;
+    if (isCanvasActive && !canvasFrameId) {
+      canvasFrameId = requestAnimationFrame(animate);
+    }
+  };
+
+  if (!isSplashBlockingCanvas) {
+    canvasFrameId = requestAnimationFrame(animate);
+  }
 
 // --- 4. Sticky Frosted Header & Scroll Controller (Zero Jank / 120 FPS Native) ---
   const studioNav = document.getElementById('studioNav');
@@ -3110,13 +3120,13 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================================
-     SPLASH SCREEN ENGINE — Zero Lag, Instant Muted Autoplay
+     SPLASH SCREEN ENGINE — Zero-Lag RAM Blob + GPU/CPU Contention Isolation
      Strategy:
-     1. Video starts MUTED + AUTOPLAY immediately (no buffer wait, no policy block)
-     2. User taps "Enter" → unmute + volume on (browser allows this after gesture)
-     3. canplaythrough event fires → video has enough buffer to play without stopping
-     4. Watchdog closes splash at end or after 4s freeze failsafe
-     5. No video.load() call → prevents buffer flush/reset on init
+     1. Video pre-fetched into RAM (Blob URL) at byte 1 of <head> -> zero mid-stream network buffer
+     2. Background 60fps 3D Alphabet canvas & CSS animations paused until splash closes
+     3. Zero-B-frame (-bf 0) faststart MP4 with cache-busted ?v=3
+     4. Synchronous unmute inside user tap gesture -> avoids mid-stream AudioRenderer re-init
+     5. Watchdog failsafe closes cleanly on finish or 4s stall
      ========================================================================== */
   initVideoSplashScreen();
 
@@ -3129,14 +3139,55 @@ document.addEventListener('DOMContentLoaded', () => {
     const muteBtn     = document.getElementById('splashMuteBtn');
     const skipBtn     = document.getElementById('splashSkipBtn');
 
-    if (!splashScreen || !video) return;
+    if (!splashScreen || !video) {
+      document.body.classList.remove('sea-splash-active');
+      if (typeof window.__seaResumeHeroCanvas === 'function') window.__seaResumeHeroCanvas();
+      return;
+    }
 
-    let dismissed  = false;
-    let entered    = !entryGate;
-    let watchdogTimer   = null;
-    let maxSafetyTimer  = null;
-    let lastTime   = -1;
-    let freezeCount = 0;
+    let dismissed     = false;
+    let entered       = !entryGate;
+    let blobApplied   = false;
+    let fallbackApplied = false;
+    let watchdogTimer = null;
+    let maxSafetyTimer = null;
+    let lastTime      = -1;
+    let freezeCount   = 0;
+
+    function attachDirectFallback() {
+      if (fallbackApplied || blobApplied || dismissed) return;
+      fallbackApplied = true;
+      try {
+        video.src = window.__seaSplashVideoSrc || 'splash-intro.mp4?v=3';
+        video.load();
+      } catch (_) {}
+    }
+
+    function attachRamBlob(blobUrl) {
+      if (!blobUrl) {
+        attachDirectFallback();
+        return;
+      }
+      if (blobApplied || dismissed) return;
+      blobApplied = true;
+      try {
+        video.src = blobUrl;
+        video.load();
+      } catch (_) {}
+    }
+
+    // Apply RAM Blob immediately if <head> fetch already completed
+    if (window.__seaSplashBlobUrl) {
+      attachRamBlob(window.__seaSplashBlobUrl);
+    } else if (window.__seaSplashBlobFailed) {
+      attachDirectFallback();
+    } else if (window.__seaSplashBlobPromise && typeof window.__seaSplashBlobPromise.then === 'function') {
+      window.__seaSplashBlobPromise.then((blobUrl) => {
+        attachRamBlob(blobUrl);
+      });
+    } else {
+      attachDirectFallback();
+    }
 
     // ── Mute state sync ──────────────────────────────────────────────────────
     function syncMuteUI(isMuted) {
@@ -3163,7 +3214,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function startWatchdog() {
       stopWatchdog();
-      // Hard cap: close after 12s no matter what
       maxSafetyTimer = setTimeout(closeSplash, 12000);
       lastTime    = video.currentTime;
       freezeCount = 0;
@@ -3174,13 +3224,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const cur = video.currentTime;
         const dur = video.duration || 10.03;
 
-        // End of video → close
         if (cur >= dur - 0.4 || cur >= 9.6) { closeSplash(); return; }
 
-        // Stall detection
         if (Math.abs(cur - lastTime) < 0.05) {
           freezeCount++;
-          if (freezeCount >= 20) { closeSplash(); return; } // 4s freeze → give up
+          if (freezeCount >= 20) { closeSplash(); return; }
         } else {
           freezeCount = 0;
           lastTime = cur;
@@ -3195,44 +3243,59 @@ document.addEventListener('DOMContentLoaded', () => {
       stopWatchdog();
       document.removeEventListener('keydown', onKeyDown);
       try { video.pause(); } catch (_) {}
+
+      document.body.classList.remove('sea-splash-active');
+      if (typeof window.__seaResumeHeroCanvas === 'function') {
+        window.__seaResumeHeroCanvas();
+      }
+
       window.scrollTo(0, 0);
       splashScreen.classList.add('splash-fading');
       setTimeout(() => {
         splashScreen.classList.add('splash-hidden');
         window.scrollTo(0, 0);
+        if (window.__seaSplashBlobUrl) {
+          try { URL.revokeObjectURL(window.__seaSplashBlobUrl); } catch (_) {}
+          window.__seaSplashBlobUrl = null;
+        }
       }, 500);
     }
 
-    // ── Core play function (always muted first, then try unmute) ─────────────
-    function playVideo(tryUnmute) {
+    // ── Play helper (synchronous unmute when triggered by user gesture) ──────
+    function playVideo(allowAudioSync) {
       if (dismissed) return;
 
-      // Always play muted first — 100% guaranteed to work (no browser policy block)
-      video.muted  = true;
-      video.volume = 1;
+      if (allowAudioSync) {
+        video.muted  = false;
+        video.volume = 1;
+        syncMuteUI(false);
+        hideSoundPrompt();
+      } else {
+        video.muted  = true;
+        video.volume = 1;
+        syncMuteUI(true);
+      }
 
       const p = video.play();
       if (!p || typeof p.then !== 'function') { startWatchdog(); return; }
 
       p.then(() => {
         startWatchdog();
-        // After muted play succeeds, immediately try to unmute if user tapped
-        if (tryUnmute) {
-          video.muted = false;
-          syncMuteUI(false);
-          hideSoundPrompt();
-          // If browser re-blocks unmuted, go back to muted silently
-          if (video.muted === true) {
-            syncMuteUI(true);
-            showSoundPrompt();
-          }
-        } else {
+        if (video.muted) {
           syncMuteUI(true);
           showSoundPrompt();
         }
       }).catch(() => {
-        // Even muted play blocked (very rare — offline / sandboxed) → skip splash
-        closeSplash();
+        // Fallback to muted if browser still blocked unmuted playback
+        video.muted = true;
+        syncMuteUI(true);
+        showSoundPrompt();
+        const pm = video.play();
+        if (pm && typeof pm.then === 'function') {
+          pm.then(() => startWatchdog()).catch(() => closeSplash());
+        } else {
+          closeSplash();
+        }
       });
     }
 
@@ -3247,11 +3310,17 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => { entryGate.hidden = true; }, 300);
       }
 
-      // Always reset to 0 and play fresh — user must see video from the start
-      try { video.pause(); } catch (_) {}
-      try { video.currentTime = 0; } catch (_) {}
+      // If blob isn't attached yet (ultra-fast click on slow network), attach stream fallback synchronously
+      if (!blobApplied && !video.currentSrc && !video.getAttribute('src')) {
+        attachDirectFallback();
+      }
 
-      // Now play (muted first, then try unmute after gesture)
+      // Only seek if video somehow moved > 0.1s; avoid flushing RAM buffer at 0
+      if (video.currentTime > 0.1) {
+        try { video.currentTime = 0; } catch (_) {}
+      }
+
+      // Synchronous unmute + play inside trusted click handler
       playVideo(true);
     }
 
@@ -3292,7 +3361,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Tap anywhere on video area after entry → unmute
     splashScreen.addEventListener('click', (e) => {
       if (!entered) return;
       if (e.target.closest('#splashSkipBtn, #splashMuteBtn, #splashEntryGate')) return;
@@ -3316,38 +3384,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const sourceEl = video.querySelector('source');
     if (sourceEl) sourceEl.addEventListener('error', closeSplash);
 
-    // ── Auto-start: buffer silently, but DON'T advance video while gate shows ──
-    // Strategy: pause video immediately once it starts playing behind the gate.
-    // This keeps it buffered but at currentTime=0 so user always sees from start.
-    // When user taps "Enter" → reset to 0 → play with sound → start watchdog.
-    if (entryGate) {
-      // Pause immediately if autoplay fires behind gate
-      const pauseOnAutoplay = () => {
-        if (!entered && !dismissed) {
-          video.pause();
-          video.currentTime = 0;
-        }
-      };
-      video.addEventListener('play', pauseOnAutoplay, { once: true });
-
-      // Also handle if already playing (readyState >= 3)
-      if (!video.paused) {
-        video.pause();
-        try { video.currentTime = 0; } catch (_) {}
-      }
-    } else {
-      // No gate — start playing immediately
-      if (video.readyState >= 3) {
-        playVideo(true);
+    // If no entry gate exists, start once ready
+    if (!entryGate) {
+      if (video.readyState >= 3 || blobApplied) {
+        playVideo(false);
       } else {
-        video.addEventListener('canplay', function onCanPlay() {
-          video.removeEventListener('canplay', onCanPlay);
-          if (dismissed) return;
-          playVideo(true);
+        video.addEventListener('canplay', () => {
+          if (!dismissed) playVideo(false);
         }, { once: true });
-        setTimeout(() => {
-          if (!dismissed && !entered) playVideo(true);
-        }, 5000);
       }
     }
   }

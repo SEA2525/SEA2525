@@ -42,7 +42,7 @@ class RangeHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
                 self.send_header('Content-Length', str(length))
                 self.send_header('Content-Range', f'bytes {start}-{end}/{file_size}')
                 self.send_header('Accept-Ranges', 'bytes')
-                self.send_header('Cache-Control', 'no-cache')
+                self.send_header('Cache-Control', 'public, max-age=3600')
                 self.end_headers()
                 return f
             except Exception:
@@ -53,7 +53,10 @@ class RangeHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header('Content-Type', ctype)
         self.send_header('Content-Length', str(file_size))
         self.send_header('Accept-Ranges', 'bytes')
-        self.send_header('Cache-Control', 'no-cache')
+        if ctype.startswith(('video/', 'image/')):
+            self.send_header('Cache-Control', 'public, max-age=3600')
+        else:
+            self.send_header('Cache-Control', 'no-cache')
         self.end_headers()
         return f
 
@@ -72,5 +75,5 @@ print(f"  ✅ Range Requests: ENABLED  (video streaming works!)")
 print(f"  📁 Serving from: {os.getcwd()}")
 print(f"  Press Ctrl+C to stop.\n")
 
-with http.server.HTTPServer(('', PORT), RangeHTTPRequestHandler) as httpd:
+with http.server.ThreadingHTTPServer(('', PORT), RangeHTTPRequestHandler) as httpd:
     httpd.serve_forever()

@@ -27,33 +27,52 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preload" as="style" href="styles.css?v=smallhalo2">
-  <link rel="preload" as="image" href="splash-poster.jpg">
-  <link rel="preload" as="video" href="splash-intro.mp4" type="video/mp4">
+  <link rel="preload" as="image" href="splash-poster.jpg?v=3">
+  <script>
+    // Pre-fetch splash video directly into browser RAM (Blob) at byte 1 -> ZERO mid-video buffering/lag
+    window.__seaSplashVideoSrc = 'splash-intro.mp4?v=3';
+    window.__seaSplashBlobUrl = null;
+    window.__seaSplashBlobFailed = false;
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      window.__seaSplashBlobPromise = fetch(window.__seaSplashVideoSrc, { priority: 'high' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.blob();
+        })
+        .then(function (blob) {
+          window.__seaSplashBlobUrl = URL.createObjectURL(blob);
+          return window.__seaSplashBlobUrl;
+        })
+        .catch(function () {
+          window.__seaSplashBlobFailed = true;
+          return null;
+        });
+    } else {
+      window.__seaSplashBlobFailed = true;
+      window.__seaSplashBlobPromise = Promise.resolve(null);
+    }
+  </script>
   <link rel="stylesheet" href="styles.css?v=smallhalo2">
   
-  <!-- Elite Typography: Caveat + Dancing Script + Fraunces + Fredoka + Plus Jakarta Sans 900 + BJCree -->
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600;1,9..144,700&family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Elite Typography: Non-blocking async load so external fonts never stall splash video -->
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600;1,9..144,700&family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bjcree@latest/index.css" media="print" onload="this.media='all'">
 </head>
-<body>
+<body class="sea-splash-active">
 
   <!-- ==========================================================================
-       VIDEO SPLASH SCREEN (Compressed Fast-Start Intro + Autoplay Sound Handler)
+       VIDEO SPLASH SCREEN (Zero-B-Frame Fast-Decode + In-Memory RAM Blob)
        ========================================================================== -->
   <div class="sea-splash-screen splash-gate-active" id="seaSplashScreen" aria-label="Welcome to Sathya's English Academy">
     <video
       id="splashVideoPlayer"
       class="splash-video-player"
-      muted
-      autoplay
       playsinline
       webkit-playsinline
       preload="auto"
-      poster="splash-poster.jpg"
+      poster="splash-poster.jpg?v=3"
       x-webkit-airplay="allow"
-    >
-      <source src="splash-intro.mp4" type="video/mp4">
-    </video>
+    ></video>
 
     <!-- Pre-Entry Gate: Single tap unlocks Chrome audio for 100% sound from 0:00 -->
     <div class="splash-entry-gate" id="splashEntryGate" role="button" tabindex="0" aria-label="Welcome to S.E.A — Tap to Enter with Sound">
@@ -846,9 +865,9 @@
           <div class="coverflow-track" id="galleryCoverflowTrack">
             
             <!-- CARD 1 -->
-            <article class="coverflow-card" data-idx="0" data-img-src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80" data-img-title="Intimate Studio Immersion" data-img-desc="Personalized spoken airtime and direct phonetics coaching in Pallavaram.">
+            <article class="coverflow-card" data-idx="0" data-img-src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=75" data-img-title="Intimate Studio Immersion" data-img-desc="Personalized spoken airtime and direct phonetics coaching in Pallavaram.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=85" alt="Intimate Studio Immersion" class="coverflow-card-img" loading="lazy" decoding="async">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=650&q=75" alt="Intimate Studio Immersion" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">ACADEMY STUDIO</span>
                 <div class="coverflow-card-content">
@@ -859,9 +878,9 @@
             </article>
 
             <!-- CARD 2 -->
-            <article class="coverflow-card" data-idx="1" data-img-src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80" data-img-title="Acoustic Precision Drills" data-img-desc="Phonetic tongue placement, natural vowel sounds, and eliminating hesitation.">
+            <article class="coverflow-card" data-idx="1" data-img-src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=75" data-img-title="Acoustic Precision Drills" data-img-desc="Phonetic tongue placement, natural vowel sounds, and eliminating hesitation.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85" alt="Phonetic Precision Drills" class="coverflow-card-img" loading="lazy" decoding="async">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=650&q=75" alt="Phonetic Precision Drills" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">PHONETICS LAB</span>
                 <div class="coverflow-card-content">
@@ -872,9 +891,9 @@
             </article>
 
             <!-- CARD 3 -->
-            <article class="coverflow-card" data-idx="2" data-img-src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80" data-img-title="Public Speaking Poise" data-img-desc="Microphone technique, stage composure, and overcoming performance anxiety.">
+            <article class="coverflow-card" data-idx="2" data-img-src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1000&q=75" data-img-title="Public Speaking Poise" data-img-desc="Microphone technique, stage composure, and overcoming performance anxiety.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=85" alt="Public Speaking Poise" class="coverflow-card-img" loading="lazy" decoding="async">
+                <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=650&q=75" alt="Public Speaking Poise" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">STAGE POISE</span>
                 <div class="coverflow-card-content">
@@ -885,9 +904,9 @@
             </article>
 
             <!-- CARD 4 -->
-            <article class="coverflow-card" data-idx="3" data-img-src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=80" data-img-title="Conversational Circles" data-img-desc="Fast-paced spontaneous debates without internal regional translation lag.">
+            <article class="coverflow-card" data-idx="3" data-img-src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1000&q=75" data-img-title="Conversational Circles" data-img-desc="Fast-paced spontaneous debates without internal regional translation lag.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=85" alt="Conversational Circles" class="coverflow-card-img" loading="lazy" decoding="async">
+                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=650&q=75" alt="Conversational Circles" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">CONVERSATIONAL</span>
                 <div class="coverflow-card-content">
@@ -898,9 +917,9 @@
             </article>
 
             <!-- CARD 5 -->
-            <article class="coverflow-card" data-idx="4" data-img-src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80" data-img-title="Executive Rhetoric" data-img-desc="Mastering boardroom influence, articulate summaries, and persuasive speech.">
+            <article class="coverflow-card" data-idx="4" data-img-src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=75" data-img-title="Executive Rhetoric" data-img-desc="Mastering boardroom influence, articulate summaries, and persuasive speech.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=85" alt="Boardroom Rhetoric" class="coverflow-card-img" loading="lazy" decoding="async">
+                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=650&q=75" alt="Boardroom Rhetoric" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">EXECUTIVE</span>
                 <div class="coverflow-card-content">
@@ -911,9 +930,9 @@
             </article>
 
             <!-- CARD 6 -->
-            <article class="coverflow-card" data-idx="5" data-img-src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" data-img-title="Dialogue Masterclasses" data-img-desc="Interactive peer simulations with instantaneous vocal diagnostic feedback.">
+            <article class="coverflow-card" data-idx="5" data-img-src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=75" data-img-title="Dialogue Masterclasses" data-img-desc="Interactive peer simulations with instantaneous vocal diagnostic feedback.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85" alt="Dialogue Masterclasses" class="coverflow-card-img" loading="lazy" decoding="async">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=650&q=75" alt="Dialogue Masterclasses" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">MASTERCLASS</span>
                 <div class="coverflow-card-content">
@@ -924,9 +943,9 @@
             </article>
 
             <!-- CARD 7 -->
-            <article class="coverflow-card" data-idx="6" data-img-src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=80" data-img-title="Acoustic Speech Library" data-img-desc="High-fidelity audio recordings to refine cadence and intonation rhythms.">
+            <article class="coverflow-card" data-idx="6" data-img-src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=75" data-img-title="Acoustic Speech Library" data-img-desc="High-fidelity audio recordings to refine cadence and intonation rhythms.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=85" alt="Acoustic Speech Library" class="coverflow-card-img" loading="lazy" decoding="async">
+                <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=650&q=75" alt="Acoustic Speech Library" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">AUDIO ARCHIVE</span>
                 <div class="coverflow-card-content">
@@ -937,9 +956,9 @@
             </article>
 
             <!-- CARD 8 -->
-            <article class="coverflow-card" data-idx="7" data-img-src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80" data-img-title="Confidence In Numbers" data-img-desc="Encouraging boutique cohorts where every student speaks in every hour.">
+            <article class="coverflow-card" data-idx="7" data-img-src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=75" data-img-title="Confidence In Numbers" data-img-desc="Encouraging boutique cohorts where every student speaks in every hour.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85" alt="Confidence In Numbers" class="coverflow-card-img" loading="lazy" decoding="async">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=650&q=75" alt="Confidence In Numbers" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">BOUTIQUE COHORT</span>
                 <div class="coverflow-card-content">
@@ -950,9 +969,9 @@
             </article>
 
             <!-- CARD 9 -->
-            <article class="coverflow-card" data-idx="8" data-img-src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1200&q=80" data-img-title="Spontaneous Expression" data-img-desc="Framing impromptu narratives and captivating storytelling with ease.">
+            <article class="coverflow-card" data-idx="8" data-img-src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1000&q=75" data-img-title="Spontaneous Expression" data-img-desc="Framing impromptu narratives and captivating storytelling with ease.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=900&q=85" alt="Spontaneous Expression" class="coverflow-card-img" loading="lazy" decoding="async">
+                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=650&q=75" alt="Spontaneous Expression" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">STORYTELLING</span>
                 <div class="coverflow-card-content">
@@ -963,9 +982,9 @@
             </article>
 
             <!-- CARD 10 -->
-            <article class="coverflow-card" data-idx="9" data-img-src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" data-img-title="Auditory Voice Mapping" data-img-desc="1-on-1 phonetic analysis identifying native tongue influence and vowel shifts.">
+            <article class="coverflow-card" data-idx="9" data-img-src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=75" data-img-title="Auditory Voice Mapping" data-img-desc="1-on-1 phonetic analysis identifying native tongue influence and vowel shifts.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Auditory Voice Mapping" class="coverflow-card-img" loading="lazy" decoding="async">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=650&q=75" alt="Auditory Voice Mapping" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">VOICE MAPPING</span>
                 <div class="coverflow-card-content">
@@ -976,9 +995,9 @@
             </article>
 
             <!-- CARD 11 -->
-            <article class="coverflow-card" data-idx="10" data-img-src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80" data-img-title="Global Benchmarking" data-img-desc="CEFR aligned fluency markers preparing candidates for global opportunities.">
+            <article class="coverflow-card" data-idx="10" data-img-src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=75" data-img-title="Global Benchmarking" data-img-desc="CEFR aligned fluency markers preparing candidates for global opportunities.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85" alt="Global Benchmarking" class="coverflow-card-img" loading="lazy" decoding="async">
+                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=650&q=75" alt="Global Benchmarking" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">CEFR BENCHMARK</span>
                 <div class="coverflow-card-content">
@@ -989,9 +1008,9 @@
             </article>
 
             <!-- CARD 12 -->
-            <article class="coverflow-card" data-idx="11" data-img-src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" data-img-title="Articulation Honors" data-img-desc="Celebrating fluent communicators who lead debates and speak without hesitation.">
+            <article class="coverflow-card" data-idx="11" data-img-src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=75" data-img-title="Articulation Honors" data-img-desc="Celebrating fluent communicators who lead debates and speak without hesitation.">
               <div class="coverflow-card-inner">
-                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85" alt="Articulation Excellence" class="coverflow-card-img" loading="lazy" decoding="async">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=650&q=75" alt="Articulation Excellence" class="coverflow-card-img" loading="lazy" decoding="async">
                 <div class="coverflow-card-gradient"></div>
                 <span class="coverflow-card-badge">GRADUATION</span>
                 <div class="coverflow-card-content">

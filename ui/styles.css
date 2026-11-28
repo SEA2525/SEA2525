@@ -5002,6 +5002,12 @@ body.hud-active::before {
   }
 }
 
+/* Pause background GPU animations & transitions while splash video is playing */
+body.sea-splash-active .viewport-canvas *,
+body.sea-splash-active .floating-whatsapp-wrap * {
+  animation-play-state: paused !important;
+}
+
 .splash-video-player {
   width: 100%;
   height: 100%;
@@ -5011,6 +5017,9 @@ body.hud-active::before {
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
 }
 
 /* Pulsing Prompt Shown Automatically Only When Browser Blocks Unmuted Autoplay */
@@ -5026,9 +5035,7 @@ body.hud-active::before {
   padding: 0.72rem 1.35rem;
   border-radius: 9999px;
   border: 1.5px solid rgba(245, 200, 96, 0.68);
-  background: rgba(12, 10, 8, 0.76);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(12, 10, 8, 0.88);
   color: #fde6a8;
   font-family: var(--font-sans);
   font-size: 0.92rem;
@@ -5085,9 +5092,7 @@ body.hud-active::before {
   height: 44px;
   border-radius: 50%;
   border: 1.5px solid rgba(255, 255, 255, 0.28);
-  background: rgba(12, 10, 8, 0.58);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(12, 10, 8, 0.82);
   color: #f8fafc;
   display: flex;
   align-items: center;

@@ -56,7 +56,7 @@ const server = http.createServer((req, res) => {
         'Content-Length': chunksize,
         'Content-Type': contentType,
         'Access-Control-Allow-Origin': '*',
-        'Cache-Control': 'no-cache'
+        'Cache-Control': 'public, max-age=3600'
       });
 
       const fileStream = fs.createReadStream(filePath, { start, end });
