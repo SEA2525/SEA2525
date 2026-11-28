@@ -288,33 +288,54 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   overflow: visible;
 }
 
-/* Subtle luxury ambient orbital rings */
-.visual-stage-left::before {
-  content: '';
+/* Multi-Ring Concentric Celestial Orbit System (Exact Reference Design in Blue) */
+.hero-concentric-orbit {
   position: absolute;
-  width: 440px;
-  height: 440px;
-  border-radius: 50%;
-  border: 1.5px dashed rgba(0, 157, 196, 0.16);
-  pointer-events: none;
-  animation: rotateAccent 70s linear infinite;
-  z-index: 1;
-}
-
-.visual-stage-left::after {
-  content: '';
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  border: 1px solid rgba(0, 157, 196, 0.1);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 530px;
+  height: 530px;
+  max-width: 98%;
   pointer-events: none;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-@keyframes rotateAccent {
+.orbit-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px rgba(0, 157, 196, 0.22));
+}
+
+.orbit-group {
+  transform-origin: 320px 320px;
+  will-change: transform;
+}
+
+.orbit-group-core {
+  animation: orbitRotateCW 90s linear infinite;
+}
+
+.orbit-group-cw {
+  animation: orbitRotateCW 65s linear infinite;
+}
+
+.orbit-group-ccw {
+  animation: orbitRotateCCW 80s linear infinite;
+}
+
+@keyframes orbitRotateCW {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
+
+@keyframes orbitRotateCCW {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
 }
 
 /* Floating Boutique Satellite Cards — True Circular Orbit Formation */
