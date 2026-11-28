@@ -758,23 +758,28 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   pointer-events: none;
 }
 
-/* Smooth Multi-Tone Ocean Blue Wave Section Divider (Hero -> Courses) - Extra Size */
+/* Smooth Multi-Tone Ocean Blue Wave Section Divider (Hero -> Courses) - Exact Match to Section Dividers */
 .hero-wave-divider {
   position: absolute;
   left: 0;
   bottom: -1px;
   width: 100%;
-  height: 115px;
+  height: 68px;
   line-height: 0;
   pointer-events: none;
   z-index: 12;
   overflow: hidden;
+  animation: none !important;
+  transform: none !important;
 }
 
-.hero-wave-divider svg {
+.hero-wave-divider svg,
+.hero-wave-divider path {
   display: block;
   width: 100%;
   height: 100%;
+  animation: none !important;
+  transform: none !important;
 }
 
 .divider-wave-back {
@@ -854,7 +859,7 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 
 @media (max-width: 768px) {
   .hero-wave-divider {
-    height: 72px;
+    height: 48px;
   }
   .sea-wave-divider {
     height: 48px;

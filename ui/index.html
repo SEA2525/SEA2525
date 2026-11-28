@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preload" as="style" href="styles.css?v=smallhalo2">
+  <link rel="preload" as="style" href="styles.css?v=wavefix">
   <link rel="preload" as="image" href="splash-poster.jpg?v=3">
   <script>
     // Pre-fetch splash video directly into browser RAM (Blob) at byte 1 -> ZERO mid-video buffering/lag
@@ -52,7 +52,7 @@
       window.__seaSplashBlobPromise = Promise.resolve(null);
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=smallhalo2">
+  <link rel="stylesheet" href="styles.css?v=wavefix">
   
   <!-- Elite Typography: Non-blocking async load so external fonts never stall splash video -->
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600;1,9..144,700&family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -597,7 +597,7 @@
         <path
           class="divider-wave-front"
           fill="url(#heroWaveBlueGrad)"
-          d="M0,62 C340,34 680,78 1020,54 C1220,40 1350,62 1440,54 L1440,84 L0,84 Z"
+          d="M0,64 C320,86 640,42 960,66 C1200,46 1360,72 1440,64 L1440,84 L0,84 Z"
         ></path>
       </svg>
     </div>
@@ -640,7 +640,7 @@
         <article class="course-card" data-course="ripples" data-category="school" tabindex="0">
           <div class="card-cover-wrapper">
             <img 
-              src="course-little-ripples.jpg" 
+              src="course-little-ripples.jpg?v=3" 
               alt="Little Ripples - Sathya's English Academy" 
               class="card-cover-photo"
               loading="lazy" decoding="async">
@@ -665,7 +665,7 @@
         <article class="course-card" data-course="character_quest" data-category="school" tabindex="0">
           <div class="card-cover-wrapper">
             <img 
-              src="course-character-quest.jpg" 
+              src="course-character-quest.jpg?v=3" 
               alt="Character Quest - Sathya's English Academy" 
               class="card-cover-photo"
               loading="lazy" decoding="async">
@@ -690,7 +690,7 @@
         <article class="course-card" data-course="stage_voice" data-category="school" tabindex="0">
           <div class="card-cover-wrapper">
             <img 
-              src="course-stage-voice.jpg" 
+              src="course-stage-voice.jpg?v=3" 
               alt="Stage & Voice - Sathya's English Academy" 
               class="card-cover-photo"
               loading="lazy" decoding="async">
@@ -715,7 +715,7 @@
         <article class="course-card" data-course="accent_training" data-category="fluency" tabindex="0">
           <div class="card-cover-wrapper">
             <img 
-              src="course-accent-training.jpg" 
+              src="course-accent-training.jpg?v=3" 
               alt="Accent Training - Sathya's English Academy" 
               class="card-cover-photo"
               loading="lazy" decoding="async">
@@ -740,7 +740,7 @@
         <article class="course-card" data-course="english_communication" data-category="fluency" tabindex="0">
           <div class="card-cover-wrapper">
             <img 
-              src="course-english-communication.jpg" 
+              src="course-english-communication.jpg?v=3" 
               alt="English Communication - Sathya's English Academy" 
               class="card-cover-photo"
               loading="lazy" decoding="async">
@@ -765,7 +765,7 @@
         <article class="course-card" data-course="business_communication" data-category="executive" tabindex="0">
           <div class="card-cover-wrapper">
             <img 
-              src="course-business-communication.jpg" 
+              src="course-business-communication.jpg?v=3" 
               alt="Business Communication - Sathya's English Academy" 
               class="card-cover-photo"
               loading="lazy" decoding="async">
@@ -790,10 +790,11 @@
         <article class="course-card card-featured course-card-flagship" data-course="global_currents" data-category="executive" tabindex="0">
           <div class="card-cover-wrapper">
             <img 
-              src="course-global-currents.jpg" 
+              src="course-global-currents.jpg?v=3" 
               alt="Global Currents - Sathya's English Academy" 
               class="card-cover-photo"
-              loading="lazy" decoding="async">
+              loading="lazy" decoding="async"
+              onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='course-global-currents.jpg?retry='+Date.now();}">
           </div>
           <div class="card-content-body">
             <span class="card-floating-badge badge-featured">Adults • Executive</span>
@@ -1375,7 +1376,7 @@
           <div class="learn-img-wrapper">
             <span class="learn-floating-badge">Beyond The Classroom</span>
             <img 
-              src="blog-outdoor-kids.jpg" 
+              src="blog-outdoor-kids.jpg?v=3" 
               alt="Children learning English beyond the classroom through nature" 
               class="learn-card-img"
               loading="lazy" decoding="async">
@@ -1397,7 +1398,7 @@
           <div class="learn-img-wrapper">
             <span class="learn-floating-badge badge-editorial">The Academy Farm • Nature</span>
             <img 
-              src="blog-garden-bed.jpg" 
+              src="blog-garden-bed.jpg?v=3" 
               alt="The lush organic farm behind Sea Global Academy" 
               class="learn-card-img"
               loading="lazy" decoding="async">
@@ -1419,7 +1420,7 @@
           <div class="learn-img-wrapper">
             <span class="learn-floating-badge badge-masterclass">Explore • Experience • Express</span>
             <img 
-              src="blog-children-gardening.jpg" 
+              src="blog-children-gardening.jpg?v=3" 
               alt="Hands-on outdoor exploration building child communication and confidence" 
               class="learn-card-img"
               loading="lazy" decoding="async">
