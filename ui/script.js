@@ -3221,11 +3221,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (Math.abs(cur - lastTime) < 0.05) {
           freezeCount++;
           // If frozen for 1.2s (6 ticks) while entered, attempt auto-play nudge
-          if (freezeCount === 6) {
+          if (freezeCount === 6 || freezeCount === 16) {
             video.play().catch(() => {});
           }
-          // If stuck on the exact same frame for 2.6s (13 ticks) -> fail-safe close so user is never stuck
-          if (freezeCount >= 13) {
+          // If stuck on the exact same frame for 6.0s (30 ticks) -> fail-safe close so user is never stuck
+          if (freezeCount >= 30) {
             closeSplash();
             return;
           }
@@ -3240,7 +3240,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function startVideoWithSound(resetToZero) {
       if (dismissed) return;
 
-      if (resetToZero && video.readyState >= 1) {
+      // Only reset currentTime if video actually progressed past 0.3s to avoid flushing media buffer
+      if (resetToZero && video.readyState >= 1 && video.currentTime > 0.3) {
         try {
           video.currentTime = 0;
         } catch (_) {}

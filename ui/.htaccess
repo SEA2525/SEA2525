@@ -1,0 +1,29 @@
+# ==============================================================================
+# S.E.A - Apache Production Performance & Media Streaming Configuration
+# ==============================================================================
+
+<IfModule mod_headers.c>
+  # Enable 1-year immutable caching for video, images, audio, and webfonts
+  <FilesMatch "\.(mp4|webm|jpg|jpeg|png|gif|svg|webp|ico|woff2|woff|ttf)$">
+    Header set Cache-Control "max-age=31536000, public, immutable"
+  </FilesMatch>
+
+  # Explicit Byte Range acceptance for smooth seekable video playback
+  Header set Accept-Ranges "bytes"
+
+  # Correct MIME Type for MP4 video
+  <FilesMatch "\.mp4$">
+    Header set Content-Type "video/mp4"
+  </FilesMatch>
+</IfModule>
+
+# Prevent server-side compression from interfering with binary video streams
+<IfModule mod_deflate.c>
+  SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|mp4|webm)$ no-gzip dont-vary
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType video/mp4 .mp4
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+</IfModule>
