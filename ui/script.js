@@ -3247,20 +3247,12 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => { entryGate.hidden = true; }, 300);
       }
 
-      // If video already buffered and playing muted, just unmute
-      if (!video.paused && video.currentTime > 0) {
-        video.muted = false;
-        video.volume = 1;
-        syncMuteUI(false);
-        hideSoundPrompt();
-        // Re-check: some browsers silently re-mute
-        setTimeout(() => {
-          if (video.muted) { syncMuteUI(true); showSoundPrompt(); }
-        }, 80);
-      } else {
-        // Not yet playing — start with unmute attempt
-        playVideo(true);
-      }
+      // Always reset to 0 and play fresh — user must see video from the start
+      try { video.pause(); } catch (_) {}
+      try { video.currentTime = 0; } catch (_) {}
+
+      // Now play (muted first, then try unmute after gesture)
+      playVideo(true);
     }
 
     // ── Keyboard ─────────────────────────────────────────────────────────────
@@ -3324,32 +3316,39 @@ document.addEventListener('DOMContentLoaded', () => {
     const sourceEl = video.querySelector('source');
     if (sourceEl) sourceEl.addEventListener('error', closeSplash);
 
-    // ── Auto-start: begin muted buffering immediately ─────────────────────────
-    // Video has `autoplay muted` in HTML → browser starts buffering instantly.
-    // We wait for canplay (enough data) then start watchdog.
-    // If entry gate exists, video plays muted silently behind the gate.
-    if (video.readyState >= 3) {
-      // Already buffered (e.g. cached from previous visit)
-      if (!entryGate) playVideo(true);
-      else { video.play().catch(() => {}); startWatchdog(); }
-    } else {
-      video.addEventListener('canplay', function onCanPlay() {
-        video.removeEventListener('canplay', onCanPlay);
-        if (dismissed) return;
-        if (!entryGate) {
-          playVideo(true);
-        } else {
-          // Start muted playback silently behind gate so it's ready when user taps
-          video.play().catch(() => {});
-          // Don't start watchdog yet — start it on enterWithSound()
+    // ── Auto-start: buffer silently, but DON'T advance video while gate shows ──
+    // Strategy: pause video immediately once it starts playing behind the gate.
+    // This keeps it buffered but at currentTime=0 so user always sees from start.
+    // When user taps "Enter" → reset to 0 → play with sound → start watchdog.
+    if (entryGate) {
+      // Pause immediately if autoplay fires behind gate
+      const pauseOnAutoplay = () => {
+        if (!entered && !dismissed) {
+          video.pause();
+          video.currentTime = 0;
         }
-      }, { once: true });
+      };
+      video.addEventListener('play', pauseOnAutoplay, { once: true });
 
-      // Fallback: if canplay never fires in 5s, start anyway
-      setTimeout(() => {
-        if (dismissed || entered) return;
-        if (!entryGate) playVideo(true);
-      }, 5000);
+      // Also handle if already playing (readyState >= 3)
+      if (!video.paused) {
+        video.pause();
+        try { video.currentTime = 0; } catch (_) {}
+      }
+    } else {
+      // No gate — start playing immediately
+      if (video.readyState >= 3) {
+        playVideo(true);
+      } else {
+        video.addEventListener('canplay', function onCanPlay() {
+          video.removeEventListener('canplay', onCanPlay);
+          if (dismissed) return;
+          playVideo(true);
+        }, { once: true });
+        setTimeout(() => {
+          if (!dismissed && !entered) playVideo(true);
+        }, 5000);
+      }
     }
   }
 });

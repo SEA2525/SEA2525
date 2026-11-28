@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AURA ENGLISH ATELIER — 3D ALPHABET LIQUID-SPLASH SYSTEM
+   AURA ENGLISH ACADEMY — 3D ALPHABET LIQUID-SPLASH SYSTEM
    Typography: Fraunces (Editorial Display) + Plus Jakarta Sans 900 + BJCree
    Pure Clean White Background • Interactive 3D Clay Letter Toss & Splashes
    ========================================================================== */
@@ -527,7 +527,7 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 /* Metallic Shimmer for the italic word */
 
 /* ═══════════════════════════════════════════════════════════════════════
-   PREMIUM 3-LINE ATELIER STATEMENT — Compact Height Edition
+   PREMIUM 3-LINE ACADEMY STATEMENT — Compact Height Edition
    ═══════════════════════════════════════════════════════════════════════ */
 
 .hero-compact-statement {
@@ -1225,19 +1225,19 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 .title-halo-line,
 .learn-halo-line {
   display: block;
-  height: 7.5px;
-  background: linear-gradient(90deg, transparent, #009DC4 12%, #22d3ee 50%, #009DC4 88%, transparent);
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #009DC4 15%, #22d3ee 50%, #009DC4 85%, transparent);
   background-size: 100% 100%;
-  margin: 1.15rem auto 0;
+  margin: 0.85rem auto 0;
   border-radius: 9999px;
-  box-shadow: 0 0 28px rgba(0, 157, 196, 0.85), 0 0 10px rgba(34, 211, 238, 0.95);
+  box-shadow: 0 0 12px rgba(0, 157, 196, 0.65), 0 0 5px rgba(34, 211, 238, 0.8);
   width: 0 !important;
   opacity: 0 !important;
   transform: scaleX(0.1);
   transform-origin: center center;
-  transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
-              opacity 0.6s ease 0.12s,
-              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+  transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+              opacity 0.5s ease 0.12s,
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
   will-change: width, opacity, transform;
 }
 
@@ -1246,14 +1246,14 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 1.05rem;
+  margin-top: 0.85rem;
   width: 0 !important;
   opacity: 0 !important;
   transform: scaleX(0.1);
   transform-origin: center center;
-  transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
-              opacity 0.6s ease 0.12s,
-              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+  transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+              opacity 0.5s ease 0.12s,
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
   will-change: width, opacity, transform;
 }
 
@@ -1262,14 +1262,14 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 .about-header-block.revealed .title-halo-line,
 .learn-header-center.revealed .learn-halo-line,
 .section-learn.revealed .learn-halo-line {
-  width: 620px !important;
-  max-width: 95% !important;
+  width: 140px !important;
+  max-width: 80% !important;
   opacity: 1 !important;
   transform: scaleX(1);
 }
 
 .contact-title-wrap.revealed .contact-wave-visual-wrap {
-  width: 380px !important;
+  width: 140px !important;
   opacity: 1 !important;
   transform: scaleX(1);
 }
@@ -1297,15 +1297,18 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 @media (max-width: 768px) {
   .title-halo-line,
   .learn-halo-line {
-    height: 6px;
+    height: 2.5px;
   }
   .courses-header-block.revealed .title-halo-line,
   .impacts-header-block.revealed .title-halo-line,
   .about-header-block.revealed .title-halo-line,
   .learn-header-center.revealed .learn-halo-line,
   .section-learn.revealed .learn-halo-line {
-    width: 320px !important;
-    max-width: 88% !important;
+    width: 100px !important;
+    max-width: 75% !important;
+  }
+  .contact-title-wrap.revealed .contact-wave-visual-wrap {
+    width: 100px !important;
   }
 }
 
