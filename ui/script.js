@@ -3220,12 +3220,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // Condition 2: Detect playback stall / freeze
         if (Math.abs(cur - lastTime) < 0.05) {
           freezeCount++;
-          // If frozen for 1.2s (6 ticks) while entered, attempt auto-play nudge
-          if (freezeCount === 6 || freezeCount === 16) {
-            video.play().catch(() => {});
-          }
-          // If stuck on the exact same frame for 6.0s (30 ticks) -> fail-safe close so user is never stuck
-          if (freezeCount >= 30) {
+          // If stuck on the exact same frame for 4.0s (20 ticks) -> fail-safe close so user is never stuck
+          if (freezeCount >= 20) {
             closeSplash();
             return;
           }
@@ -3283,14 +3279,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (dismissed || entered) return;
       entered = true;
 
-      startVideoWithSound(true);
+      startVideoWithSound(false);
       splashScreen.classList.remove('splash-gate-active');
 
       if (entryGate) {
         entryGate.classList.add('gate-exiting');
         setTimeout(() => {
           entryGate.hidden = true;
-        }, 360);
+        }, 300);
       }
     }
 
@@ -3362,13 +3358,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sourceEl) {
       sourceEl.addEventListener('error', closeSplash);
     }
-
-    video.addEventListener('stalled', () => {
-      if (!dismissed && entered) video.play().catch(() => {});
-    });
-    video.addEventListener('waiting', () => {
-      if (!dismissed && entered) video.play().catch(() => {});
-    });
 
     // If no entry gate, start watchdog directly
     if (!entryGate) {
