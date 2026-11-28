@@ -4063,6 +4063,21 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   text-align: center;
 }
 
+.footer-email-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: #009DC4;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-email-link:hover {
+  color: #007799;
+  text-decoration: underline;
+}
+
 .footer-bottom-bar {
   display: flex;
   align-items: center;
