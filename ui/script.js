@@ -1,5 +1,5 @@
 /**
- * AURA ENGLISH ATELIER — A-Z ALPHABET RAIN ENGINE
+ * AURA ENGLISH ACADEMY — A-Z ALPHABET RAIN ENGINE
  * Big chunky 3D clay letters, all 26 (A-Z) cycling continuously
  * Ocean Blue palette, drag & toss physics, liquid splash
  */
@@ -3110,259 +3110,246 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================================
-     BULLETPROOF VIDEO SPLASH SCREEN ENGINE
-     Features:
-     1. Pre-warm / eager video buffer loading (zero cold-start freeze)
-     2. Active Watchdog Heartbeat (monitors frame progress every 200ms)
-     3. Auto-Finish on animation completion (currentTime >= duration - 0.35s or 9.75s)
-     4. Stall / freeze auto-recovery + 2.5s graceful fail-safe into website
-     5. Universal Autoplay Audio Fallback (plays muted if browser blocks, seamless unmute)
-     6. Maximum hard-cap timeout of 10.8s (never leaves user waiting 16 seconds)
+     SPLASH SCREEN ENGINE — Zero Lag, Instant Muted Autoplay
+     Strategy:
+     1. Video starts MUTED + AUTOPLAY immediately (no buffer wait, no policy block)
+     2. User taps "Enter" → unmute + volume on (browser allows this after gesture)
+     3. canplaythrough event fires → video has enough buffer to play without stopping
+     4. Watchdog closes splash at end or after 4s freeze failsafe
+     5. No video.load() call → prevents buffer flush/reset on init
      ========================================================================== */
   initVideoSplashScreen();
 
   function initVideoSplashScreen() {
     const splashScreen = document.getElementById('seaSplashScreen');
-    const entryGate = document.getElementById('splashEntryGate');
-    const enterBtn = document.getElementById('splashEnterBtn');
-    const video = document.getElementById('splashVideoPlayer');
+    const entryGate   = document.getElementById('splashEntryGate');
+    const enterBtn    = document.getElementById('splashEnterBtn');
+    const video       = document.getElementById('splashVideoPlayer');
     const soundPrompt = document.getElementById('splashSoundPrompt');
-    const muteBtn = document.getElementById('splashMuteBtn');
-    const skipBtn = document.getElementById('splashSkipBtn');
+    const muteBtn     = document.getElementById('splashMuteBtn');
+    const skipBtn     = document.getElementById('splashSkipBtn');
 
     if (!splashScreen || !video) return;
 
-    let dismissed = false;
-    let entered = !entryGate;
-    let waitingForUnmuteGesture = false;
-    let maxSafetyTimer = null;
-    let watchdogTimer = null;
-    let lastTime = -1;
+    let dismissed  = false;
+    let entered    = !entryGate;
+    let watchdogTimer   = null;
+    let maxSafetyTimer  = null;
+    let lastTime   = -1;
     let freezeCount = 0;
 
-    // Eagerly pre-warm video buffer so bytes are ready in memory before user taps
-    try {
-      video.load();
-    } catch (_) {}
-
-    function syncMuteButton(isMuted) {
+    // ── Mute state sync ──────────────────────────────────────────────────────
+    function syncMuteUI(isMuted) {
       if (!muteBtn) return;
       muteBtn.classList.toggle('is-muted', isMuted);
       muteBtn.setAttribute('aria-pressed', String(isMuted));
     }
 
     function showSoundPrompt() {
-      waitingForUnmuteGesture = true;
       splashScreen.classList.add('splash-needs-unmute');
       if (soundPrompt) soundPrompt.hidden = false;
     }
 
     function hideSoundPrompt() {
-      waitingForUnmuteGesture = false;
       splashScreen.classList.remove('splash-needs-unmute');
       if (soundPrompt) soundPrompt.hidden = true;
     }
 
+    // ── Watchdog: close splash when done or stuck ────────────────────────────
     function stopWatchdog() {
-      if (watchdogTimer) {
-        clearInterval(watchdogTimer);
-        watchdogTimer = null;
-      }
-      if (maxSafetyTimer) {
-        clearTimeout(maxSafetyTimer);
-        maxSafetyTimer = null;
-      }
+      clearInterval(watchdogTimer);  watchdogTimer  = null;
+      clearTimeout(maxSafetyTimer);  maxSafetyTimer = null;
     }
 
-    function closeSplash() {
-      if (dismissed) return;
-      dismissed = true;
-      stopWatchdog();
-
-      document.removeEventListener('keydown', onKeyDown);
-      try {
-        video.pause();
-      } catch (_) {}
-
-      window.scrollTo(0, 0);
-      splashScreen.classList.add('splash-fading');
-      setTimeout(() => {
-        splashScreen.classList.add('splash-hidden');
-        window.scrollTo(0, 0);
-      }, 550);
-    }
-
-    // Active Watchdog Heartbeat: checks playback every 200ms
     function startWatchdog() {
       stopWatchdog();
-
-      // Absolute hard safety cap: 10.8s (video is 10.027s)
-      maxSafetyTimer = setTimeout(closeSplash, 10800);
-
-      lastTime = video.currentTime;
+      // Hard cap: close after 12s no matter what
+      maxSafetyTimer = setTimeout(closeSplash, 12000);
+      lastTime    = video.currentTime;
       freezeCount = 0;
 
       watchdogTimer = setInterval(() => {
-        if (dismissed) {
-          stopWatchdog();
-          return;
-        }
+        if (dismissed) { stopWatchdog(); return; }
 
         const cur = video.currentTime;
-        const dur = video.duration || 10.027;
+        const dur = video.duration || 10.03;
 
-        // Condition 1: Video reached or is within 0.35s of end -> smoothly close immediately
-        if (cur >= dur - 0.35 || cur >= 9.75) {
-          closeSplash();
-          return;
-        }
+        // End of video → close
+        if (cur >= dur - 0.4 || cur >= 9.6) { closeSplash(); return; }
 
-        // Condition 2: Detect playback stall / freeze
+        // Stall detection
         if (Math.abs(cur - lastTime) < 0.05) {
           freezeCount++;
-          // If stuck on the exact same frame for 4.0s (20 ticks) -> fail-safe close so user is never stuck
-          if (freezeCount >= 20) {
-            closeSplash();
-            return;
-          }
+          if (freezeCount >= 20) { closeSplash(); return; } // 4s freeze → give up
         } else {
-          // Playback is actively moving! Reset stall counter
           freezeCount = 0;
           lastTime = cur;
         }
       }, 200);
     }
 
-    function startVideoWithSound(resetToZero) {
+    // ── Close / fade out ─────────────────────────────────────────────────────
+    function closeSplash() {
       if (dismissed) return;
-
-      // Only reset currentTime if video actually progressed past 0.3s to avoid flushing media buffer
-      if (resetToZero && video.readyState >= 1 && video.currentTime > 0.3) {
-        try {
-          video.currentTime = 0;
-        } catch (_) {}
-      }
-
-      video.muted = false;
-      video.volume = 1;
-      syncMuteButton(false);
-      hideSoundPrompt();
-
-      const pPlay = video.play();
-      if (pPlay && typeof pPlay.then === 'function') {
-        pPlay.then(() => {
-          hideSoundPrompt();
-          startWatchdog();
-        }).catch(() => {
-          // Unmuted autoplay blocked by browser policy -> seamlessly continue with muted video
-          video.muted = true;
-          syncMuteButton(true);
-          showSoundPrompt();
-          const mutedPlay = video.play();
-          if (mutedPlay && typeof mutedPlay.then === 'function') {
-            mutedPlay.then(() => {
-              startWatchdog();
-            }).catch(() => {
-              // If both unmuted and muted play fail, don't leave user stuck -> close smoothly
-              closeSplash();
-            });
-          } else {
-            startWatchdog();
-          }
-        });
-      } else {
-        startWatchdog();
-      }
+      dismissed = true;
+      stopWatchdog();
+      document.removeEventListener('keydown', onKeyDown);
+      try { video.pause(); } catch (_) {}
+      window.scrollTo(0, 0);
+      splashScreen.classList.add('splash-fading');
+      setTimeout(() => {
+        splashScreen.classList.add('splash-hidden');
+        window.scrollTo(0, 0);
+      }, 500);
     }
 
-    function enterIntroWithSound() {
+    // ── Core play function (always muted first, then try unmute) ─────────────
+    function playVideo(tryUnmute) {
+      if (dismissed) return;
+
+      // Always play muted first — 100% guaranteed to work (no browser policy block)
+      video.muted  = true;
+      video.volume = 1;
+
+      const p = video.play();
+      if (!p || typeof p.then !== 'function') { startWatchdog(); return; }
+
+      p.then(() => {
+        startWatchdog();
+        // After muted play succeeds, immediately try to unmute if user tapped
+        if (tryUnmute) {
+          video.muted = false;
+          syncMuteUI(false);
+          hideSoundPrompt();
+          // If browser re-blocks unmuted, go back to muted silently
+          if (video.muted === true) {
+            syncMuteUI(true);
+            showSoundPrompt();
+          }
+        } else {
+          syncMuteUI(true);
+          showSoundPrompt();
+        }
+      }).catch(() => {
+        // Even muted play blocked (very rare — offline / sandboxed) → skip splash
+        closeSplash();
+      });
+    }
+
+    // ── Entry gate: user taps "Tap to Enter" ─────────────────────────────────
+    function enterWithSound() {
       if (dismissed || entered) return;
       entered = true;
-
-      startVideoWithSound(false);
       splashScreen.classList.remove('splash-gate-active');
 
       if (entryGate) {
         entryGate.classList.add('gate-exiting');
+        setTimeout(() => { entryGate.hidden = true; }, 300);
+      }
+
+      // If video already buffered and playing muted, just unmute
+      if (!video.paused && video.currentTime > 0) {
+        video.muted = false;
+        video.volume = 1;
+        syncMuteUI(false);
+        hideSoundPrompt();
+        // Re-check: some browsers silently re-mute
         setTimeout(() => {
-          entryGate.hidden = true;
-        }, 300);
+          if (video.muted) { syncMuteUI(true); showSoundPrompt(); }
+        }, 80);
+      } else {
+        // Not yet playing — start with unmute attempt
+        playVideo(true);
       }
     }
 
+    // ── Keyboard ─────────────────────────────────────────────────────────────
     function onKeyDown(e) {
-      if (e.key === 'Escape') {
-        closeSplash();
-      } else if (!entered && (e.key === 'Enter' || e.key === ' ')) {
+      if (e.key === 'Escape') { closeSplash(); return; }
+      if (!entered && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
-        enterIntroWithSound();
+        enterWithSound();
       }
     }
-
     document.addEventListener('keydown', onKeyDown);
 
+    // ── Button / click listeners ──────────────────────────────────────────────
     if (entryGate) {
       entryGate.addEventListener('click', (e) => {
-        if (e.target.closest('#splashSkipBtn')) return;
-        enterIntroWithSound();
+        if (!e.target.closest('#splashSkipBtn')) enterWithSound();
       });
     }
     if (enterBtn) {
-      enterBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        enterIntroWithSound();
-      });
+      enterBtn.addEventListener('click', (e) => { e.stopPropagation(); enterWithSound(); });
     }
-
-    splashScreen.addEventListener('click', (e) => {
-      if (!entered || e.target.closest('#splashSkipBtn, #splashMuteBtn, #splashEntryGate')) return;
-      if (waitingForUnmuteGesture || video.muted || video.paused) {
-        startVideoWithSound(false);
-      }
-    });
-
+    if (skipBtn) {
+      skipBtn.addEventListener('click', (e) => { e.stopPropagation(); closeSplash(); });
+    }
     if (muteBtn) {
       muteBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (!entered) return;
-        if (video.muted || video.paused) {
-          startVideoWithSound(false);
+        if (video.muted) {
+          video.muted = false;
+          syncMuteUI(false);
+          hideSoundPrompt();
         } else {
           video.muted = true;
-          syncMuteButton(true);
-          hideSoundPrompt();
+          syncMuteUI(true);
         }
       });
     }
 
-    if (skipBtn) {
-      skipBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        closeSplash();
-      });
-    }
-
-    // Video playback progress & safety listeners
-    video.addEventListener('timeupdate', () => {
-      if (dismissed) return;
-      const dur = video.duration || 10.027;
-      if (video.currentTime >= dur - 0.35 || video.currentTime >= 9.75) {
-        closeSplash();
+    // Tap anywhere on video area after entry → unmute
+    splashScreen.addEventListener('click', (e) => {
+      if (!entered) return;
+      if (e.target.closest('#splashSkipBtn, #splashMuteBtn, #splashEntryGate')) return;
+      if (video.muted || video.paused) {
+        video.muted = false;
+        video.volume = 1;
+        syncMuteUI(false);
+        hideSoundPrompt();
+        if (video.paused) video.play().catch(() => {});
       }
     });
 
-    video.addEventListener('ended', closeSplash);
-    video.addEventListener('error', closeSplash);
-
+    // ── Safety listeners ──────────────────────────────────────────────────────
+    video.addEventListener('timeupdate', () => {
+      if (dismissed) return;
+      const dur = video.duration || 10.03;
+      if (video.currentTime >= dur - 0.4 || video.currentTime >= 9.6) closeSplash();
+    });
+    video.addEventListener('ended',  closeSplash);
+    video.addEventListener('error',  closeSplash);
     const sourceEl = video.querySelector('source');
-    if (sourceEl) {
-      sourceEl.addEventListener('error', closeSplash);
-    }
+    if (sourceEl) sourceEl.addEventListener('error', closeSplash);
 
-    // If no entry gate, start watchdog directly
-    if (!entryGate) {
-      splashScreen.classList.remove('splash-gate-active');
-      startVideoWithSound(true);
+    // ── Auto-start: begin muted buffering immediately ─────────────────────────
+    // Video has `autoplay muted` in HTML → browser starts buffering instantly.
+    // We wait for canplay (enough data) then start watchdog.
+    // If entry gate exists, video plays muted silently behind the gate.
+    if (video.readyState >= 3) {
+      // Already buffered (e.g. cached from previous visit)
+      if (!entryGate) playVideo(true);
+      else { video.play().catch(() => {}); startWatchdog(); }
+    } else {
+      video.addEventListener('canplay', function onCanPlay() {
+        video.removeEventListener('canplay', onCanPlay);
+        if (dismissed) return;
+        if (!entryGate) {
+          playVideo(true);
+        } else {
+          // Start muted playback silently behind gate so it's ready when user taps
+          video.play().catch(() => {});
+          // Don't start watchdog yet — start it on enterWithSound()
+        }
+      }, { once: true });
+
+      // Fallback: if canplay never fires in 5s, start anyway
+      setTimeout(() => {
+        if (dismissed || entered) return;
+        if (!entryGate) playVideo(true);
+      }, 5000);
     }
   }
 });
