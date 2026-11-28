@@ -337,41 +337,41 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   transition: transform 0.3s var(--ease-smooth);
 }
 
-/* 6 Symmetrical Points on the 440px Circular Orbit (Top-L, Top-R, Mid-R, Bottom-R, Bottom-L, Mid-L) */
+/* 6 Floating Cards Formed as an Elegant Semi-Circle (Upper Orbital Arc Formation) */
+.card-studio {
+  left: calc(50% - 215px);
+  top: calc(50% - 15px);
+  animation: floatCard6 6.8s ease-in-out infinite alternate 0.6s;
+}
+
 .card-fluency {
-  left: calc(50% - 130px);
-  top: calc(50% - 165px);
+  left: calc(50% - 160px);
+  top: calc(50% - 120px);
   animation: floatCard1 6s ease-in-out infinite alternate;
 }
 
+.card-vocabulary {
+  left: calc(50% - 92px);
+  top: calc(50% - 172px);
+  animation: floatCard5 5.8s ease-in-out infinite alternate 1.5s;
+}
+
+.card-speaking {
+  left: calc(50% + 92px);
+  top: calc(50% - 172px);
+  animation: floatCard4 7.2s ease-in-out infinite alternate 0.8s;
+}
+
 .card-grammar {
-  left: calc(50% + 130px);
-  top: calc(50% - 165px);
+  left: calc(50% + 160px);
+  top: calc(50% - 120px);
   animation: floatCard2 7s ease-in-out infinite alternate 1.2s;
 }
 
 .card-pronunciation {
   left: calc(50% + 215px);
-  top: 50%;
+  top: calc(50% - 15px);
   animation: floatCard3 6.5s ease-in-out infinite alternate 2.5s;
-}
-
-.card-speaking {
-  left: calc(50% + 130px);
-  top: calc(50% + 115px);
-  animation: floatCard4 7.2s ease-in-out infinite alternate 1.8s;
-}
-
-.card-vocabulary {
-  left: calc(50% - 130px);
-  top: calc(50% + 115px);
-  animation: floatCard5 5.8s ease-in-out infinite alternate 3.2s;
-}
-
-.card-studio {
-  left: calc(50% - 215px);
-  top: 50%;
-  animation: floatCard6 6.8s ease-in-out infinite alternate 0.6s;
 }
 
 @keyframes floatCard1 {
@@ -391,12 +391,12 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 
 @keyframes floatCard4 {
   0% { transform: translate(-50%, -50%); }
-  100% { transform: translate(-50%, calc(-50% + 7px)); }
+  100% { transform: translate(-50%, calc(-50% - 6px)); }
 }
 
 @keyframes floatCard5 {
   0% { transform: translate(-50%, -50%); }
-  100% { transform: translate(-50%, calc(-50% + 7px)); }
+  100% { transform: translate(-50%, calc(-50% - 6px)); }
 }
 
 @keyframes floatCard6 {
@@ -655,22 +655,22 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   animation: stmtFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both;
 }
 
-/* Command Flair Words — Metallic Cyan Shimmer Highlight */
+/* Command Flair Words — Normal match with surrounding text */
 .command-flair-word {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-weight: 700;
-  background: linear-gradient(135deg, #007a99 0%, #009DC4 40%, #0284c7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  padding: 0 0.08em;
-  filter: drop-shadow(0 1px 3px rgba(0, 157, 196, 0.2));
-  transition: filter 0.3s ease;
+  font-family: inherit !important;
+  font-style: normal !important;
+  font-weight: inherit !important;
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: inherit !important;
+  background-clip: unset !important;
+  color: inherit !important;
+  padding: 0 !important;
+  filter: none !important;
 }
 
 .command-flair-word:hover {
-  filter: drop-shadow(0 2px 8px rgba(0, 157, 196, 0.45));
+  filter: none !important;
 }
 
 /* Minimalist Luxury Action Buttons */
@@ -4004,16 +4004,16 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 .footer-col-heading::after {
   content: '';
   display: block;
-  height: 3.5px;
-  width: 75px;
+  height: 2.5px;
+  width: 55px;
   background: linear-gradient(90deg, transparent, #009DC4 15%, #22d3ee 50%, #009DC4 85%, transparent);
   border-radius: 9999px;
-  margin: 0.5rem auto 0;
-  box-shadow: 0 0 14px rgba(0, 157, 196, 0.7);
+  margin: 0.45rem auto 0;
+  box-shadow: 0 0 12px rgba(0, 157, 196, 0.55);
 }
 
 .footer-links-col:last-child .footer-col-heading::after {
-  width: 95px;
+  width: 75px;
 }
 
 .footer-nav-list {
