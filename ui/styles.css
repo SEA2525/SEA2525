@@ -2657,7 +2657,7 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 /* Living Coral Caustics & Ambient Light — Fixed & Completely Stable */
 .coral-caustics-layer {
   position: absolute;
-  inset: 0;
+  inset: -3px 0 0 0;
   background: radial-gradient(ellipse at 25% 30%, rgba(34, 211, 238, 0.12) 0%, transparent 55%),
               radial-gradient(ellipse at 75% 65%, rgba(255, 107, 107, 0.09) 0%, transparent 55%),
               radial-gradient(ellipse at 50% 15%, rgba(0, 157, 196, 0.08) 0%, transparent 45%);
