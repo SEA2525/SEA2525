@@ -1241,12 +1241,12 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 .title-halo-line,
 .learn-halo-line {
   display: block;
-  height: 5.5px;
-  background: linear-gradient(90deg, transparent, #009DC4 15%, #22d3ee 50%, #009DC4 85%, transparent);
+  height: 7.5px;
+  background: linear-gradient(90deg, transparent, #009DC4 12%, #22d3ee 50%, #009DC4 88%, transparent);
   background-size: 100% 100%;
-  margin: 1rem auto 0;
+  margin: 1.15rem auto 0;
   border-radius: 9999px;
-  box-shadow: 0 0 20px rgba(0, 157, 196, 0.75), 0 0 8px rgba(34, 211, 238, 0.9);
+  box-shadow: 0 0 28px rgba(0, 157, 196, 0.85), 0 0 10px rgba(34, 211, 238, 0.95);
   width: 0 !important;
   opacity: 0 !important;
   transform: scaleX(0.1);
@@ -1262,7 +1262,7 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 0.95rem;
+  margin-top: 1.05rem;
   width: 0 !important;
   opacity: 0 !important;
   transform: scaleX(0.1);
@@ -1278,14 +1278,14 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 .about-header-block.revealed .title-halo-line,
 .learn-header-center.revealed .learn-halo-line,
 .section-learn.revealed .learn-halo-line {
-  width: 420px !important;
-  max-width: 90% !important;
+  width: 620px !important;
+  max-width: 95% !important;
   opacity: 1 !important;
   transform: scaleX(1);
 }
 
 .contact-title-wrap.revealed .contact-wave-visual-wrap {
-  width: 320px !important;
+  width: 380px !important;
   opacity: 1 !important;
   transform: scaleX(1);
 }
@@ -1311,13 +1311,17 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
 }
 
 @media (max-width: 768px) {
+  .title-halo-line,
+  .learn-halo-line {
+    height: 6px;
+  }
   .courses-header-block.revealed .title-halo-line,
   .impacts-header-block.revealed .title-halo-line,
   .about-header-block.revealed .title-halo-line,
   .learn-header-center.revealed .learn-halo-line,
   .section-learn.revealed .learn-halo-line {
-    width: 280px !important;
-    max-width: 85% !important;
+    width: 320px !important;
+    max-width: 88% !important;
   }
 }
 
