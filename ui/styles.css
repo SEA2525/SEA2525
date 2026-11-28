@@ -337,40 +337,40 @@ p, .course-mentor-line, .courses-desc, .about-hero-description, .reader-body-cop
   transition: transform 0.3s var(--ease-smooth);
 }
 
-/* 6 Floating Cards Formed as an Elegant Semi-Circle (Upper Orbital Arc Formation) */
+/* 6 Floating Cards Formed as an Elegant Semi-Circle (Equal Spacing along Upper Orbital Arc) */
 .card-studio {
-  left: calc(50% - 215px);
-  top: calc(50% - 15px);
+  left: calc(50% - 235px);
+  top: calc(50% - 50px);
   animation: floatCard6 6.8s ease-in-out infinite alternate 0.6s;
 }
 
 .card-fluency {
-  left: calc(50% - 160px);
-  top: calc(50% - 120px);
+  left: calc(50% - 199px);
+  top: calc(50% - 134px);
   animation: floatCard1 6s ease-in-out infinite alternate;
 }
 
 .card-vocabulary {
-  left: calc(50% - 92px);
-  top: calc(50% - 172px);
+  left: calc(50% - 101px);
+  top: calc(50% - 218px);
   animation: floatCard5 5.8s ease-in-out infinite alternate 1.5s;
 }
 
 .card-speaking {
-  left: calc(50% + 92px);
-  top: calc(50% - 172px);
+  left: calc(50% + 101px);
+  top: calc(50% - 218px);
   animation: floatCard4 7.2s ease-in-out infinite alternate 0.8s;
 }
 
 .card-grammar {
-  left: calc(50% + 160px);
-  top: calc(50% - 120px);
+  left: calc(50% + 199px);
+  top: calc(50% - 134px);
   animation: floatCard2 7s ease-in-out infinite alternate 1.2s;
 }
 
 .card-pronunciation {
-  left: calc(50% + 215px);
-  top: calc(50% - 15px);
+  left: calc(50% + 235px);
+  top: calc(50% - 50px);
   animation: floatCard3 6.5s ease-in-out infinite alternate 2.5s;
 }
 
