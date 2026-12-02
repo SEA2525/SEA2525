@@ -50,7 +50,18 @@
       <nav class="nav-links-cluster">
         <a href="#" class="nav-link-item active" id="navLinkHome">Home</a>
         <a href="#coursesSection" class="nav-link-item" id="navLinkCourses">Courses</a>
-        <a href="#impactSection" class="nav-link-item" id="navLinkImpacts">Gallery & Testimonials</a>
+        <div class="nav-dropdown-wrap" id="impactDropdownWrap">
+          <button type="button" class="nav-link-item nav-dropdown-trigger" id="navLinkImpacts" aria-haspopup="true" aria-expanded="false">
+            <span>Our Impacts</span>
+            <svg class="nav-caret-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="nav-dropdown-menu" id="impactDropdownMenu" role="menu">
+            <a href="#galleryCoverflowStage" class="nav-dropdown-item" role="menuitem">Galleries</a>
+            <a href="#testimonialsSubSection" class="nav-dropdown-item" role="menuitem">Testimonials</a>
+          </div>
+        </div>
         <a href="#learnSection" class="nav-link-item" id="navLinkBlogs">Blogs</a>
         <a href="#aboutSection" class="nav-link-item" id="navLinkAbout">About Us</a>
       </nav>
@@ -534,7 +545,7 @@
           <span class="title-halo-line" id="headerHaloLine"></span>
         </h2>
         <p class="courses-desc" id="coursesDesc">
-          Curated studio cohorts designed to build <span class="courses-editorial-accent">effortless fluency</span>, <span class="courses-editorial-accent">fearless stage presence</span>, and <span class="courses-editorial-accent">executive authority</span>.
+          Curated studio cohorts designed to build effortless fluency, fearless stage presence, and executive authority.
         </p>
       </div>
 
@@ -661,7 +672,7 @@
           <div class="card-content-body">
             <span class="card-floating-badge">General / Open</span>
             <div class="card-headline-row">
-              <h3 class="course-name">English Communication</h3>
+              <h3 class="course-name">English<br>Communication</h3>
             </div>
             <p class="course-mentor-line">Practical spoken English, grammar mastery, everyday conversational fluency, and confidence building.</p>
             <button class="btn-view-course btn-solid-dark" data-course="english_communication" type="button">
@@ -712,7 +723,7 @@
           <div class="card-content-body">
             <span class="card-floating-badge badge-featured">Adults • Executive</span>
             <div class="card-headline-row">
-              <h3 class="course-name">Global Currents</h3>
+              <h3 class="course-name">Global<br>Currents</h3>
             </div>
             <p class="course-mentor-line">Tailored English Communication, business English and accent training for workplace and everyday success.</p>
             <button class="btn-view-course btn-solid-dark" data-course="global_currents" type="button">
@@ -759,15 +770,19 @@
 
     <div class="impacts-container">
       
-      <!-- Master Section Header: GALLERY & TESTIMONIALS -->
+      <!-- Master Section Header: OUR IMPACTS -->
       <div class="impacts-header-block">
+        <div class="impact-backdrop-watermark" aria-hidden="true">OUR IMPACTS</div>
         <h2 class="gallery-big-heading">
-          Gallery &amp; <span class="ocean-text-accent">Testimonials</span>
-          <span class="title-halo-line"></span>
+          OUR <span class="ocean-text-accent">IMPACTS</span>
         </h2>
-        <p class="master-subheading">
-          Witness spontaneous fluency in action. Explore our boutique studio immersion in Pallavaram, watch live student speech reels, and discover heartfelt parent transformations.
+        <p class="master-subheading" style="margin-top: 1.5rem;">
+          Step inside our academy to witness confident speakers in action and hear directly from parents and learners whose voices have been transformed.
         </p>
+        <h3 class="gallery-big-heading" style="margin-top: 3.5rem; margin-bottom: -1.25rem; font-size: clamp(2.1rem, 3.5vw, 2.9rem) !important;">
+          Galleries
+          <span class="title-halo-line"></span>
+        </h3>
       </div>
 
       <!-- ====================================================================
@@ -961,6 +976,12 @@
       <div class="sub-section-container sub-testimonials-section" id="testimonialsSubSection">
         
         <div class="dribbble-testimonials-board">
+          <div class="impacts-header-block revealed" style="margin-bottom: 1.5rem;">
+            <h2 class="gallery-big-heading">
+              Testimonials
+              <span class="title-halo-line"></span>
+            </h2>
+          </div>
           
           <!-- Top Floating Pill Badge -->
           <div class="dribbble-badge-wrap">
@@ -1300,7 +1321,7 @@
               What if learning English didn't always mean textbooks and desks? Discover how children at Sea Global Academy explore nature, ask questions, and build natural spoken communication through real-life experiences.
             </p>
             <a href="#learnSection" class="learn-card-link" data-article="realLife">
-              <span>READ ESSAY</span>
+              <span>READ ARTICLE</span>
               <span class="link-arrow">→</span>
             </a>
           </div>
@@ -1333,7 +1354,7 @@
           <div class="learn-img-wrapper">
             <span class="learn-floating-badge badge-masterclass">Explore • Experience • Express</span>
             <img 
-              src="blog-children-gardening.jpg?v=3" 
+              src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" 
               alt="Hands-on outdoor exploration building child communication and confidence" 
               class="learn-card-img"
               loading="lazy" decoding="async">
@@ -1344,7 +1365,7 @@
               Through observation, vocabulary, storytelling, and practical outdoor tasks, children connect words to real life. Because learning a language isn't just knowing the right words — it’s knowing how to use them with confidence.
             </p>
             <a href="#learnSection" class="learn-card-link" data-article="curiosity">
-              <span>EXPLORE</span>
+              <span>READ ARTICLE</span>
               <span class="link-arrow">→</span>
             </a>
           </div>
@@ -1404,7 +1425,7 @@
           data-tab="trainer"
         >
           <span class="switch-icon">🎙️</span>
-          <span class="switch-text">The Master Trainer</span>
+          <span class="switch-text">About Trainer</span>
         </button>
       </div>
 
@@ -1510,7 +1531,7 @@
         <div class="contact-left-col">
           <h3 class="contact-bold-kicker">DON'T BE SHY</h3>
           <p class="contact-sub-statement">
-            Feel free to get in touch with me. I am always open to discussing new batches, public speaking aspirations, or custom studio cohorts to be part of your speech journey.
+            We welcome inquiries regarding upcoming cohorts, personalized fluency coaching, and tailored communication programs designed to support your learning goals.
           </p>
 
           <div class="contact-channels-stack">
@@ -1562,18 +1583,10 @@
               <input type="text" id="contactFullName" placeholder="Enter your Name" required>
             </div>
             <div class="minimal-input-field">
-              <input type="email" id="contactEmail" placeholder="Enter a valid email address" required>
+              <input type="text" id="contactEmail" placeholder="Enter a valid email address or phone number" required>
             </div>
             <div class="minimal-input-field">
               <textarea id="contactMessage" rows="5" placeholder="Enter your message" required></textarea>
-            </div>
-
-            <div class="minimal-checkbox-row">
-              <label class="custom-check-wrap">
-                <input type="checkbox" id="termsCheck" required checked>
-                <span class="check-box-visual"></span>
-                <span class="check-label-text">I accept the <a href="#" class="terms-link">Terms of Service</a></span>
-              </label>
             </div>
 
             <button type="submit" class="btn-minimal-submit" id="contactSubmitBtn">
@@ -1646,22 +1659,28 @@
           <div class="footer-tagline-pill">
             <span>An Ocean Of Global English</span>
           </div>
-          <p class="footer-brand-manifesto">
-            Chennai’s premier boutique academy for spoken English fluency, acoustic phonetics, and refined global accents.
-          </p>
-        </div>
-
-        <div class="footer-links-col">
-          <h4 class="footer-col-heading">Programs</h4>
-          <ul class="footer-nav-list">
-            <li><a href="#coursesSection">Little Ripples (Ages 8–10 / 8+)</a></li>
-            <li><a href="#coursesSection">Character Quest (Ages 10–12)</a></li>
-            <li><a href="#coursesSection">Stage &amp; Voice (School Students)</a></li>
-            <li><a href="#coursesSection">Accent Training (Age 5 &amp; Above)</a></li>
-            <li><a href="#coursesSection">English Communication (General / Open)</a></li>
-            <li><a href="#coursesSection">Business Communication (Professionals)</a></li>
-            <li><a href="#coursesSection">Global Currents (Adults)</a></li>
-          </ul>
+          <div class="footer-social-wrap">
+            <span class="footer-follow-label">Follow us on</span>
+            <div class="footer-social-icons">
+              <a href="https://wa.me/917418292525" target="_blank" rel="noopener noreferrer" class="footer-social-link social-wa" aria-label="Follow on WhatsApp">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.99c0 1.76.46 3.48 1.33 4.99L2 22l5.15-1.35a9.95 9.95 0 0 0 4.88 1.26h.01c5.52 0 9.99-4.47 9.99-9.99C22.03 6.47 17.55 2 12.03 2zm5.81 14.15c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.62-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38.2 0 .4.01.57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+              </a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link social-ig" aria-label="Follow on Instagram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link social-yt" aria-label="Follow on YouTube">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.52 3.55 12 3.55 12 3.55s-7.52 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.86.5 9.38.5 9.38.5s7.52 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
         </div>
 
         <div class="footer-links-col">
@@ -1676,14 +1695,32 @@
         </div>
 
         <div class="footer-links-col">
-          <h4 class="footer-col-heading">Studio Address</h4>
+          <h4 class="footer-col-heading">Academy Address</h4>
           <address class="footer-address-block">
             Sathya’s English Academy (S.E.A)<br>
             No.10, Griffith 2nd Street, Issa Pallavaram<br>
-            Chennai - 600043, Tamil Nadu<br>
-            <a href="mailto:seaglobalenglish@gmail.com" class="footer-email-link">seaglobalenglish@gmail.com</a><br>
-            <strong>Direct: +91 74182 92525</strong>
+            Chennai - 600043, Tamil Nadu
           </address>
+        </div>
+
+        <div class="footer-links-col footer-map-col">
+          <h4 class="footer-col-heading">Location Map</h4>
+          <div class="footer-map-card">
+            <iframe
+              title="Sathya's English Academy Location Map"
+              src="https://www.google.com/maps?q=12.972803,80.145571&z=17&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+            <a
+              href="https://www.google.com/maps/place/12%C2%B058'22.1%22N+80%C2%B008'44.1%22E/@12.9729781,80.1455817,18z/data=!4m4!3m3!8m2!3d12.972803!4d80.145571?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-map-click-overlay"
+              aria-label="Open Sathya's English Academy location in Google Maps"
+            ></a>
+          </div>
         </div>
       </div>
 

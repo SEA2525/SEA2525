@@ -1468,6 +1468,40 @@ document.addEventListener('DOMContentLoaded', () => {
   const navLinkCourses = document.getElementById('navLinkCourses');
   const navLinkBlogs = document.getElementById('navLinkBlogs');
   const navLinkImpacts = document.getElementById('navLinkImpacts');
+  const impactDropdownWrap = document.getElementById('impactDropdownWrap');
+  const impactDropdownMenu = document.getElementById('impactDropdownMenu');
+
+  if (navLinkImpacts && impactDropdownWrap) {
+    navLinkImpacts.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const isOpen = impactDropdownWrap.classList.toggle('is-open');
+      navLinkImpacts.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    if (impactDropdownMenu) {
+      impactDropdownMenu.querySelectorAll('.nav-dropdown-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          impactDropdownWrap.classList.remove('is-open');
+          navLinkImpacts.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!impactDropdownWrap.contains(e.target)) {
+        impactDropdownWrap.classList.remove('is-open');
+        navLinkImpacts.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        impactDropdownWrap.classList.remove('is-open');
+        navLinkImpacts.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
   const navLinkAbout = document.getElementById('navLinkAbout');
   const coursesSection = document.getElementById('coursesSection');
   const impactSection = document.getElementById('impactSection');
@@ -1651,6 +1685,63 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnAboutTrainer = document.getElementById('btnAboutTrainer');
   const panelAboutAtelier = document.getElementById('panelAboutAtelier');
   const panelAboutTrainer = document.getElementById('panelAboutTrainer');
+  const aboutSectionEl = document.getElementById('aboutSection');
+
+  // Prepare line-by-line typing transition for both About Academy & About Trainer
+  [panelAboutAtelier, panelAboutTrainer].forEach((panel) => {
+    if (!panel) return;
+    const lead = panel.querySelector('.about-main-lead');
+    if (lead && !lead.dataset.fullText) {
+      lead.dataset.fullText = lead.textContent.replace(/\s+/g, ' ').trim();
+      lead.textContent = '';
+    }
+  });
+
+  function typeAboutLead(panel) {
+    if (!panel) return;
+    const lead = panel.querySelector('.about-main-lead');
+    if (!lead || !lead.dataset.fullText) return;
+
+    if (panel._typeTimer) {
+      clearInterval(panel._typeTimer);
+      panel._typeTimer = null;
+    }
+
+    const fullText = lead.dataset.fullText;
+    let idx = 0;
+    lead.innerHTML = '<span class="about-typing-cursor" aria-hidden="true"></span>';
+
+    panel._typeTimer = setInterval(() => {
+      idx += 2;
+      if (idx >= fullText.length) {
+        clearInterval(panel._typeTimer);
+        panel._typeTimer = null;
+        lead.textContent = fullText;
+        return;
+      }
+      lead.textContent = fullText.slice(0, idx);
+      const cursor = document.createElement('span');
+      cursor.className = 'about-typing-cursor';
+      cursor.setAttribute('aria-hidden', 'true');
+      lead.appendChild(cursor);
+    }, 24);
+  }
+
+  if (aboutSectionEl && 'IntersectionObserver' in window) {
+    let wasAboutVisible = false;
+    const aboutTypingObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !wasAboutVisible) {
+          wasAboutVisible = true;
+          const activePanel = document.querySelector('.about-panel.active') || panelAboutAtelier;
+          typeAboutLead(activePanel);
+        } else if (!entry.isIntersecting) {
+          wasAboutVisible = false;
+        }
+      });
+    }, { threshold: 0.08 });
+    aboutTypingObserver.observe(aboutSectionEl);
+  }
 
   function switchAboutTab(tabName) {
     if (tabName === 'trainer') {
@@ -1666,6 +1757,7 @@ document.addEventListener('DOMContentLoaded', () => {
         panelAboutTrainer.classList.add('active');
         const hb = panelAboutTrainer.querySelector('.about-header-block');
         if (hb) hb.classList.add('revealed');
+        typeAboutLead(panelAboutTrainer);
       }
       if (panelAboutAtelier) panelAboutAtelier.classList.remove('active');
     } else {
@@ -1681,6 +1773,7 @@ document.addEventListener('DOMContentLoaded', () => {
         panelAboutAtelier.classList.add('active');
         const hb = panelAboutAtelier.querySelector('.about-header-block');
         if (hb) hb.classList.add('revealed');
+        typeAboutLead(panelAboutAtelier);
       }
       if (panelAboutTrainer) panelAboutTrainer.classList.remove('active');
     }
