@@ -63,16 +63,93 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!inDialog) closeModal();
   });
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    closeModal();
-    form.reset();
+  function sendEnquiryToBackend(payload) {
+    return fetch('api/submit-enquiry.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }).catch(() => null);
+  }
 
+  function showStatusToast(heading, sub) {
+    if (!toast) return;
+    const strongEl = toast.querySelector('strong');
+    const spanEl = toast.querySelector('span');
+    if (strongEl && heading) strongEl.textContent = heading;
+    if (spanEl && sub) spanEl.textContent = sub;
     toast.classList.add('show');
     setTimeout(() => {
       toast.classList.remove('show');
     }, 4000);
-  });
+  }
+
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const studentName = document.getElementById('studentName')?.value.trim() || '';
+      const studentAge = document.getElementById('studentAge')?.value.trim() || '';
+      const parentPhone = document.getElementById('parentPhone')?.value.trim() || '';
+      const focusTarget = document.getElementById('focusTarget')?.value || '';
+
+      await sendEnquiryToBackend({
+        source_type: 'diagnostic',
+        full_name: studentName,
+        age_grade: studentAge,
+        contact_info: parentPhone,
+        focus_area: focusTarget,
+      });
+
+      closeModal();
+      form.reset();
+      showStatusToast('Diagnostic Request Received', 'Our Pallavaram studio will contact you shortly.');
+    });
+  }
+
+  const contactSectionForm = document.getElementById('contactSectionForm');
+  if (contactSectionForm) {
+    contactSectionForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('contactFullName')?.value.trim() || '';
+      const contactInfo = document.getElementById('contactEmail')?.value.trim() || '';
+      const message = document.getElementById('contactMessage')?.value.trim() || '';
+
+      if (!fullName || !contactInfo || !message) return;
+
+      await sendEnquiryToBackend({
+        source_type: 'contact',
+        full_name: fullName,
+        contact_info: contactInfo,
+        message: message,
+      });
+
+      contactSectionForm.reset();
+      showStatusToast('Message Sent Successfully', 'Thank you for reaching out. Our team will respond soon.');
+    });
+  }
+
+  // Sync dynamic contact/social settings from PHP backend if configured
+  fetch('api/public-data.php')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data || !data.configured || !data.settings) return;
+      const s = data.settings;
+      if (s.instagram_url) {
+        const ig = document.querySelector('.footer-social-link.social-ig');
+        if (ig) ig.href = s.instagram_url;
+      }
+      if (s.youtube_url) {
+        const yt = document.querySelector('.footer-social-link.social-yt');
+        if (yt) yt.href = s.youtube_url;
+      }
+      if (s.whatsapp_num) {
+        const cleanWa = String(s.whatsapp_num).replace(/\D/g, '');
+        if (cleanWa) {
+          const waFooter = document.querySelector('.footer-social-link.social-wa');
+          if (waFooter) waFooter.href = `https://wa.me/${cleanWa}`;
+        }
+      }
+    })
+    .catch(() => {});
 
   // --- 2.2 Boutique Courses Syllabus Dossier Modal Controller ---
   const coursesData = {
@@ -3098,6 +3175,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // Update set badge
     const displayName = userName || 'Student';
     if (hudSetText) hudSetText.textContent = `Completed • ${displayName}`;
+
+    // Save Level Test lead & tier cleanly into Admin CRM
+    if (userName && userPhone) {
+      fetch('api/submit-enquiry.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          source_type: 'level_test',
+          full_name: userName,
+          contact_info: userPhone,
+          focus_area: tier.badgeText,
+        }),
+      }).catch(() => null);
+    }
   }
 
   function openLevelTestHUD() {

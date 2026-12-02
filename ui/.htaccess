@@ -1,6 +1,24 @@
 # ==============================================================================
-# S.E.A - Apache Production Performance & Media Streaming Configuration
+# S.E.A - Apache Production Performance, /admin Routing & Security Rules
 # ==============================================================================
+
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^admin/?$ admin/index.php [L,QSA]
+</IfModule>
+
+# Protect sensitive PHP config and SQL schema files from direct HTTP access
+<FilesMatch "^(config\.local\.php|config\.php|auth\.php|database\.sql)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
 
 <IfModule mod_headers.c>
   # Enable 1-year immutable caching for video, images, audio, and webfonts
