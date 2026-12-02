@@ -27,100 +27,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preload" as="style" href="styles.css?v=wavefix">
-  <link rel="preload" as="image" href="splash-poster.jpg?v=3">
-  <script>
-    // Pre-fetch splash video directly into browser RAM (Blob) at byte 1 -> ZERO mid-video buffering/lag
-    window.__seaSplashVideoSrc = 'splash-intro.mp4?v=3';
-    window.__seaSplashBlobUrl = null;
-    window.__seaSplashBlobFailed = false;
-    if (location.protocol === 'http:' || location.protocol === 'https:') {
-      window.__seaSplashBlobPromise = fetch(window.__seaSplashVideoSrc, { priority: 'high' })
-        .then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.blob();
-        })
-        .then(function (blob) {
-          window.__seaSplashBlobUrl = URL.createObjectURL(blob);
-          return window.__seaSplashBlobUrl;
-        })
-        .catch(function () {
-          window.__seaSplashBlobFailed = true;
-          return null;
-        });
-    } else {
-      window.__seaSplashBlobFailed = true;
-      window.__seaSplashBlobPromise = Promise.resolve(null);
-    }
-  </script>
   <link rel="stylesheet" href="styles.css?v=wavefix">
   
-  <!-- Elite Typography: Non-blocking async load so external fonts never stall splash video -->
+  <!-- Elite Typography: Non-blocking async load -->
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600;1,9..144,700&family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bjcree@latest/index.css" media="print" onload="this.media='all'">
 </head>
-<body class="sea-splash-active">
-
-  <!-- ==========================================================================
-       VIDEO SPLASH SCREEN (Zero-B-Frame Fast-Decode + In-Memory RAM Blob)
-       ========================================================================== -->
-  <div class="sea-splash-screen splash-gate-active" id="seaSplashScreen" aria-label="Welcome to Sathya's English Academy">
-    <video
-      id="splashVideoPlayer"
-      class="splash-video-player"
-      playsinline
-      webkit-playsinline
-      preload="auto"
-      poster="splash-poster.jpg?v=3"
-      x-webkit-airplay="allow"
-    ></video>
-
-    <!-- Pre-Entry Gate: Single tap unlocks Chrome audio for 100% sound from 0:00 -->
-    <div class="splash-entry-gate" id="splashEntryGate" role="button" tabindex="0" aria-label="Welcome to S.E.A — Tap to Enter with Sound">
-      <div class="splash-gate-glow" aria-hidden="true"></div>
-      <div class="splash-gate-card">
-        <img src="sea-logo.png?v=2" alt="S.E.A - Sathya's English Academy" class="splash-gate-logo" decoding="async">
-        <button class="splash-enter-btn" id="splashEnterBtn" type="button">
-          <span>Tap to Enter</span>
-          <span class="splash-enter-arrow" aria-hidden="true">→</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Shown automatically only if audio playback still requires an extra tap -->
-    <button class="splash-sound-prompt" id="splashSoundPrompt" type="button" hidden aria-label="Tap to enable sound">
-      <svg class="splash-sound-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-      </svg>
-      <span>Tap anywhere for sound</span>
-    </button>
-
-    <!-- Top Action Bar: Sound Toggle + Skip -->
-    <div class="splash-top-bar">
-      <div class="splash-spacer"></div>
-      <div class="splash-controls-group">
-        <button class="splash-control-btn splash-mute-btn" id="splashMuteBtn" type="button" aria-label="Mute or unmute intro sound" aria-pressed="false">
-          <svg class="splash-icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-          </svg>
-          <svg class="splash-icon-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <line x1="23" y1="9" x2="17" y2="15"></line>
-            <line x1="17" y1="9" x2="23" y2="15"></line>
-          </svg>
-        </button>
-        <button class="splash-control-btn splash-skip-btn" id="splashSkipBtn" type="button" aria-label="Skip Splash Intro">
-          <svg class="skip-arrow-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </div>
+<body>
 
   <!-- Fullscreen Luxury Viewport (Pure White Canvas) -->
   <div class="viewport-canvas" id="viewportCanvas">
